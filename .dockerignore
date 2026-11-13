@@ -1,0 +1,14 @@
+**
+!deploy/
+!deploy/Dockerfile
+!deploy/upstream/
+!deploy/upstream/**
+!apps/
+!apps/distribution_suite/
+!apps/distribution_suite/**
+**/.git
+**/__pycache__
+**/*.pyc
+**/.env*
+**/node_modules
+**/graphify-out

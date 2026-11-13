@@ -28,8 +28,8 @@
 **Consumes:** official repository URLs in the architecture spec and local Docker capability evidence.
 **Produces:** exact tested source references, image digests, compatible component versions and service names used by later tasks.
 
-- [ ] Create an isolated feature branch/worktree following the installed worktree skill.
-- [ ] Check Docker engine/Compose and available resources without changing other workloads:
+- [x] Create an isolated feature branch/worktree following the installed worktree skill.
+- [x] Check Docker engine/Compose and available resources without changing other workloads:
 
 ```powershell
 docker version
@@ -38,10 +38,10 @@ docker ps --format '{{.Names}}\t{{.Ports}}'
 git status --short
 ```
 
-- [ ] Fetch upstream refs and inspect the selected `frappe_docker` revision's README, build docs, Compose resources, dependency requirements and license before executing its build commands. Record the chosen SHA using `git rev-parse HEAD` in that checkout.
-- [ ] Resolve a supported ERPNext/Frappe pairing, starting with the v16 family. Inspect source dependency declarations and any minimum runtime requirements.
-- [ ] Record public repository URL, exact ref/SHA, image digest when built, Python/Node/MariaDB/Redis versions and evidence for compatibility in the lock file. Record failures and the reason for any changed candidate.
-- [ ] Validate the JSON syntax:
+- [x] Fetch upstream refs and inspect the selected `frappe_docker` revision's README, build docs, Compose resources, dependency requirements and license before executing its build commands. Record the chosen SHA using `git rev-parse HEAD` in that checkout.
+- [x] Resolve a supported ERPNext/Frappe pairing, starting with the v16 family. Inspect source dependency declarations and any minimum runtime requirements.
+- [x] Record public repository URL, exact ref/SHA, image digest when built, Python/Node/MariaDB/Redis versions and evidence for compatibility in the lock file. Record failures and the reason for any changed candidate.
+- [x] Validate the JSON syntax:
 
 ```powershell
 py -3 -m json.tool deploy/versions.lock.json
@@ -56,25 +56,25 @@ Expected: valid JSON and precise public references. This validates syntax only; 
 **Consumes:** Task 1 version contract and inspected upstream service definitions.
 **Produces:** repeatable custom-image build and startup commands, with documented service names and volume/network ownership.
 
-- [ ] Adapt the reviewed upstream Compose/build workflow rather than inventing a replacement runtime. Document upstream provenance and each local change.
-- [ ] Configure backend, frontend, websocket, workers, scheduler, configurator, MariaDB and Redis from the selected revision.
-- [ ] Use generated runtime credentials in ignored configuration and appropriate build secret mounts. The tracked example contains field names and safe non-secret defaults only.
-- [ ] Select a free local gateway port; publish no database/cache ports. Set named volumes and explicit project isolation.
-- [ ] Validate configuration without printing interpolated secrets:
+- [x] Adapt the reviewed upstream Compose/build workflow rather than inventing a replacement runtime. Document upstream provenance and each local change.
+- [x] Configure backend, frontend, websocket, workers, scheduler, configurator, MariaDB and Redis from the selected revision.
+- [x] Use generated runtime credentials in ignored configuration and appropriate build secret mounts. The tracked example contains field names and safe non-secret defaults only.
+- [x] Select a free local gateway port; publish no database/cache ports. Set named volumes and explicit project isolation.
+- [x] Validate configuration without printing interpolated secrets:
 
 ```powershell
 docker compose -p inventory-accounts-dev -f deploy/compose.yaml -f deploy/compose.local.yaml config --quiet
 ```
 
 Expected: exit code 0 with all required inputs supplied securely. Run negative configuration cases for absent required credentials and port conflicts; document the actual failure behaviour.
-- [ ] Build the pinned image using the reviewed upstream procedure. Capture image digest and installed source versions. Then start only this project:
+- [x] Build the pinned image using the reviewed upstream procedure. Capture image digest and installed source versions. Then start only this project:
 
 ```powershell
 docker compose -p inventory-accounts-dev -f deploy/compose.yaml -f deploy/compose.local.yaml up -d
 docker compose -p inventory-accounts-dev -f deploy/compose.yaml -f deploy/compose.local.yaml ps
 ```
 
-- [ ] Confirm the same application digest is used by backend and workers. Record startup and readiness evidence; a running container is not proof of a usable ERP site.
+- [x] Confirm the same application digest is used by backend and workers. Record startup and readiness evidence; a running container is not proof of a usable ERP site.
 
 ## Task 3 — synthetic sites and custom application capability
 
@@ -83,12 +83,12 @@ docker compose -p inventory-accounts-dev -f deploy/compose.yaml -f deploy/compos
 **Consumes:** running isolated Compose services and version contract.
 **Produces:** two synthetic company sites, verified distinct databases, and proof that our custom app can be installed/upgraded in the chosen image workflow.
 
-- [ ] Inspect `bench new-site --help` and the selected release's app build/install instructions inside the appropriate development container. Use secure password entry; do not paste secret-bearing commands into tracked docs.
-- [ ] Create `company-a.localhost` and `company-b.localhost` using synthetic identities and separate databases. Install ERPNext and verify each site lists expected applications/versions.
-- [ ] Verify hostname routing to each site and authenticated browser access. Direct host-header changes must not authenticate into the other site.
-- [ ] Bootstrap and install the custom-app skeleton using supported tooling; build it into a reproducible image rather than relying on an untracked running-container edit.
-- [ ] Run the framework's generated app checks as applicable; document exact test commands against the observed paths. Do not fabricate business tests for an empty skeleton.
-- [ ] Rebuild/restart and prove installed app/version persistence. At this first code milestone, use the shared Graphify launcher on the custom source corpus only.
+- [x] Inspect `bench new-site --help` and the selected release's app build/install instructions inside the appropriate development container. Use secure password entry; do not paste secret-bearing commands into tracked docs.
+- [x] Create `company-a.localhost` and `company-b.localhost` using synthetic identities and separate databases. Install ERPNext and verify each site lists expected applications/versions.
+- [x] Verify hostname routing to each site and authenticated browser access. Direct host-header changes must not authenticate into the other site.
+- [x] Bootstrap and install the custom-app skeleton using supported tooling; build it into a reproducible image rather than relying on an untracked running-container edit.
+- [x] Run the framework's generated app checks as applicable; document exact test commands against the observed paths. Do not fabricate business tests for an empty skeleton.
+- [x] Rebuild/restart and prove installed app/version persistence. At this first code milestone, use the shared Graphify launcher on the custom source corpus only.
 
 ## Task 4 — native operational compatibility proof
 
@@ -97,12 +97,12 @@ docker compose -p inventory-accounts-dev -f deploy/compose.yaml -f deploy/compos
 **Consumes:** synthetic sites with ERPNext and known application versions.
 **Produces:** observed native capability/gap matrix and reconciled baseline numbers for Phase 2–4.
 
-- [ ] On company A, configure one product, warehouse, customer, supplier and required default accounts using synthetic data.
-- [ ] Execute handoff section 26.1: PKR 20,000 capital, 100 units purchased at 100, 30 units sold at 150, customer collection 2,000 and supplier payment 4,000.
-- [ ] Check bank 18,000; stock 70 units/value 7,000; AR 2,500; AP 6,000; profit 1,500; assets and liabilities/equity both 27,500.
-- [ ] Inspect generated stock/GL records, report filters, batch/expiry behaviour and document relationships. Classify each required behaviour as native, configurable, custom, or integration-dependent.
-- [ ] Verify company B contains none of company A's synthetic business records. Full privilege testing belongs to Phase 2.
-- [ ] Record actual commands/actions, report outputs and discrepancies. Do not change expected totals to hide a posting problem.
+- [x] On the separate acceptance.localhost site (preserving user-configured Company A), configure one product, warehouse, customer, supplier and required default accounts using synthetic data.
+- [x] Execute handoff section 26.1: PKR 20,000 capital, 100 units purchased at 100, 30 units sold at 150, customer collection 2,000 and supplier payment 4,000.
+- [x] Check bank 18,000; stock 70 units/value 7,000; AR 2,500; AP 6,000; profit 1,500; assets and liabilities/equity both 27,500.
+- [x] Inspect generated stock/GL records, report filters, batch/expiry behaviour and document relationships. Classify each required behaviour as native, configurable, custom, or integration-dependent.
+- [x] Verify company B contains none of company A's synthetic business records. Full privilege testing belongs to Phase 2.
+- [x] Record actual commands/actions, report outputs and discrepancies. Do not change expected totals to hide a posting problem.
 
 ## Task 5 — persistence, restore and release checkpoint
 
@@ -111,17 +111,19 @@ docker compose -p inventory-accounts-dev -f deploy/compose.yaml -f deploy/compos
 **Consumes:** Task 4 synthetic state and supported backup/restore tooling from the pinned release.
 **Produces:** repeatable restoration procedure, immutable image/version record and reviewed foundation milestone.
 
-- [ ] Create a small private attachment on company A, then create its supported database/files backup. Keep backups outside tracked source.
-- [ ] Restart only this Compose project without removing volumes; verify balances and attachment persist.
-- [ ] Restore into an isolated restore/test site with separate credentials/volumes. Do not overwrite the original site.
-- [ ] Verify user access, files, installed applications, quantities, financial balances and required encrypted settings/key handling.
-- [ ] Record elapsed restore time and recoverable data point; do not claim a production RTO/RPO from an unrepresentative sample.
-- [ ] Review deployment boundaries and secret handling independently; resolve findings.
+- [x] Create a small private attachment on acceptance.localhost, then create its supported database/files backup. Keep backups outside tracked source.
+- [x] Restart only this Compose project without removing volumes; verify balances and attachment persist.
+- [x] Restore into an isolated restore/test site with separate credentials/volumes. Do not overwrite the original site.
+- [x] Verify user access, files, installed applications, quantities, financial balances and required encrypted settings/key handling.
+- [x] Record elapsed restore time and recoverable data point; do not claim a production RTO/RPO from an unrepresentative sample.
+- [x] Review deployment boundaries and secret handling independently; resolve findings.
 - [ ] Run applicable configuration/app checks, inspect staged changes and secret patterns, commit and push to the approved private remote.
-- [ ] Update checked memory and phase-status evidence. Present the working environment and native gap matrix for the next phase.
+- [x] Update checked memory and phase-status evidence. Present the working environment and native gap matrix for the next phase.
 
 ## Phase 1 completion criteria
 
 The environment supports custom applications; exact versions are reproducible; two evaluation sites have separate databases; the baseline accounting demonstration reconciles; persistent data survives restart; an isolated restore recovers data/files; no other project workload was modified; code/configuration and reproduction instructions are reviewed and pushed.
 
 This plan deliberately starts with source inspection. Exact native constructor/test code belongs in the task plan once the selected release is checked out; the task does not authorise guessing ERP internals. No business implementation is claimed by this planning document.
+
+Execution adjustment: synthetic posting/backup used acceptance.localhost; Company A was configured by the owner and preserved. Consult the evidence ledger and Git for the actual milestone and remote state.

@@ -1,0 +1,222 @@
+/* Trivio appearance for native Desk only. Semantic status colours stay native. */
+body.distribution-desk {
+	--distribution-page: #f7f7fa;
+	--distribution-surface: #ffffff;
+	--distribution-raised: #f0edf3;
+	--distribution-text: #27222f;
+	--distribution-muted: #645b6d;
+	--distribution-border: #e4dfe8;
+	--distribution-accent: #e6007e;
+	--distribution-accent-ink: #c9006e;
+	--distribution-accent-soft: #fce7f1;
+	--distribution-on-accent: #ffffff;
+	--sidebar-width: 208px;
+	--surface-base: var(--distribution-surface);
+	--surface-sidebar: var(--distribution-surface);
+	--desk-sidebar-bg: var(--distribution-surface);
+	--surface-gray-1: var(--distribution-page);
+	--surface-gray-2: var(--distribution-raised);
+	--surface-gray-3: var(--distribution-raised);
+	--ink-gray-5: var(--distribution-muted);
+	--ink-gray-6: var(--distribution-muted);
+	--ink-gray-7: var(--distribution-text);
+	--ink-gray-8: var(--distribution-text);
+	--ink-gray-9: var(--distribution-text);
+	--outline-gray-1: var(--distribution-border);
+	--outline-gray-2: var(--distribution-border);
+	--bg-color: var(--distribution-page);
+	--fg-color: var(--distribution-surface);
+	--card-bg: var(--distribution-surface);
+	--control-bg: var(--distribution-raised);
+	--text-color: var(--distribution-text);
+	--heading-color: var(--distribution-text);
+	--text-muted: var(--distribution-muted);
+	--border-color: var(--distribution-border);
+	--primary: var(--distribution-accent);
+	--btn-primary: var(--distribution-accent);
+	background: var(--distribution-page);
+	color: var(--distribution-text);
+}
+
+[data-theme="dark"] body.distribution-desk,
+body.distribution-desk[data-theme="dark"] {
+	--distribution-page: #0e0c12;
+	--distribution-surface: #19161f;
+	--distribution-raised: #25212e;
+	--distribution-text: #f0edf4;
+	--distribution-muted: #b9afc5;
+	--distribution-border: #3e3548;
+	--distribution-accent: #eb0d83;
+	--distribution-accent-ink: #f57bb9;
+	--distribution-accent-soft: #35182c;
+	--distribution-on-accent: #0e0c12;
+}
+
+body.distribution-desk .body-sidebar .standard-sidebar-item.active-sidebar > .item-anchor {
+	background: var(--distribution-accent-soft);
+	color: var(--distribution-accent-ink);
+}
+
+body.distribution-desk .widget {
+	border-radius: 14px;
+}
+
+body.distribution-desk .layout-main-section,
+body.distribution-desk .modal-content {
+	border-radius: 16px;
+}
+
+body.distribution-desk .form-control:not(.grid-body .form-control),
+body.distribution-desk .btn {
+	border-radius: 8px;
+}
+
+body.distribution-desk .btn-primary {
+	background: var(--distribution-accent);
+	border-color: var(--distribution-accent);
+	color: var(--distribution-on-accent);
+}
+
+body.distribution-desk .distribution-desk-tools {
+	position: fixed;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 1030;
+	width: max-content;
+	max-width: calc(100vw - 24px);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 12px;
+}
+
+body.distribution-desk .distribution-tools-handle {
+	background: var(--distribution-surface);
+	color: var(--distribution-muted);
+	border: 1px solid var(--distribution-border);
+	border-top: 0;
+	border-radius: 0 0 12px 12px;
+	padding: 5px 14px;
+	width: 64px;
+	font-size: 0;
+	min-height: 28px;
+	cursor: pointer;
+	box-shadow: 0 3px 12px #0000000a;
+}
+
+body.distribution-desk .distribution-tools-handle::after {
+	content: "";
+	display: block;
+	height: 3px;
+	border-radius: 3px;
+	background: var(--distribution-muted);
+}
+
+body.distribution-desk .distribution-tools-panel {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	max-width: 100%;
+	margin-top: 6px;
+	padding: 6px;
+	border: 1px solid var(--distribution-border);
+	border-radius: 16px;
+	background: var(--distribution-surface);
+	box-shadow: 0 10px 30px #00000018;
+	visibility: hidden;
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(-6px);
+	transition: opacity 140ms ease, transform 140ms ease, visibility 140ms;
+}
+
+body.distribution-desk .distribution-desk-tools.is-open .distribution-tools-panel {
+	visibility: visible;
+	opacity: 1;
+	pointer-events: auto;
+	transform: translateY(0);
+}
+
+body.distribution-desk .distribution-tool {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	min-height: 36px;
+	min-width: 36px;
+	padding: 6px 10px;
+	background: transparent;
+	color: var(--distribution-text);
+	border: 0;
+	border-radius: 10px;
+	font: inherit;
+	cursor: pointer;
+}
+
+body.distribution-desk .distribution-tool:hover {
+	background: var(--distribution-raised);
+}
+
+body.distribution-desk .distribution-tool:focus-visible,
+body.distribution-desk .distribution-tools-handle:focus-visible {
+	outline: 2px solid var(--distribution-accent-ink);
+	outline-offset: 2px;
+}
+
+body.distribution-desk .distribution-company {
+	max-width: 230px;
+	justify-content: flex-start;
+}
+
+body.distribution-desk .distribution-company > span:last-child {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+body.distribution-desk .distribution-company-mark {
+	width: 28px;
+	height: 28px;
+	flex: 0 0 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	background: var(--distribution-accent-soft);
+	color: var(--distribution-accent-ink);
+	font-size: 11px;
+	font-weight: 600;
+	overflow: hidden;
+}
+
+body.distribution-desk .distribution-company-mark img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+body.distribution-desk .distribution-company-links {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+	body.distribution-desk .distribution-tool { min-height: 44px; }
+	body.distribution-desk .distribution-tools-handle { min-height: 36px; }
+	body.distribution-desk .distribution-company { max-width: 190px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.distribution-desk .distribution-tools-panel,
+	body.distribution-desk .body-sidebar,
+	body.distribution-desk .body-sidebar > * { transition: none; }
+}
+
+@media print {
+	body.distribution-desk .distribution-desk-tools { display: none; }
+}

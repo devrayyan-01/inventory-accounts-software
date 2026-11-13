@@ -51,6 +51,8 @@ Phase 0 covers the project folder, Git, memory, copied handoff, plans and enviro
 
 Build accounting with operational transactions from Phase 4 onward. Phase 6 expands coverage rather than introducing ledger correctness late. Establish security and backup basics in Phase 1/2, then deepen them in Phase 9.
 
+Owner update, 13 November 2026: customise the existing ERPNext Desk early alongside Phase 2; keep all native modules and submenus instead of replacing them with six tabs. The separate frontend preview was removed. Use native components, floating theme/search controls, a slim collapsible sidebar, company logos and the approved Trivio style. Company Settings belongs inside System Administration. Only provider staff receive platform super-admin access; client admins manage their own users within a provider-controlled feature profile. Phase 2 must enforce enabled features on the server as well as in navigation. See [native Desk design](../../design/simplified-navigation.md). Phase 8 remains final report/dashboard/print refinement.
+
 ## 3. Recommended repository structure
 
 These are planned ownership paths. Create source/configuration files only when their phase needs them; the planning milestone contains documentation and memory only.

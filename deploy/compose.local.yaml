@@ -1,0 +1,8 @@
+name: inventory-accounts-dev
+services:
+  backend:
+    volumes:
+      - ../tests/acceptance:/opt/acceptance:ro
+  frontend:
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8090}:8080"

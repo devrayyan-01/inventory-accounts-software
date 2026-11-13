@@ -2,7 +2,7 @@
 
 Inventory, distribution, and accounting for pharmaceutical and surgical businesses in Pakistan.
 
-The owner selected ERPNext and Docker on 12 November 2026. Each company is a separate business with separate data and books. This repository currently contains project setup and planning documents; no ERP deployment has been created.
+The owner selected ERPNext and Docker on 12 November 2026. Each company is a separate business with separate data and books. The local Docker foundation now runs company sites, the custom distribution app and a separate restore environment. The shared native Desk theme is implemented on both company sites. The separate sample frontend has been removed. Client feature-profile enforcement and central administration remain Phase 2 work.
 
 ## Start here
 
@@ -24,7 +24,10 @@ Recommended execution: one phase at a time, small testable tasks, independent re
 
 - Git repository and standard Obsidian project memory initialised.
 - Docker client/engine 29.6.2 and Compose 5.3.1 detected on this Windows host; the engine uses Linux containers.
-- Docker connectivity was verified with a read-only version request. Application startup, migration, and accounting tests have not run.
+- Company login and cross-site session checks passed; native stock/accounting transactions and reports reconciled; an isolated restore recovered stock, balances, private files and an encrypted setting.
+- [Local development](docs/operations/local-development.md), [site setup](docs/operations/site-setup.md), [backup/restore](docs/operations/backup-restore.md).
+- [Native Desk design and full business scope](docs/design/simplified-navigation.md). Use the existing Desk at `http://company-a.localhost:8090/desk/accounts/accounting`.
+- [Native Desk controls and rollout](docs/operations/native-desk.md), [verified UI evidence](docs/evidence/native-desk-appearance.md).
 - No production secrets or business records belong in this repository.
 
 See [Current State](Memory/Current%20State.md) for current implementation state.

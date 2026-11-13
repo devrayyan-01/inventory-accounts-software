@@ -1,10 +1,10 @@
 # Next Actions
 
-Updated: 12 November 2026.
+Updated: 13 November 2026.
 
-1. Review the complete phased plan and modular-monolith recommendation with the owner.
-2. Execute the Phase 1 Docker foundation plan in an isolated feature branch: inspect/pin upstream sources, create the project-scoped stack, validate native flows and restoration.
-3. Collect user/warehouse counts and transaction scale before sizing. Actual company country/province profiles are entered during onboarding.
-4. Confirm identity/login workflow before Phase 2; inventory valuation and pack/bonus rules before Phase 3.
-5. Show UI style choices before applying visual customisation.
-6. Create a scoped Graphify source graph at the first substantive code milestone and maintain verified Git/memory checkpoints.
+1. Continue Phase 2 in the active .local/worktrees/phase-01 checkout: refine provider identity/provisioning, client Company Admin/member boundaries, company feature profiles and central monitoring against pinned source.
+2. Test server-side denials for disabled features, direct links/APIs, reports, search, exports, files and background jobs. Do not treat menu hiding or Administrator browser checks as proof of client isolation.
+3. Complete Company B onboarding with actual owner-supplied business details when available; preserve existing Company A setup. Gather user/warehouse counts and transaction scale before sizing.
+4. Confirm valuation, packs/bonus units, credit/approval rules and accounting policies before Phase 3/4 extensions. Keep payroll/HR deferred.
+5. Continue native Desk refinements and add distribution-specific workflows through the custom app. Preserve current native module/submenu access subject to the eventual client profile; no separate frontend.
+6. Keep verified feature-branch milestones pushed, Graphify scoped to custom source, and project memory current. Production LAN/internet hardening remains later deployment work.

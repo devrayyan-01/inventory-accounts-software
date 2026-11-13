@@ -1,0 +1,152 @@
+/* Native Desk controls: presentation only; Frappe retains routes and permissions. */
+(() => {
+	function setup() {
+		if (!frappe.app?.sidebar) return;
+		$(document.body).addClass("distribution-desk");
+		// The native sidebar is not constructed until the company's setup wizard finishes.
+		if (!frappe.boot.setup_complete || !frappe.app.sidebar.wrapper || document.getElementById("distribution-dock")) return;
+		const $tools = $('<div id="distribution-dock" class="distribution-desk-tools"></div>')
+			.appendTo(document.body);
+		const $handle = $('<button type="button" class="distribution-tools-handle" aria-controls="distribution-tools-panel" aria-expanded="false"></button>')
+			.text(__("Workspace controls")).attr("title", __("Workspace controls")).appendTo($tools);
+		const $panel = $('<div id="distribution-tools-panel" class="distribution-tools-panel" role="group"></div>')
+			.attr("aria-label", __("Workspace controls")).appendTo($tools);
+		let pinned = false;
+		function set_open(open) {
+			$tools.toggleClass("is-open", open);
+			$handle.attr("aria-expanded", String(open));
+			$panel.prop("inert", !open);
+		}
+		set_open(false);
+		$tools.on("mouseenter", () => set_open(true));
+		$tools.on("mouseleave", () => {
+			if (!pinned && !$tools[0].contains(document.activeElement)) set_open(false);
+		});
+		$tools.on("focusin", () => set_open(true));
+		$tools.on("focusout", (event) => {
+			if (event.relatedTarget && $tools[0].contains(event.relatedTarget)) return;
+			// Blur can momentarily focus body before the next toolbar button gets focus.
+			setTimeout(() => {
+				if (!pinned && !$tools[0].contains(document.activeElement) && !$tools.is(":hover")) set_open(false);
+			}, 0);
+		});
+		$handle.on("click", () => { pinned = !pinned; set_open(pinned); });
+		$tools.on("keydown", (event) => {
+			if (event.key === "Escape") {
+				pinned = false;
+				$handle.trigger("focus");
+				set_open(false);
+				event.stopPropagation();
+			}
+		});
+		$(document).on("pointerdown.distributionDesk", (event) => {
+			if (!$tools[0].contains(event.target)) { pinned = false; set_open(false); }
+		});
+		function button(label, icon, action, class_name = "") {
+			const $button = $('<button type="button" class="distribution-tool"></button>')
+				.addClass(class_name).attr({ title: __(label), "aria-label": __(label) });
+			$button.append(frappe.utils.icon(icon, "sm"));
+			$('<span></span>').text(__(label)).appendTo($button);
+			return $button.on("click", action).appendTo($panel);
+		}
+		button("Sidebar", "panel-left", () => frappe.app.sidebar.toggle_width(), "sidebar-toggle-btn");
+		if (frappe.boot.desk_settings?.search_bar) {
+			button("Search", "search", () => frappe.app.awesome_bar?.open());
+		}
+		button("Theme", "sun", () => {
+			frappe.theme_switcher = new frappe.ui.ThemeSwitcher();
+			frappe.theme_switcher.show();
+		});
+
+		// A DocType capability is only a UI hint. Every list/form still checks server access.
+		if (!frappe.model.can_read("Company")) return;
+		const $company = button("Companies", "building-2", () => company_dialog(false), "distribution-company");
+		const $mark = $('<span class="distribution-company-mark" aria-hidden="true"></span>').text("C");
+		$company.find("svg").replaceWith($mark);
+		if (frappe.model.can_write("Company")) {
+			button("System Administration", "settings", () => company_dialog(true), "distribution-admin");
+		}
+
+		function local_logo(value) {
+			if (typeof value !== "string" || !value.startsWith("/")) return null;
+			try {
+				const url = new URL(value, window.location.origin);
+				if (url.origin !== window.location.origin || url.search || url.hash) return null;
+				if (/^\/(?:private\/)?files\/[^/]/.test(url.pathname)) return url.href;
+			} catch (_) { /* Invalid paths use initials. */ }
+			return null;
+		}
+		function show_company(company) {
+			const name = company?.name || __("Companies");
+			$company.find("span:not(.distribution-company-mark)").text(name);
+			$company.attr({ title: name, "aria-label": name });
+			const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+			$mark.empty().text(initials || "C");
+			const logo = local_logo(company?.company_logo);
+			if (logo) {
+				const $image = $('<img alt="">').attr("src", logo);
+				$image.on("error", () => $mark.empty().text(initials || "C"));
+				$mark.empty().append($image);
+			}
+		}
+		let company_refresh = 0;
+		async function company_list(args) {
+			// Use the same native endpoint as db.get_list, retaining its rejected request.
+			const response = await frappe.call({
+				method: "frappe.desk.reportview.get_list",
+				type: "GET",
+				args: { doctype: "Company", ...args },
+			});
+			if (response.exc || !Array.isArray(response.message)) throw new Error("Company lookup failed");
+			return response.message;
+		}
+		async function refresh_company() {
+			const refresh = ++company_refresh;
+			show_company(null);
+			try {
+				const default_company = frappe.defaults.get_user_default("Company") || frappe.defaults.get_user_default("company");
+				const args = { fields: ["name", "company_logo"], page_length: 2 };
+				if (default_company) { args.filters = { name: default_company }; args.page_length = 1; }
+				const companies = await company_list(args);
+				if (refresh === company_refresh) show_company(companies?.length === 1 ? companies[0] : null);
+			} catch (_) {
+				if (refresh === company_refresh) show_company(null);
+			}
+		}
+		async function company_dialog(administration) {
+			const dialog = new frappe.ui.Dialog({
+				title: __(administration ? "System Administration" : "Companies"),
+				fields: [{ fieldtype: "Link", fieldname: "company", label: __("Company"), options: "Company" }],
+				primary_action_label: __("Open Company"),
+				primary_action(values) {
+					if (!values.company) return;
+					dialog.hide();
+					frappe.set_route("Form", "Company", values.company);
+				},
+			});
+			$('<p class="text-muted"></p>').text(__(frappe.model.can_write("Company")
+				? "Open a company to manage its profile and logo."
+				: "Open a company to view its profile.")).prependTo(dialog.$body);
+			if (administration) $('<h5></h5>').text(__("Company Settings")).prependTo(dialog.$body);
+			// Keep shortcuts above the Link field so its native suggestion menu cannot cover them.
+			const $links = $('<div class="distribution-company-links"></div>').insertBefore(dialog.fields_dict.company.$wrapper);
+			dialog.show();
+			try {
+				const companies = await company_list({ fields: ["name"], page_length: 20, order_by: "name asc" });
+				for (const company of companies || []) {
+					$('<a></a>').attr("href", frappe.utils.get_form_link("Company", company.name))
+						.text(company.name).on("click", () => dialog.hide()).appendTo($links);
+				}
+			} catch (_) {
+				$('<p class="text-muted"></p>').text(__("Company links could not be loaded. Use the Company field to search."))
+					.appendTo($links);
+			}
+		}
+		refresh_company();
+		// Re-entering Desk after editing Company refreshes the native saved logo.
+		$(document).on("page-change.distributionDeskCompany", refresh_company);
+	}
+	// app_ready fires inside Application's constructor, before frappe.app is assigned.
+	$(document).on("app_ready.distributionDesk page-change.distributionDesk", () => queueMicrotask(setup));
+	$(function () { queueMicrotask(setup); });
+})();

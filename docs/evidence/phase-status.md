@@ -1,18 +1,18 @@
 # Phase status
 
-Updated: 12 November 2026.
+Updated: 13 November 2026.
 
 | Phase | State | Evidence / next action |
 | --- | --- | --- |
-| 0 project/planning | Prepared; verification and Git checkpoint recorded below | Project folder/vault created, Git initialised, plans and decision register written, private GitHub repository created |
-| 1 Docker foundation | Planned | Engine connectivity verified; no application image built or ERP site started |
+| 0 project/planning | Complete | Project/vault, plans and private repository established |
+| 1 Docker foundation | Runtime and independent review complete | Pinned custom image, separate sites, native flow/reports, isolated restore, private-file/encryption and restart checks passed |
 | 2 company access | Planned | Separate businesses confirmed; two companies initially |
 | 3 masters/openings | Planned | Location selectors required; actual company profiles and quantities still needed |
 | 4 trading flow | Planned | Acceptance arithmetic defined in handoff |
 | 5 distribution/quality | Planned | Returns, expiry, recall and claims scope mapped |
 | 6 finance | Planned | Financial scope and accountant validation mapped |
 | 7 Pakistan integration | Planned | Candidate adapters only; no credentials or sandbox submissions |
-| 8 dashboard/UI/prints | Planned | New visual direction needs owner selection |
+| 8 dashboard/UI/prints | Shared native Desk appearance implemented | Owner selected Trivio styling on existing Desk; preserve all native modules/submenus. Separate preview removed. Final dashboards/prints remain Phase 8 |
 | 9 access/deployment | Planned | Office and internet modes both required |
 | 10 migration/pilot | Planned | No live data imported |
 | 11 stabilisation | Planned | Follows pilot acceptance |
@@ -26,7 +26,7 @@ Updated: 12 November 2026.
 - Initial sandbox Docker pipe access was denied. Approved read-only engine-version retry succeeded.
 - Repository: https://github.com/devrayyan-01/inventory-accounts-software, private visibility verified by the authenticated API.
 
-No application tests, isolation tests, restores or production deployments have run. The app-level checks in the plans are acceptance requirements, not completed results.
+See phase-01 compatibility, sites, native-flow and restore evidence for actual runtime results. These establish the local foundation, not production readiness or the complete granular permission hierarchy. No production deployment has occurred.
 
 ## Planning verification
 
