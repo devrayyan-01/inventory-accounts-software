@@ -15,6 +15,6 @@ Architecture: distribution_suite app_include_css/app_include_js hooks; native Fr
 - [x] Verify candidate assets in the authenticated native Desk before building. Do not change company transactions or create synthetic data on company A.
 - [x] Build a new pinned local image; rehearse on the isolated restore environment. Retain the preceding digest for rollback. No schema migration is required for CSS/JS hooks.
 - [x] Apply the verified image to the development stack, clear site asset/hook caches, and verify the same Desk URLs, module menus, native search/theme/dialog behavior, company identity and existing accounting acceptance.
-- [ ] Refresh the custom-app Graphify graph, update checked project memory/evidence, inspect scope and secrets, commit and push to the configured private feature branch.
+- [x] Refresh the custom-app Graphify graph, update checked project memory/evidence, inspect scope and secrets, commit and push to the configured private feature branch.
 
 Company access controls and a cross-site super-admin console remain subsequent Phase 2 work. Appearance does not establish those permissions. Payroll/HR remain deferred. Keep all existing native menus; the old six-tab replacement proposal is superseded.

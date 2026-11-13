@@ -117,7 +117,7 @@ docker compose -p inventory-accounts-dev -f deploy/compose.yaml -f deploy/compos
 - [x] Verify user access, files, installed applications, quantities, financial balances and required encrypted settings/key handling.
 - [x] Record elapsed restore time and recoverable data point; do not claim a production RTO/RPO from an unrepresentative sample.
 - [x] Review deployment boundaries and secret handling independently; resolve findings.
-- [ ] Run applicable configuration/app checks, inspect staged changes and secret patterns, commit and push to the approved private remote.
+- [x] Run applicable configuration/app checks, inspect staged changes and secret patterns, commit and push to the approved private remote.
 - [x] Update checked memory and phase-status evidence. Present the working environment and native gap matrix for the next phase.
 
 ## Phase 1 completion criteria

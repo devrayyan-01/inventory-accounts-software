@@ -5,7 +5,7 @@ Updated: 13 November 2026.
 | Phase | State | Evidence / next action |
 | --- | --- | --- |
 | 0 project/planning | Complete | Project/vault, plans and private repository established |
-| 1 Docker foundation | Runtime and independent review complete | Pinned custom image, separate sites, native flow/reports, isolated restore, private-file/encryption and restart checks passed |
+| 1 Docker foundation | Complete | Pinned custom image, separate sites, native flow/reports, isolated restore, private-file/encryption and restart checks passed; milestone 337c070 pushed to the private feature branch |
 | 2 company access | Planned | Separate businesses confirmed; two companies initially |
 | 3 masters/openings | Planned | Location selectors required; actual company profiles and quantities still needed |
 | 4 trading flow | Planned | Acceptance arithmetic defined in handoff |
