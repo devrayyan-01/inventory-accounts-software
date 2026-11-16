@@ -50,7 +50,9 @@
 		const $panel = $('<div id="distribution-tools-panel" class="distribution-tools-panel" role="group"></div>')
 			.attr("aria-label", __("Workspace controls")).appendTo($tools);
 		let pinned = false;
+		let close_timer;
 		function set_open(open) {
+			clearTimeout(close_timer);
 			$tools.toggleClass("is-open", open);
 			$handle.attr("aria-expanded", String(open));
 			$panel.prop("inert", !open);
@@ -58,7 +60,10 @@
 		set_open(false);
 		$tools.on("mouseenter", () => set_open(true));
 		$tools.on("mouseleave", () => {
-			if (!pinned && !$tools[0].contains(document.activeElement)) set_open(false);
+			// Allow a diagonal pointer journey from the narrow handle into the wider panel.
+			close_timer = setTimeout(() => {
+				if (!pinned && !$tools[0].contains(document.activeElement) && !$tools.is(":hover")) set_open(false);
+			}, 220);
 		});
 		$tools.on("focusin", () => set_open(true));
 		$tools.on("focusout", (event) => {

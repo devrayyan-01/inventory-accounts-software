@@ -1,5 +1,10 @@
 /* Shared rounded product identity on the native sign-in and password reset screens. */
 body[data-path="login"] { background: #f6f5f9; }
+html:has(body[data-path="login"]), body[data-path="login"], body[data-path="login"] * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+html:has(body[data-path="login"]):hover, body[data-path="login"]:hover, body[data-path="login"] *:hover { scrollbar-color: #b80068 transparent; }
+html:has(body[data-path="login"])::-webkit-scrollbar,
+body[data-path="login"]::-webkit-scrollbar,
+body[data-path="login"] ::-webkit-scrollbar { width: 6px; height: 6px; }
 body[data-path="login"] .page-card {
     border: 1px solid #e2deea; border-radius: 24px;
     padding: 32px; box-shadow: 0 16px 48px #3026410d;

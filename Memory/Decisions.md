@@ -1,6 +1,6 @@
 # Decisions
 
-Updated: 14 November 2026.
+Updated: 16 November 2026.
 
 - D01 confirmed: ERPNext is the selected foundation (owner instruction).
 - D02 confirmed: Docker is required (owner instruction).
@@ -24,5 +24,9 @@ Technical recommendations and unresolved choices are maintained in docs/decision
 - D16 implemented: the owner requested demonstration records and inventory images. They are isolated on demo.localhost, with illustrative product images and real submitted native transactions; company A/B and acceptance fixtures are preserved. Demo dock preferences are presentation only, not client feature controls.
 
 - D17 confirmed: six business sections plus permitted System Administration; remove unrelated module/workspace links, search suggestions, actions, tutorials and promotions. Use native components and retain backend dependencies/data. This replaces D08's keep-all-submenus instruction; client entitlement enforcement is still D12/Phase 2.
-- D18 confirmed: tall slimmer floating collapsible sidebar, click-only secondary menus, rounded styling throughout including account trees/options, and theme-coloured scroll handles. Floating toolbar provides accent colours alongside native light/dark/automatic mode. Continue the approved Trivio/Sav Live direction.
+- D18 confirmed, scrollbar visibility superseded by D20: tall slimmer floating collapsible sidebar, click-only secondary menus, rounded styling throughout including account trees/options, and theme-coloured scroll handles. Floating toolbar provides accent colours alongside native light/dark/automatic mode. Continue the approved Trivio/Sav Live direction.
 - D19 confirmed: everyday screens and login display ERP System without upstream promotional branding. Keep source licences, technical identifiers and required backend dependencies intact.
+
+- D20 confirmed (16 November): scroll handles are hidden at rest and visible on hover, using the active theme accent; scrolling itself remains available. This supersedes D18's always-visible handles and the interim hide-all request.
+- D21 confirmed (16 November): the two businesses operate at different physical locations and use separate company sign-ins initially. They are independent tenants, not branches; each retains separate books, records and permissions.
+- D22 confirmed (16 November): explain which installed skill is being used and its purpose whenever introducing its use during work.

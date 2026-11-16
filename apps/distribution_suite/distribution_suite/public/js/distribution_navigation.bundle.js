@@ -76,8 +76,13 @@
 	frappe.ui.Sidebar.prototype.open_dock_entry = function (entry) {
 		if (!entry?.module || !frappe.boot.module_sidebars[entry.module]) return original_open.call(this, entry);
 		if (entry.module === "Distribution Dashboard") {
+			this.distribution_menu_shell = null;
 			this.close();
-			return original_open.call(this, entry);
+			original_open.call(this, entry);
+			// The current dashboard route may not fire page-change again.
+			this.refresh_dock();
+			update_expanded();
+			return;
 		}
 		if (this.sidebar_expanded && this.current_module === entry.module) {
 			this.close();
@@ -92,8 +97,17 @@
 	};
 	// Menu editing and app discovery would restore the very features this profile omits.
 	frappe.ui.SidebarHeader.prototype.menu_items = () => [];
+	// Native indented groups suppress icons, including their children's authored icons.
+	const make_item = frappe.ui.sidebar_item.TypeLink.prototype.make;
+	frappe.ui.sidebar_item.TypeLink.prototype.make = function () {
+		make_item.call(this);
+		const $anchor = this.wrapper?.find(".item-anchor").first();
+		if (!$anchor?.length || this.item.type === "Spacer" || $anchor.find(".sidebar-item-icon").length) return;
+		$('<span class="sidebar-item-icon" aria-hidden="true"></span>')
+			.html(frappe.utils.icon(this.item.icon || "list", "sm")).prependTo($anchor);
+	};
 	frappe.ui.Sidebar.prototype.create_user_menu = function ({ parent, button, side = "top", align = "start" }) {
-		new frappe.ui.Dropdown({ trigger: parent, side, align, options: [{group:"", options:[
+		new frappe.ui.Dropdown({ trigger: button, side, align, options: [{group:"", options:[
 			{name:"profile", label:__("My profile"), icon:"user", onclick:() => frappe.set_route("Form", "User", frappe.session.user)},
 			{name:"logout", label:__("Log out"), icon:"log-out", onclick:() => frappe.app.logout()},
 		]}], on_open:() => button.addClass("user-menu-active"), on_close:() => button.removeClass("user-menu-active") });
@@ -152,6 +166,14 @@
 		}
 		$toggle.on("click", () => collapse(!document.body.classList.contains("distribution-rail-small")));
 		sidebar.dock?.$dock.find(".dock-logo").after($toggle);
+		$('<button type="button" class="dock-item distribution-signout"></button>')
+			.attr({"aria-label": __("Sign out"), title: __("Sign out")})
+			.append(frappe.utils.icon("log-out", "sm"))
+			.on("click", () => frappe.app.logout())
+			.appendTo(sidebar.dock.$dock.find(".dock-user"));
+		sidebar.dock.$dock.find(".dock-utilities .dock-item").each((_, el) => {
+			$('<span class="dock-item-label"></span>').text(el.getAttribute("aria-label")).appendTo(el);
+		});
 		let saved = false;
 		try { saved = localStorage.getItem("distribution-rail-small") === "1"; } catch (_) { /* Default expanded. */ }
 		collapse(saved);

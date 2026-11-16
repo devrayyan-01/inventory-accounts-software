@@ -1,9 +1,9 @@
-# Graph Report - distribution_suite  (2026-11-14)
+# Graph Report - distribution_suite  (2026-11-16)
 
 ## Corpus Check
-- 17 files · ~10,252 words
+- 17 files · ~10,363 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .css 1, .csv 1)
+- Unclassified: 7 file(s) not represented in the graph (top: (none) 4, .css 2, .csv 1)
 
 ## Summary
 - 67 nodes · 62 edges · 18 communities (6 shown, 12 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c643d911`
+- Built from commit: `7500a5b6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

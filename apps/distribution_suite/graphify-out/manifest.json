@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "distribution_suite/public/js/distribution_desk.bundle.js": {
-    "mtime": 1794600148.9134023,
-    "seen": 1794600209.327478,
-    "ast_hash": "dfaa9827e00b39cb2773f102aeae9bae",
+    "mtime": 1794846606.9208186,
+    "seen": 1794847035.4675255,
+    "ast_hash": "28db0aa419e993a3adde4ff867ae422c",
     "semantic_hash": ""
   },
   "distribution_suite/public/images/erp-system.svg": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "distribution_suite/public/js/distribution_navigation.bundle.js": {
-    "mtime": 1794599938.4359074,
-    "seen": 1794600209.3274798,
-    "ast_hash": "d697647e5443b6236a8a834a3549468d",
+    "mtime": 1794846607.1283176,
+    "seen": 1794847035.4675283,
+    "ast_hash": "82f368759597e2549d94399fb7926aaf",
     "semantic_hash": ""
   },
   "distribution_suite/public/js/simple_dashboard.js": {

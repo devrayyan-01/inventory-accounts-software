@@ -277,30 +277,6 @@ body.distribution-desk .dropdown-item {
 }
 
 @media (min-width: 1100px) {
-	/* Reveal the native module labels so navigation does not rely on icons. */
-	body.distribution-desk { --dock-width: 132px; }
-	body.distribution-desk .dock .dock-items .dock-item {
-		width: 100%;
-		height: 39px;
-		justify-content: flex-start;
-		gap: 10px;
-		padding: 8px;
-		border-radius: 9px;
-	}
-	body.distribution-desk .dock .dock-items .dock-item-label {
-		display: block;
-		min-width: 0;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		font-size: 12px;
-		font-weight: 500;
-	}
-	body.distribution-desk .dock .dock-items .dock-item.active {
-		background: var(--distribution-accent-soft);
-		color: var(--distribution-accent-ink);
-		box-shadow: none;
-	}
 	body.distribution-desk .widget-group-body:has(> .number-widget-box) {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 16px;
@@ -538,12 +514,22 @@ body.distribution-simple .dock .dock-logo .header-logo { min-width: 32px; flex: 
 body.distribution-simple .dock .dock-logo .title-container { display: block; min-width: 0; margin-left: 8px; }
 body.distribution-simple .dock .dock-logo .header-title { font-size: 13px; font-weight: 650; }
 body.distribution-simple .dock .dock-utilities { width: 100%; border: 0; padding: 0; }
-body.distribution-simple .dock .dock-utilities .dock-item { justify-content: center; }
+body.distribution-simple .dock .dock-utilities .dock-item { justify-content: flex-start; }
+body.distribution-simple .dock .dock-item-icon { width: 22px; flex: 0 0 22px; display: inline-flex; justify-content: center; }
+body.distribution-simple .dock .dock-user { gap: 4px; justify-content: flex-start; }
+body.distribution-simple .dock .dock-user .dock-item { width: 42px; flex: 0 0 42px; padding: 7px; justify-content: center; }
+body.distribution-simple .dock .dock-user-button .avatar,
+body.distribution-simple .dock .dock-user-button .avatar img,
+body.distribution-simple .dock .dock-user-button .avatar .avatar-frame {
+	width: 28px; height: 28px; min-width: 28px; flex: 0 0 28px; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+}
 body.distribution-simple .distribution-rail-toggle { background: var(--distribution-page); border: 0; }
 body.distribution-simple.distribution-rail-small .dock .dock-item-label { display: none; }
 body.distribution-simple.distribution-rail-small .dock .dock-logo .title-container { display: none; }
 body.distribution-simple.distribution-rail-small .dock .dock-item { justify-content: center; padding: 8px; }
 body.distribution-simple.distribution-rail-small .dock .dock-logo .shell-header { padding: 0; }
+body.distribution-simple.distribution-rail-small .dock .dock-user { flex-direction: column; align-items: center; }
+body.distribution-simple.distribution-rail-small .dock .dock-user .dock-item { width: 38px; padding: 5px; }
 body.distribution-simple .body-sidebar-container {
 	width: 0 !important; min-width: 0; flex: 0 0 0; z-index: 1040;
 }
@@ -564,6 +550,11 @@ body.distribution-simple .body-sidebar .standard-items-band,
 body.distribution-simple .sidebar-edge,
 body.distribution-simple .sidebar-collapse-arrow,
 body.distribution-simple .body-sidebar .header-dropdown { display: none; }
+body.distribution-simple .body-sidebar .sidebar-item-icon { flex: 0 0 16px; }
+body.distribution-simple .page-head {
+	margin: 12px 18px; border: 1px solid var(--distribution-border); border-radius: 18px;
+	background: var(--distribution-surface); box-shadow: 0 4px 16px #00000008;
+}
 body.distribution-simple .distribution-simple-form:not(.distribution-details-open) .layout-side-section,
 body.distribution-simple .distribution-simple-form:not(.distribution-details-open) .form-footer { display: none; }
 body.distribution-simple .distribution-simple-form:not(.distribution-details-open) .layout-main-section-wrapper {
@@ -583,6 +574,10 @@ body.distribution-simple button:focus-visible, body.distribution-simple a:focus-
 	body.distribution-simple.dock-pinned .dock { display: flex; }
 	body.distribution-simple .dock .dock-logo .title-container { display: none; }
 	body.distribution-simple .dock .dock-item-label { display: none; }
+	body.distribution-simple .dock .dock-user { flex-direction: column; align-items: center; }
+	body.distribution-simple .dock .dock-user .dock-item { width: 38px; padding: 5px; }
+	body.distribution-simple .dock .dock-utilities .dock-item { justify-content: center; }
+	body.distribution-simple .page-head { margin: 12px 8px; }
 	body.distribution-simple .dock .dock-item { justify-content: center; padding: 8px; }
 	body.distribution-simple .body-sidebar-container .body-sidebar { position: fixed; left: 80px; }
 	body.distribution-simple .form-layout .form-section { padding: 16px; }
@@ -590,6 +585,7 @@ body.distribution-simple button:focus-visible, body.distribution-simple a:focus-
 
 /* Accent choices are separate from native Light / Dark / Automatic mode. */
 body.distribution-desk .distribution-desk-tools { pointer-events: none; }
+body.distribution-desk .distribution-desk-tools.is-open { pointer-events: auto; }
 body.distribution-desk .distribution-tools-handle { pointer-events: auto; }
 body.distribution-desk .distribution-desk-tools.is-open .distribution-tools-panel { pointer-events: auto; }
 body.distribution-desk[data-distribution-colour="violet"] { --distribution-accent: #6d28d9; --distribution-accent-ink: #6d28d9; --distribution-accent-soft: #ede9fe; --distribution-on-accent: #fff; }
@@ -614,18 +610,24 @@ body.distribution-desk .distribution-colour-dot[data-colour="slate"] { backgroun
 @media (max-width: 600px) { body.distribution-desk .distribution-colour-choices { grid-template-columns: repeat(2, 1fr); } }
 
 /* Shared finishing across native lists, menus, dialogs, reports and account trees. */
-body.distribution-desk, body.distribution-desk * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--distribution-accent) transparent;
+/* Reveal handles on hover without changing native scrolling or the available width. */
+html:has(body.distribution-desk), body.distribution-desk, body.distribution-desk * {
+	scrollbar-width: thin !important; scrollbar-color: transparent transparent !important;
 }
-body.distribution-desk ::-webkit-scrollbar { width: 8px; height: 8px; }
+html:has(body.distribution-desk):hover, body.distribution-desk:hover, body.distribution-desk *:hover {
+	scrollbar-color: var(--distribution-accent-ink, #c9006e) transparent !important;
+}
+html:has(body.distribution-desk)::-webkit-scrollbar,
+body.distribution-desk::-webkit-scrollbar,
+body.distribution-desk ::-webkit-scrollbar { display: block !important; width: 6px; height: 6px; }
+html:has(body.distribution-desk)::-webkit-scrollbar-thumb,
+body.distribution-desk::-webkit-scrollbar-thumb,
+body.distribution-desk ::-webkit-scrollbar-thumb { background: transparent !important; border-radius: 8px; }
+html:has(body.distribution-desk):hover::-webkit-scrollbar-thumb,
+body.distribution-desk:hover::-webkit-scrollbar-thumb,
+body.distribution-desk *:hover::-webkit-scrollbar-thumb { background: var(--distribution-accent-ink, #c9006e) !important; }
 body.distribution-desk ::-webkit-scrollbar-track { background: transparent; }
-body.distribution-desk ::-webkit-scrollbar-thumb {
-    background: var(--distribution-accent); border: 2px solid var(--distribution-surface); border-radius: 999px;
-}
-body.distribution-desk ::-webkit-scrollbar-thumb:hover { background: var(--distribution-accent-ink); }
-body.distribution-simple .dock .dock-items { scrollbar-width: thin; }
-body.distribution-simple .dock .dock-items::-webkit-scrollbar { display: block; }
+body.distribution-desk ::-webkit-scrollbar-button { display: none; }
 body.distribution-desk .modal-content, body.distribution-desk .es-dropdown,
 body.distribution-desk .awesomplete > ul { border-radius: 18px; border-color: var(--distribution-border); }
 body.distribution-desk .modal-header { padding: 20px 24px; }
@@ -652,9 +654,6 @@ body.distribution-desk .tree.tree-rows .balance-area {
 }
 body.distribution-desk .tree.tree-rows .tree-node > .tree-link:focus-visible {
     outline: 2px solid var(--distribution-accent-ink); outline-offset: 2px;
-}
-@media (forced-colors: active) {
-    body.distribution-desk, body.distribution-desk * { scrollbar-color: auto; }
 }
 body.distribution-simple .dock .dock-logo .shell-header { width: 100%; }
 body.distribution-simple .dock .dock-item-label { overflow: visible; text-overflow: clip; white-space: normal !important; }

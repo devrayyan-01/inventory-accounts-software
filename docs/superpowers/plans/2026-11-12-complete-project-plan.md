@@ -314,3 +314,5 @@ Questions are asked at the dependency boundary: before a choice changes data mea
 ## 18. Evidence required to call the project complete
 
 All required scope has passed acceptance; two company boundaries are proven; stock and books reconcile; selected access modes work; the applicable Pakistan integration is approved and verified; the owner/accountant accept openings and statements; backups restore; updates have a recovery path; source and documentation are pushed; known limitations and operational ownership are explicit. A running login screen alone is not completion.
+
+Owner clarification, 16 November 2026: the initial companies are independent businesses at different locations, not branches. Use separate sign-ins initially. The current six-section native interface supersedes the earlier keep-all-submenus instruction. Continue Phase 2 with 2026-11-16-phase-02-access-foundation.md; full server permission enforcement and provider console remain unimplemented.

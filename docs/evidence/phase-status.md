@@ -1,18 +1,18 @@
 # Phase status
 
-Updated: 13 November 2026.
+Updated: 16 November 2026.
 
 | Phase | State | Evidence / next action |
 | --- | --- | --- |
 | 0 project/planning | Complete | Project/vault, plans and private repository established |
 | 1 Docker foundation | Complete | Pinned custom image, separate sites, native flow/reports, isolated restore, private-file/encryption and restart checks passed; milestone 337c070 pushed to the private feature branch |
-| 2 company access | Planned | Separate businesses confirmed; two companies initially |
+| 2 company access | Source audit and task plan ready | Separate businesses/locations and separate sign-ins confirmed. Native permission implementation and provider console remain pending; see the 16 November access foundation plan |
 | 3 masters/openings | Planned | Location selectors required; actual company profiles and quantities still needed |
 | 4 trading flow | Planned | Acceptance arithmetic defined in handoff |
 | 5 distribution/quality | Planned | Returns, expiry, recall and claims scope mapped |
 | 6 finance | Planned | Financial scope and accountant validation mapped |
 | 7 Pakistan integration | Planned | Candidate adapters only; no credentials or sandbox submissions |
-| 8 dashboard/UI/prints | Shared native Desk appearance implemented | Owner selected Trivio styling on existing Desk; preserve all native modules/submenus. Separate preview removed. Final dashboards/prints remain Phase 8 |
+| 8 dashboard/UI/prints | Shared native Desk appearance implemented | Shared simplified native Desk deployed; six sections plus permitted System Administration, rounded floating navigation and native forms/reports. UI checkpoint 7500a5b pushed. Final dashboards/prints remain Phase 8 |
 | 9 access/deployment | Planned | Office and internet modes both required |
 | 10 migration/pilot | Planned | No live data imported |
 | 11 stabilisation | Planned | Follows pilot acceptance |

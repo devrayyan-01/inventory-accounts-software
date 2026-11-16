@@ -106,6 +106,31 @@ def main():
             CHECK = 'hidden_tab_bookmark'
             page.goto(page.url.split('#')[0] + '#dashboard_tab')
             page.wait_for_function("window.cur_frm?.doctype === 'Company' && cur_frm.layout.tabs.some(t => t.tab_link.find('.nav-link.active:visible').length)")
+            CHECK = 'hover_handles_preserve_scrolling'
+            page.set_viewport_size({'width': 1440, 'height': 600})
+            page.evaluate("""() => {
+                const candidates = [...document.querySelectorAll('*')].filter(el => {
+                    const rect = el.getBoundingClientRect();
+                    return rect.width > 200 && rect.height > 100 && el.scrollHeight > el.clientHeight + 30 &&
+                        (['auto','scroll'].includes(getComputedStyle(el).overflowY) || el === document.scrollingElement);
+                }).sort((a,b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight);
+                if (!candidates.length) throw new Error('No overflowing native form container');
+                candidates[0].dataset.scrollProbe = 'true'; candidates[0].tabIndex = 0; candidates[0].scrollTop = 0;
+            }""")
+            scroller = page.locator('[data-scroll-probe=true]')
+            page.mouse.move(20, 20)
+            assert scroller.evaluate("el => getComputedStyle(el).scrollbarColor") == 'rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)'
+            scroller.hover()
+            assert scroller.evaluate("el => getComputedStyle(el).scrollbarColor") != 'rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)'
+            page.mouse.wheel(0, 400)
+            page.wait_for_function("document.querySelector('[data-scroll-probe=true]').scrollTop > 0")
+            scroller.focus()
+            page.keyboard.press('Home')
+            page.wait_for_function("document.querySelector('[data-scroll-probe=true]').scrollTop === 0")
+            page.keyboard.press('PageDown')
+            page.wait_for_function("document.querySelector('[data-scroll-probe=true]').scrollTop > 0")
+            scroller.evaluate("el => {el.scrollTop=0; el.removeAttribute('tabindex'); el.removeAttribute('data-scroll-probe');}")
+            page.set_viewport_size({'width': 1440, 'height': 1000})
             page.screenshot(path=str(out / f'{args.target}-simple-company.png'), full_page=True)
             CHECK = 'details_on_demand'
             details = page.locator('button:visible').filter(has_text='Details & attachments')

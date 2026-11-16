@@ -1,5 +1,7 @@
 # Simplified native Desk verification
 
+The 16 November [navigation corrections](navigation-controls.md) supersede this milestone's application image and scrollbar visibility. Its earlier business-data evidence remains historical evidence.
+
 Verified 14 November 2026. The exact application image is `inventory-accounts@sha256:27aaca40d271570f9e402c6ca88ce04a97a028a90dcad8148b0038fff2ae414b`. The previous healthy image remains available as inventory-accounts:pre-simple and images.pre_simplification in versions.lock.json. Native records, identifiers, permissions, accounting calculation code and company setup completion were preserved.
 
 ## Changes

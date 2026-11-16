@@ -1,8 +1,8 @@
 # Next Actions
 
-Updated: 14 November 2026.
+Updated: 16 November 2026.
 
-1. Continue Phase 2 in the active .local/worktrees/phase-01 checkout: refine provider identity/provisioning, client Company Admin/member boundaries, company feature profiles and central monitoring against pinned source.
+1. Continue Phase 2 in the active .local/worktrees/phase-01 checkout: execute docs/superpowers/plans/2026-11-16-phase-02-access-foundation.md for native role boundaries, guarded member management and cross-site monitoring. Separate sign-ins and independent physical locations are confirmed; backend implementation remains pending.
 2. Test server-side denials for disabled features, direct links/APIs, reports, search, exports, files and background jobs. Do not treat menu hiding or Administrator browser checks as proof of client isolation.
 3. Complete Company B onboarding with actual owner-supplied business details when available; preserve existing Company A setup. Gather user/warehouse counts and transaction scale before sizing.
 4. Confirm valuation, packs/bonus units, credit/approval rules and accounting policies before Phase 3/4 extensions. Keep payroll/HR deferred.
