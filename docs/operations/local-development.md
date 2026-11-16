@@ -42,3 +42,5 @@ For source indexing, invoke the workspace `Graphify.ps1 update apps/distribution
 Company A: `http://company-a.localhost:8090/login`; company B: `http://company-b.localhost:8090/login`. These are local evaluation sites. Internet and LAN exposure are later deployment work.
 
 Owner-selected display names are **ERP** and **System Administration**. Internal application IDs remain `erpnext` and `frappe`, respectively. Technical instructions, upstream attribution and licenses retain the original names.
+
+For the isolated test stack, always use deploy/compose.test.yaml with .local/test/compose.env. The local overlay selects the development project even if a test env file is supplied. Inspect config --format json and verify project name and published port before up. The image build alone does not deploy any running site.

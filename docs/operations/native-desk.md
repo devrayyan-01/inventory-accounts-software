@@ -1,15 +1,30 @@
-# Native Desk appearance
+# Simplified native Desk
 
-Use the existing app: Company A at http://company-a.localhost:8090/desk/accounts/accounting and Company B at http://company-b.localhost:8090/desk. Both use the same image/custom app and separate site databases/files. Company B still requires its own native onboarding.
+The application remains the native Desk, extended by distribution_suite. There is no separate frontend. Open the demo at http://demo.localhost:8090/desk; Company A at http://company-a.localhost:8090/desk and Company B at http://company-b.localhost:8090/desk. Company B retains its initial setup until actual business details are supplied.
 
-Hover over, focus, or tap the small top-centre handle to reveal Sidebar, Search, Theme, company identity and authorised System Administration controls. Theme opens the native Light/Dark/Automatic selector. Search uses native ERPNext suggestions. Existing module menus, submenus, lists, forms and reports remain available according to native permissions.
+## Navigation and appearance
 
-For a company logo, open System Administration, then Company Settings, choose the company, use its native image/avatar attachment control and save. Returning to another Desk page reloads the saved company identity. The toolbar uses the accessible default company or the sole accessible company; ambiguous cases show Companies rather than guessing an active company. Opening a Company record does not silently change accounting defaults. Cross-site company switching is later console work.
+Six business sections: Dashboard, Sales, Purchases, Inventory, Accounts and Reports. System Administration holds company settings and permitted configuration. The tall floating rail collapses to icons. Clicking a section opens its native submenu; choosing a destination, clicking outside or pressing Escape closes it. Reports and settings use collapsed groups. Former workspace URLs redirect to the relevant native list or dashboard, removing the large collections of unrelated links and tutorial cards.
 
-CSS and JavaScript live in distribution_suite/public/css/distribution_desk.bundle.css and public/js/distribution_desk.bundle.js. app_include_css/app_include_js load their content-hashed native bundles. Do not edit ERPNext/Frappe core assets or introduce a second frontend.
+Hover, focus or tap the top-centre handle for Sidebar, Search, Theme, Colours and company identity. Theme uses native Light/Dark/Automatic mode; Colours offers Rose, Violet, Ocean, Teal, Amber and Slate, saved per browser/site/user. Scroll handles follow the accent. The same rounded surfaces, compact typography, row spacing, menu/dialog styling and account-tree treatment apply across native screens. Images remain available in the native Product Image view.
 
-Build using the existing local-development runbook, tag inventory-accounts:native-desk, inspect its immutable digest, update only APP_IMAGE in the ignored environment file, run the corresponding Compose up -d --wait, and run bench --site <site> clear-cache. All application roles must use the same digest. Verify in the independent test environment before updating development.
+Company Settings is under System Administration. On a Company form, Details & attachments reveals the native logo/attachment controls and activity history. Opening a Company record does not change accounting defaults. The toolbar uses the accessible default company or sole accessible company; ambiguous cases show Companies.
 
-Rollback: replace APP_IMAGE with the pre_native_desk digest from deploy/versions.lock.json, run the same project-scoped Compose up -d --wait, clear each site's cache and verify login/Desk. Keep volumes and credentials intact. This image rollback was rehearsed on the test stack; it is not a database restore. The appearance release contains no schema migration.
+## Simplification boundaries
 
-Active local source/runtime checkout: Inventory Accounts Software/.local/worktrees/phase-01 on feat/phase-01-docker. The root checkout remains on main; use the active worktree for local Docker commands until integration.
+The catalogue filters native navigation/search/list report suggestions through existing permissions. It removes manufacturing, HR, projects, maintenance, assets and other unrelated module shortcuts. Known unrelated transaction creation buttons are omitted. Manufacturing/loyalty/subscription fields and tutorial text are hidden on targeted forms. Inventory Movement offers receipt, issue and transfer types. Values, ledgers, audit history and validation remain native. Report filters remain intact to avoid silently changing financial results; print/PDF/export remain permission-checked.
+
+Native onboarding and product promotions are disabled. Website Settings and Navbar Settings display ERP System with the custom icon and no login footer. Upstream licences, internal identifiers, source attribution and necessary backend dependencies remain intact. This is presentation scope: purchased-feature authorization and client/provider role boundaries remain Phase 2.
+
+## Deployment
+
+Build from the active phase-01 worktree using deploy/Dockerfile. Pin the built digest in APP_IMAGE. Always inspect Compose config's name and gateway before applying:
+
+- Test: .local/test/compose.env + deploy/compose.yaml + deploy/compose.test.yaml; inventory-accounts-test; port 8091.
+- Development: .local/dev/compose.env + deploy/compose.yaml + deploy/compose.local.yaml; inventory-accounts-dev; port 8090.
+
+Do not combine the test environment file with compose.local.yaml: that overlay selects the development project. Use up -d --wait and clear each site's cache after image changes. Apply presentation metadata with scripts/apply_terminology.py using its explicit container/site allowlist. after_install and after_migrate apply the same settings for future sites.
+
+Verify tests/acceptance/simple_ui.py on the exact test image before the development rollout. Check demo, Company A and Company B afterward. The previous healthy image is retained as inventory-accounts:pre-simple and versions.lock.json images.pre_simplification. To roll back appearance, restore that APP_IMAGE, run the correct project-scoped up -d --wait and clear caches. Branding/onboarding single-setting changes persist across image rollback; they do not alter accounting records. No schema migration is required.
+
+See ../evidence/simple-native-desk.md for the latest verification. The earlier trivio-desk-refinement.md records the preceding, superseded menu design.

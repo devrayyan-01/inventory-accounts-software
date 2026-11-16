@@ -1,6 +1,6 @@
 {
   "platform": "linux/amd64",
-  "status": "native-flow-restore-and-native-desk-verified",
+  "status": "simple-native-desk-verified",
   "sources": {
     "frappe_docker": {
       "url": "https://github.com/frappe/frappe_docker",
@@ -26,8 +26,10 @@
     "mariadb": "mariadb@sha256:d36f18d65a0459510b8b0f643b226a6d299e3206486e2b64ff20754a6d291707",
     "redis": "redis@sha256:91c71f9ea78fa3fe268ff832a985c48e592244f707993773f8b3e1b244ac1137",
     "bootstrap": "inventory-accounts@sha256:74b4dd758e90471cc1c13bba72ca10dc33ac5de57f9e3fd0d3b8e38f3eb3f205",
-    "application": "inventory-accounts@sha256:6bdc11640bda188fbe41e270aceab844ce8350b4b6e923b910f96f0d4aedbac0",
-    "pre_native_desk": "inventory-accounts@sha256:4996b5e0d86524ef3df77b89d501db94a9f459a04ea7822868b50f5f053472b1"
+    "application": "inventory-accounts@sha256:27aaca40d271570f9e402c6ca88ce04a97a028a90dcad8148b0038fff2ae414b",
+    "pre_refinement": "inventory-accounts@sha256:6bdc11640bda188fbe41e270aceab844ce8350b4b6e923b910f96f0d4aedbac0",
+    "pre_native_desk": "inventory-accounts@sha256:4996b5e0d86524ef3df77b89d501db94a9f459a04ea7822868b50f5f053472b1",
+    "pre_simplification": "inventory-accounts@sha256:ebe2afd236bedb5436b6957bfad1f2d82246c99b0259b9fbbdb008a30e845e49"
   },
   "observed_versions": {
     "python": "3.14.10",

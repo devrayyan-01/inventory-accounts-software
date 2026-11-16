@@ -52,6 +52,7 @@ class CreateSiteTests(unittest.TestCase):
             ("dev", "company-b.localhost", "local"),
             ("test", "restore.localhost", "test"),
             ("dev", "acceptance.localhost", "local"),
+            ("dev", "demo.localhost", "local"),
         ):
             with self.subTest(environment=environment, site=site):
                 with tempfile.TemporaryDirectory() as directory:

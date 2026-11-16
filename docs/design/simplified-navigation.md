@@ -1,8 +1,8 @@
 # Simplified application navigation
 
-Owner direction, 13 November 2026: customise the existing ERPNext Desk directly, including `/desk/accounts/accounting`. Keep every native module and submenu allowed by the company's enabled features and the user's permissions. The separate frontend and its sample-data preview have been removed at the owner's request. The six-tab replacement proposal is superseded; the feature groups below describe business scope, not replacement navigation.
+Owner direction, updated 14 November 2026: customise the existing Desk directly. Six business sections plus permitted System Administration expose the agreed distribution scope; unrelated native modules, workspace link grids and tutorials are omitted. This supersedes the 13 November keep-all-submenus direction. The separate frontend remains removed. Native components, backend dependencies and business data are retained. The feature groups below describe scope, including later business-phase extensions.
 
-Display names remain **ERP** and **System Administration**. The initial blue/dark-sidebar style is superseded by the approved Trivio reference: rounded professional surfaces, light/dark themes, a floating top appearance/search bar and a slim collapsible native sidebar.
+Display names remain **ERP System** and **System Administration**. The initial blue/dark-sidebar style is superseded by the approved Trivio reference: rounded professional surfaces, light/dark themes, a floating top appearance/search bar and a slim collapsible native sidebar.
 
 Implement through distribution_suite JavaScript/CSS/Python hooks. Reuse native AwesomeBar suggestions, ThemeSwitcher, forms, tables, dialogs and attachment controls. Keep core files, routes, application identifiers and attribution intact. The following scope includes native functionality, configuration and future custom work; listing a feature does not claim implementation or acceptance.
 

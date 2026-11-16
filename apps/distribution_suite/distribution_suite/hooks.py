@@ -6,6 +6,8 @@ app_email = "development@example.invalid"
 app_license = "gpl-3.0"
 
 extend_bootinfo = "distribution_suite.branding.extend_bootinfo"
+after_install = "distribution_suite.branding.apply_terminology_metadata"
+after_migrate = "distribution_suite.branding.apply_terminology_metadata"
 
 # Apps
 # ------------------
@@ -37,7 +39,13 @@ extend_bootinfo = "distribution_suite.branding.extend_bootinfo"
 
 # include js, css files in header of desk.html
 app_include_css = "distribution_desk.bundle.css"
-app_include_js = "distribution_desk.bundle.js"
+web_include_css = "/assets/distribution_suite/css/login.css"
+app_include_js = ["distribution_desk.bundle.js", "distribution_navigation.bundle.js", "simple_reports.bundle.js"]
+doctype_js = {name: "public/js/simple_forms.js" for name in [
+    "Company", "Item", "Customer", "Sales Invoice", "Purchase Invoice", "Sales Order",
+    "Purchase Order", "Delivery Note", "Purchase Receipt", "Print Format", "Accounts Settings", "User", "Stock Entry",
+]}
+page_js = {"dashboard-view": "public/js/simple_dashboard.js"}
 
 # include js, css files in header of web template
 # web_include_css = "/assets/distribution_suite/css/distribution_suite.css"

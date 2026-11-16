@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "distribution_suite/hooks.py": {
-    "mtime": 1794589552.1384926,
-    "seen": 1794590335.571821,
-    "ast_hash": "119abdde87a83b561aa0c9b194311126",
+    "mtime": 1794600260.659411,
+    "seen": 1794600701.7702196,
+    "ast_hash": "55e47e342f7d87963c799667719967ed",
     "semantic_hash": ""
   },
   "distribution_suite/patches/__init__.py": {
@@ -78,15 +78,51 @@
     "semantic_hash": ""
   },
   "distribution_suite/branding.py": {
-    "mtime": 1794584642.9497151,
-    "seen": 1794585920.890535,
-    "ast_hash": "b1586068e0d8dc165d692b1f2f83160e",
+    "mtime": 1794599762.0678918,
+    "seen": 1794600209.3274624,
+    "ast_hash": "7d88fbc4ea4130e6f8ba24106cb4f1bb",
     "semantic_hash": ""
   },
   "distribution_suite/public/js/distribution_desk.bundle.js": {
-    "mtime": 1794590140.8982873,
-    "seen": 1794590335.5718324,
-    "ast_hash": "85ab8a3f9ad54ba74a1458800f2f1cc4",
+    "mtime": 1794600148.9134023,
+    "seen": 1794600209.327478,
+    "ast_hash": "dfaa9827e00b39cb2773f102aeae9bae",
+    "semantic_hash": ""
+  },
+  "distribution_suite/public/images/erp-system.svg": {
+    "mtime": 1794592760.853209,
+    "seen": 1794593254.6253028,
+    "ast_hash": "2bacd1a7c95c30bffed9b3b44c6c9dad",
+    "semantic_hash": ""
+  },
+  "distribution_suite/navigation.py": {
+    "mtime": 1794599245.683682,
+    "seen": 1794600209.3274732,
+    "ast_hash": "4985e493ba04d825bfd5d0af0494fb16",
+    "semantic_hash": ""
+  },
+  "distribution_suite/public/js/distribution_navigation.bundle.js": {
+    "mtime": 1794599938.4359074,
+    "seen": 1794600209.3274798,
+    "ast_hash": "d697647e5443b6236a8a834a3549468d",
+    "semantic_hash": ""
+  },
+  "distribution_suite/public/js/simple_dashboard.js": {
+    "mtime": 1794600072.6403654,
+    "seen": 1794600209.3274817,
+    "ast_hash": "2612decc8eccd9520ff0777145a687f9",
+    "semantic_hash": ""
+  },
+  "distribution_suite/public/js/simple_forms.js": {
+    "mtime": 1794600148.7492208,
+    "seen": 1794600209.3274837,
+    "ast_hash": "ffe3d039384bb08a94480e224ff49482",
+    "semantic_hash": ""
+  },
+  "distribution_suite/public/js/simple_reports.bundle.js": {
+    "mtime": 1794599835.8844147,
+    "seen": 1794600209.327485,
+    "ast_hash": "fb76a53769fe2da45141cac788e8f9cd",
     "semantic_hash": ""
   }
 }

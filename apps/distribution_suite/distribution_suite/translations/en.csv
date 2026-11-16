@@ -1,0 +1,671 @@
+"
+			The Batch {0} of an item {1} has negative stock in the warehouse {2}{3}.
+			Please add a stock quantity of {4} to proceed with this entry.
+			If it is not possible to make an adjustment entry, please enable 'Allow Negative Stock for Batch' in the batch {0} or in the Stock Settings to proceed.
+			However, enabling this setting may lead to negative stock in the system.
+			So please ensure the stock levels are adjusted as soon as possible to maintain the correct valuation rate.","
+			The Batch {0} of an item {1} has negative inventory in the warehouse {2}{3}.
+			Please add an inventory quantity of {4} to proceed with this entry.
+			If it is not possible to make an adjustment entry, please enable 'Allow Negative Inventory for Batch' in the batch {0} or in the Inventory Settings to proceed.
+			However, enabling this setting may lead to negative inventory in the system.
+			So please ensure the inventory levels are adjusted as soon as possible to maintain the correct valuation rate."
+# In Stock,# In Inventory
+'Has Serial No' can not be 'Yes' for non-stock item,'Has Serial No' can not be 'Yes' for non-inventory item
+'Update Stock' can not be checked because items are not delivered via {0},'Update Inventory' can not be checked because items are not delivered via {0}
+'Update Stock' cannot be checked for fixed asset sale,'Update Inventory' cannot be checked for fixed asset sale
+(C) Change in Stock Value,(C) Change in Inventory Value
+(D) Balance Stock Value,(D) Balance Inventory Value
+(D) Expected Change in Stock Value,(D) Expected Change in Inventory Value
+(E) Balance Stock Value in Queue,(E) Balance Inventory Value in Queue
+(F) Change in Stock Value,(F) Change in Inventory Value
+(G) Balance Stock Value,(G) Balance Inventory Value
+(G) Sum of Change in Stock Value,(G) Sum of Change in Inventory Value
+(H) Change in Stock Value (FIFO Queue),(H) Change in Inventory Value (FIFO Queue)
+(H) Expected Balance Stock Value,(H) Expected Balance Inventory Value
+"<div class=""well"">
+    Edit list of Series in the box. Rules:
+    <ul>
+        <li>Each Series Prefix on a new line.</li>
+        <li>Allowed special characters are ""/"" and ""-""</li>
+        <li>
+            Optionally, set the number of digits in the series using dot (.)
+            followed by hashes (#). For example, "".####"" means that the series
+            will have four digits. Default is five digits.
+        </li>
+        <li>
+            You can also use variables in the series name by putting them
+            between (.) dots
+            <br>
+            Supported Variables:
+            <ul>
+                <li><code>.YYYY.</code> - Year in 4 digits</li>
+                <li><code>.YY.</code> - Year in 2 digits</li>
+                <li><code>.MM.</code> - Month</li>
+                <li><code>.DD.</code> - Day of month</li>
+                <li><code>.WW.</code> - Week of the year</li>
+                <li>
+                    <code>.{fieldname}.</code> - fieldname on the document e.g.
+                    <code>branch</code>
+                </li>
+                <li><code>.FY.</code> - Fiscal Year (requires ERPNext to be installed)</li>
+                <li><code>.ABBR.</code> - Company Abbreviation (requires ERPNext to be installed)</li>
+            </ul>
+        </li>
+    </ul>
+    Examples:
+    <ul>
+        <li>INV-</li>
+        <li>INV-10-</li>
+        <li>INVK-</li>
+        <li>INV-.YYYY.-.{branch}.-.MM.-.####</li>
+    </ul>
+</div>
+<br>
+","<div class=""well"">
+    Edit list of Series in the box. Rules:
+    <ul>
+        <li>Each Series Prefix on a new line.</li>
+        <li>Allowed special characters are ""/"" and ""-""</li>
+        <li>
+            Optionally, set the number of digits in the series using dot (.)
+            followed by hashes (#). For example, "".####"" means that the series
+            will have four digits. Default is five digits.
+        </li>
+        <li>
+            You can also use variables in the series name by putting them
+            between (.) dots
+            <br>
+            Supported Variables:
+            <ul>
+                <li><code>.YYYY.</code> - Year in 4 digits</li>
+                <li><code>.YY.</code> - Year in 2 digits</li>
+                <li><code>.MM.</code> - Month</li>
+                <li><code>.DD.</code> - Day of month</li>
+                <li><code>.WW.</code> - Week of the year</li>
+                <li>
+                    <code>.{fieldname}.</code> - fieldname on the document e.g.
+                    <code>branch</code>
+                </li>
+                <li><code>.FY.</code> - Fiscal Year (requires ERP System to be installed)</li>
+                <li><code>.ABBR.</code> - Company Abbreviation (requires ERP System to be installed)</li>
+            </ul>
+        </li>
+    </ul>
+    Examples:
+    <ul>
+        <li>INV-</li>
+        <li>INV-10-</li>
+        <li>INVK-</li>
+        <li>INV-.YYYY.-.{branch}.-.MM.-.####</li>
+    </ul>
+</div>
+<br>
+"
+"<h3>About Product Bundle</h3>
+
+<p>Aggregate group of <b>Items</b> into another <b>Item</b>. This is useful if you are bundling a certain <b>Items</b> into a package and you maintain stock of the packed <b>Items</b> and not the aggregate <b>Item</b>.</p>
+<p>The package <b>Item</b> will have <code>Is Stock Item</code> as <b>No</b> and <code>Is Sales Item</code> as <b>Yes</b>.</p>
+<h4>Example:</h4>
+<p>If you are selling Laptops and Backpacks separately and have a special price if the customer buys both, then the Laptop + Backpack will be a new Product Bundle Item.</p>","<h3>About Product Bundle</h3>
+
+<p>Aggregate group of <b>Items</b> into another <b>Item</b>. This is useful if you are bundling a certain <b>Items</b> into a package and you maintain inventory of the packed <b>Items</b> and not the aggregate <b>Item</b>.</p>
+<p>The package <b>Item</b> will have <code>Is Inventory Item</code> as <b>No</b> and <code>Is Sales Item</code> as <b>Yes</b>.</p>
+<h4>Example:</h4>
+<p>If you are selling Laptops and Backpacks separately and have a special price if the customer buys both, then the Laptop + Backpack will be a new Product Bundle Item.</p>"
+"A kind of stock entry, like material transfer or manufacture.","A kind of inventory entry, like material transfer or manufacture."
+A place where you keep stock.,A place where you keep inventory.
+"A product or service you buy, sell or keep in stock.","A product or service you buy, sell or keep in inventory."
+Accepted Qty in Stock UOM,Accepted Qty in Inventory UOM
+Accepted Stock Value Difference,Accepted Inventory Value Difference
+"According to the BOM {0}, the Item '{1}' is missing in the stock entry.","According to the BOM {0}, the Item '{1}' is missing in the inventory entry."
+"Account to track value added to stock via Stock Entry, Stock Reconciliation or Landed Cost Voucher","Account to track value added to inventory via Inventory Entry, Inventory Reconciliation or Landed Cost Voucher"
+Account {0} must be a non-group account of type Stock,Account {0} must be a non-group account of type Inventory
+Account: {0} can only be updated via Stock Transactions,Account: {0} can only be updated via Inventory Transactions
+Accounting Entry for LCV in Stock Entry {0},Accounting Entry for LCV in Inventory Entry {0}
+Accounting Entry for Stock,Accounting Entry for Inventory
+Add Opening Stock,Add Opening Inventory
+Add Safety Stock,Add Safety Inventory
+Add Stock,Add Inventory
+Add an item you stock,Add an item you inventory
+Add to Transit cannot be enabled on the standard Stock Entry Type {0}. Create a separate Stock Entry Type for transit transfers.,Add to Transit cannot be enabled on the standard Inventory Entry Type {0}. Create a separate Inventory Entry Type for transit transfers.
+Additional Discount per Stock Unit,Additional Discount per Inventory Unit
+"Adjustment Entry can only be used by the system from the Stock Valuation Comparison report. Users can only select the purpose Opening Stock to add opening stock, or Stock Reconciliation to update stock quantity or valuation rate.","Adjustment Entry can only be used by the system from the Inventory Valuation Comparison report. Users can only select the purpose Opening Inventory to add opening inventory, or Inventory Reconciliation to update inventory quantity or valuation rate."
+Against Stock Entry,Against Inventory Entry
+All Stock Ledger Entries and Serial and Batch Bundles of the selected vouchers will be cancelled and reposting will be queued. Continue?,All Inventory Ledger Entries and Serial and Batch Bundles of the selected vouchers will be cancelled and reposting will be queued. Continue?
+Allocate Full Amount to Stock Items,Allocate Full Amount to Inventory Items
+Allow Negative Stock,Allow Negative Inventory
+Allow Negative Stock for Batch,Allow Negative Inventory for Batch
+Allow negative stock,Allow negative inventory
+Allow negative stock for Batch,Allow negative inventory for Batch
+"Allow stock to go below zero for this item, even if negative stock is disabled in Stock Settings.","Allow inventory to go below zero for this item, even if negative inventory is disabled in Inventory Settings."
+Allow substituting this item with an alternative from the Item Alternative list when stock is unavailable.,Allow substituting this item with an alternative from the Item Alternative list when inventory is unavailable.
+Allow to edit stock UOM qty for Purchase documents,Allow to edit inventory UOM qty for Purchase documents
+Allow to edit stock UOM qty for Sales documents,Allow to edit inventory UOM qty for Sales documents
+Allow to edit stock UOM qty for Stock Entry,Allow to edit inventory UOM qty for Inventory Entry
+"An extra way to tag stock, like a rack or bin.","An extra way to tag inventory, like a rack or bin."
+As per Stock UOM,As per Inventory UOM
+"As there are reserved stock, you cannot disable {0}.","As there are reserved inventory, you cannot disable {0}."
+Asset Capitalization Stock Item,Asset Capitalization Inventory Item
+At Row #{0}: The picked quantity {1} for the item {2} is greater than available stock {3} for the batch {4} in the warehouse {5}. Please restock the item.,At Row #{0}: The picked quantity {1} for the item {2} is greater than available inventory {3} for the batch {4} in the warehouse {5}. Please restock the item.
+At Row #{0}: The picked quantity {1} for the item {2} is greater than available stock {3} in the warehouse {4}.,At Row #{0}: The picked quantity {1} for the item {2} is greater than available inventory {3} in the warehouse {4}.
+At least one raw material item must be present in the stock entry for the type {0},At least one raw material item must be present in the inventory entry for the type {0}
+"At row #{0}: the Difference Account must not be a Stock type account, please change the Account Type for the account {1} or select a different account","At row #{0}: the Difference Account must not be an inventory type account, please change the Account Type for the account {1} or select a different account"
+Auto reserve Stock for Sales Order on Purchase,Auto reserve Inventory for Sales Order on Purchase
+Auto reserve stock,Auto reserve inventory
+Available Stock,Available Inventory
+Available Stock for Packing Items,Available Inventory for Packing Items
+Avg Rate (Balance Stock),Avg Rate (Balance Inventory)
+BOM Stock Analysis,BOM Inventory Analysis
+BOM does not contain any stock item,BOM does not contain any inventory item
+Backdated Stock Entry,Backdated Inventory Entry
+Balance Qty (Stock),Balance Qty (Inventory)
+Balance Stock Qty,Balance Inventory Qty
+Balance Stock Value,Balance Inventory Value
+Basic Rate (as per Stock UOM),Basic Rate (as per Inventory UOM)
+Book Stock Expense GL Entries,Book Inventory Expense GL Entries
+"Books Purchase Expense and Expenses Added To Stock account pairs against stock value. On enabling this, the accounts become mandatory in Company or Item Defaults for Purchase Receipt, Purchase Invoice, Stock Entry, Stock Reconciliation and Landed Cost Voucher","Books Purchase Expense and Expenses Added To Inventory account pairs against inventory value. On enabling this, the accounts become mandatory in Company or Item Defaults for Purchase Receipt, Purchase Invoice, Inventory Entry, Inventory Reconciliation and Landed Cost Voucher"
+Buying,Purchases
+"Cancel Asset Repair {0} instead, it cancels this Stock Entry","Cancel Asset Repair {0} instead, it cancels this Inventory Entry"
+Cancel Stock Ledger Entries,Cancel Inventory Ledger Entries
+Cannot be a fixed asset item as Stock Ledger is created.,Cannot be a fixed asset item as Inventory Ledger is created.
+Cannot cancel Stock Closing Entry {0} because the later Stock Closing Entry {1} is built on it. Cancel {1} first.,Cannot cancel Inventory Closing Entry {0} because the later Inventory Closing Entry {1} is built on it. Cancel {1} first.
+"Cannot cancel Stock Reservation Entry {0}, as it has used in the work order {1}. Please cancel the work order first or unreserved the stock","Cannot cancel Inventory Reservation Entry {0}, as it has used in the work order {1}. Please cancel the work order first or unreserved the inventory"
+Cannot cancel because submitted Stock Entry {0} exists,Cannot cancel because submitted Inventory Entry {0} exists
+Cannot cancel this Manufacturing Stock Entry as quantity of Finished Good produced cannot be less than quantity delivered in the linked Subcontracting Inward Order.,Cannot cancel this Manufacturing Inventory Entry as quantity of Finished Good produced cannot be less than quantity delivered in the linked Subcontracting Inward Order.
+Cannot change Attributes after stock transaction. Make a new Item and transfer stock to the new Item,Cannot change Attributes after inventory transaction. Make a new Item and transfer inventory to the new Item
+Cannot change Variant properties after stock transaction. You will have to make a new Item to do this.,Cannot change Variant properties after inventory transaction. You will have to make a new Item to do this.
+Cannot create Stock Reservation Entries for future dated Purchase Receipts.,Cannot create Inventory Reservation Entries for future dated Purchase Receipts.
+Cannot create a pick list for Sales Order {0} because it has reserved stock. Please unreserve the stock in order to create a pick list.,Cannot create a pick list for Sales Order {0} because it has reserved inventory. Please unreserve the inventory in order to create a pick list.
+"Cannot delete Serial No {0}, as it is used in stock transactions","Cannot delete Serial No {0}, as it is used in inventory transactions"
+"Cannot disable perpetual inventory, as there are existing Stock Ledger Entries for the company {0}. Please cancel the stock transactions first and try again.","Cannot disable perpetual inventory, as there are existing Inventory Ledger Entries for the company {0}. Please cancel the inventory transactions first and try again."
+Cannot disable {0} as it may lead to incorrect stock valuation.,Cannot disable {0} as it may lead to incorrect inventory valuation.
+Cannot disassemble {0} qty against Stock Entry {1}. Only {2} qty available to disassemble.,Cannot disassemble {0} qty against Inventory Entry {1}. Only {2} qty available to disassemble.
+"Cannot enable Item-wise Inventory Account, as there are existing Stock Ledger Entries for the company {0} with Warehouse-wise Inventory Account. Please cancel the stock transactions first and try again.","Cannot enable Item-wise Inventory Account, as there are existing Inventory Ledger Entries for the company {0} with Warehouse-wise Inventory Account. Please cancel the inventory transactions first and try again."
+Cannot generate the closing balance of Stock Closing Entry {0} while Repost Item Valuation entries dated on or before {1} are pending. Try again once they are completed.,Cannot generate the closing balance of Inventory Closing Entry {0} while Repost Item Valuation entries dated on or before {1} are pending. Try again once they are completed.
+Cannot regenerate Stock Closing Entry {0} because the later Stock Closing Entry {1} is built on it. Cancel {1} first.,Cannot regenerate Inventory Closing Entry {0} because the later Inventory Closing Entry {1} is built on it. Cancel {1} first.
+Capacity (Stock UOM),Capacity (Inventory UOM)
+Capacity in Stock UOM,Capacity in Inventory UOM
+Change in Stock Value,Change in Inventory Value
+Check your stock levels,Check your inventory levels
+Click this button if you encounter a negative stock error for a serial or batch item. The system will fetch the available serials or batches automatically.,Click this button if you encounter a negative inventory error for a serial or batch item. The system will fetch the available serials or batches automatically.
+Closes stock balances for a period so reports run faster.,Closes inventory balances for a period so reports run faster.
+Company Abbreviation (requires ERPNext to be installed),Company Abbreviation (requires ERP System to be installed)
+Company cannot be changed for Warehouse {0} as it has stock transactions,Company cannot be changed for Warehouse {0} as it has inventory transactions
+Complete Stock Onboarding,Complete Inventory Onboarding
+Consumed Stock Items,Consumed Inventory Items
+"Consumed Stock Items, Consumed Asset Items or Consumed Service Items is mandatory for Capitalization","Consumed Inventory Items, Consumed Asset Items or Consumed Service Items is mandatory for Capitalization"
+Consumed Stock Total Value,Consumed Inventory Total Value
+Control Historical Stock Transactions,Control Historical Inventory Transactions
+Controls how raw materials are consumed during the ‘Manufacture’ stock entry.,Controls how raw materials are consumed during the ‘Manufacture’ inventory entry.
+Conversion factor for item {0} has been reset to 1.0 as the uom {1} is same as stock uom {2}.,Conversion factor for item {0} has been reset to 1.0 as the uom {1} is same as inventory uom {2}.
+Create Opening Stock,Create Opening Inventory
+Create Stock Entry,Create Inventory Entry
+Create Stock Reconciliation,Create Inventory Reconciliation
+Create a Stock Closing Entry for the entire company with To Date as {0} before submitting the Period Closing Voucher.,Create an inventory Closing Entry for the entire company with To Date as {0} before submitting the Period Closing Voucher.
+Create an incoming stock transaction for the Item.,Create an incoming inventory transaction for the Item.
+Creating Opening Stock Entry...,Creating Opening Inventory Entry...
+Creating Stock Entry,Creating Inventory Entry
+Current Stock,Current Inventory
+Default Stock UOM,Default Inventory UOM
+Default Stock Valuation Method,Default Inventory Valuation Method
+Defaults to the company's Stock Adjustment Account,Defaults to the company's Inventory Adjustment Account
+Delete Accounting and Stock Ledger entries on deletion of transaction,Delete Accounting and Inventory Ledger entries on deletion of transaction
+Delivered Qty (in Stock UOM),Delivered Qty (in Inventory UOM)
+"Difference Account must be a Asset/Liability type account (Temporary Opening), since this Stock Entry is an Opening Entry","Difference Account must be a Asset/Liability type account (Temporary Opening), since this Inventory Entry is an Opening Entry"
+"Difference Account must be a Asset/Liability type account, since this Stock Reconciliation is an Opening Entry","Difference Account must be a Asset/Liability type account, since this Inventory Reconciliation is an Opening Entry"
+Difference Account {0} cannot be a Stock account,Difference Account {0} cannot be an inventory account
+Difference between the Stock Asset accounts balance and the Stock Balance value accepted while submitting,Difference between the Inventory Asset accounts balance and the Inventory Balance value accepted while submitting
+"Due to stock closing entry {0}, you cannot repost item valuation before {1}","Due to inventory closing entry {0}, you cannot repost item valuation before {1}"
+Duplicate Stock Closing Entry,Duplicate Inventory Closing Entry
+ERPNext,ERP System
+ERPNext Integrations,ERP System Integrations
+ERPNext Settings,ERP System Settings
+ERPNext User ID,ERP System User ID
+ERPNext will make a stock ledger entry for each transaction of this item. Keep unchecked for non-stock or service items.,ERP System will make an inventory ledger entry for each transaction of this item. Keep unchecked for non-inventory or service items.
+"Each operation produces its own output item and puts it in stock, for example Cut Sheet, then Painted Sheet, then the final Box.","Each operation produces its own output item and puts it in inventory, for example Cut Sheet, then Painted Sheet, then the final Box."
+Enable Allow Partial Reservation in the Stock Settings to reserve partial stock.,Enable Allow Partial Reservation in the Inventory Settings to reserve partial inventory.
+Enable Automatically Create New Batch when entering Opening Stock for a batched item.,Enable Automatically Create New Batch when entering Opening Inventory for a batched item.
+Enable Provisional Accounting For Non Stock Items,Enable Provisional Accounting For Non Inventory Items
+Enable if this item is provided by a customer and received via Stock Entry.,Enable if this item is provided by a customer and received via Inventory Entry.
+Enable stock reservation,Enable inventory reservation
+Enable to make this supplier selectable as a transporter on Delivery Notes and Stock Entries,Enable to make this supplier selectable as a transporter on Delivery Notes and Inventory Entries
+Enter the opening stock units.,Enter the opening inventory units.
+Enter the stock you have today,Enter the inventory you have today
+"Every movement of every item, in and out, with the balance after each. See [Stock Ledger](https://docs.frappe.io/erpnext/user/manual/en/stock-ledger).","Every movement of every item, in and out, with the balance after each. See [Inventory Ledger](https://docs.frappe.io/erpnext/user/manual/en/stock-ledger)."
+"Example: ABCD.#####. If series is set and Batch No is not mentioned in transactions, then automatic batch number will be created based on this series. If you always want to explicitly mention Batch No for this item, leave this blank. Note: this setting will take priority over the Naming Series Prefix in Stock Settings.","Example: ABCD.#####. If series is set and Batch No is not mentioned in transactions, then automatic batch number will be created based on this series. If you always want to explicitly mention Batch No for this item, leave this blank. Note: this setting will take priority over the Naming Series Prefix in Inventory Settings."
+Expected Stock Value,Expected Inventory Value
+Expenses Added To Stock Account,Expenses Added To Inventory Account
+Expenses Added To Stock Contra Account,Expenses Added To Inventory Contra Account
+Expenses Added To Stock for Item {0},Expenses Added To Inventory for Item {0}
+"FIFO Stock Queue (qty, rate)","FIFO Inventory Queue (qty, rate)"
+Finished Good {0} must be a stock item.,Finished Good {0} must be an inventory item.
+"Finished good quantity being consumed ({0} in stock UOM) must equal the quantity to disassemble ({1}). Do not change the UOM, conversion factor or quantity of the finished good row.","Finished good quantity being consumed ({0} in inventory UOM) must equal the quantity to disassemble ({1}). Do not change the UOM, conversion factor or quantity of the finished good row."
+Fiscal Year (requires ERPNext to be installed),Fiscal Year (requires ERP System to be installed)
+Fixed Asset Item must be a non-stock item.,Fixed Asset Item must be a non-inventory item.
+For All Stock Asset Accounts,For All Inventory Asset Accounts
+"For Return Invoices with Stock effect, '0' qty Items are not allowed. Following rows are affected: {0}","For Return Invoices with Inventory effect, '0' qty Items are not allowed. Following rows are affected: {0}"
+"For the {0}, no stock is available for the return in the warehouse {1}.","For the {0}, no inventory is available for the return in the warehouse {1}."
+Framework,System Administration
+Frappe CRM data synchronization is not enabled on ERPNext. Contact System Manager of ERPNext.,Frappe CRM data synchronization is not enabled on ERP System. Contact System Manager of ERP System.
+"From the store to the shop floor, or between branches. See [Stock Entry](https://docs.frappe.io/erpnext/user/manual/en/stock-entry).","From the store to the shop floor, or between branches. See [Inventory Entry](https://docs.frappe.io/erpnext/user/manual/en/stock-entry)."
+Generate Stock Closing Entry,Generate Inventory Closing Entry
+Get Current Stock,Get Current Inventory
+Get Stock,Get Inventory
+Get to know ERPNext,Get to know ERP System
+"How items, warehouses and stock transactions work.","How items, warehouses and inventory transactions work."
+"How much of each item is on your shelves, and what it is worth. From here, every receipt and delivery keeps it up to date. See [Stock Reconciliation](https://docs.frappe.io/erpnext/user/manual/en/stock-reconciliation).","How much of each item is on your shelves, and what it is worth. From here, every receipt and delivery keeps it up to date. See [Inventory Reconciliation](https://docs.frappe.io/erpnext/user/manual/en/stock-reconciliation)."
+"If checked, Stock will be reserved on <b>Submit</b>","If checked, Inventory will be reserved on <b>Submit</b>"
+"If checked, the entire amount (e.g. Freight) is allocated to the valuation of stock & asset items only. If unchecked, the amount is distributed across all items and the portion belonging to non-stock items is not added to valuation.","If checked, the entire amount (e.g. Freight) is allocated to the valuation of inventory & asset items only. If unchecked, the amount is distributed across all items and the portion belonging to non-inventory items is not added to valuation."
+"If checked, updates inventory; stock and accounting entries are created together. Leave unchecked if a Delivery Note is created separately.","If checked, updates inventory; inventory and accounting entries are created together. Leave unchecked if a Delivery Note is created separately."
+"If checked, updates inventory; stock and accounting entries are created together. Leave unchecked if a Purchase Receipt is created separately.","If checked, updates inventory; inventory and accounting entries are created together. Leave unchecked if a Purchase Receipt is created separately."
+"If enabled, a weekly scheduler scans the Stock Ledger Variance for item-warehouses with incorrect valuation in the current financial year and auto-creates Item & Warehouse based reposts to fix them.","If enabled, a weekly scheduler scans the Inventory Ledger Variance for item-warehouses with incorrect valuation in the current financial year and auto-creates Item & Warehouse based reposts to fix them."
+"If enabled, do not update serial / batch values in the stock transactions on creation of auto Serial 
+ / Batch Bundle. ","If enabled, do not update serial / batch values in the inventory transactions on creation of auto Serial 
+ / Batch Bundle. "
+"If enabled, the Secondary Items generated against a Finished Good will also be added in the Stock Entry when delivering that Finished Good.","If enabled, the Secondary Items generated against a Finished Good will also be added in the Inventory Entry when delivering that Finished Good."
+"If enabled, the source and target warehouse in the Material Transfer Stock Entry must be different else an error will be thrown. If inventory dimensions are present, same source and target warehouse can be allowed but atleast any one of the inventory dimension fields must be different.","If enabled, the source and target warehouse in the Material Transfer Inventory Entry must be different else an error will be thrown. If inventory dimensions are present, same source and target warehouse can be allowed but atleast any one of the inventory dimension fields must be different."
+"If enabled, the system will allow negative stock entries for the batch. But, this may lead to incorrect valuation rates, so it is recommended to avoid using this option. The system will permit negative stock only when it is caused by backdated entries and will validate and block negative stock in all other cases.","If enabled, the system will allow negative inventory entries for the batch. But, this may lead to incorrect valuation rates, so it is recommended to avoid using this option. The system will permit negative inventory only when it is caused by backdated entries and will validate and block negative inventory in all other cases."
+"If enabled, the system will allow negative stock entries for this batch, overriding the 'Allow negative stock for Batch' setting in Stock Settings. This may lead to incorrect valuation rates, so it is recommended to avoid using this option.","If enabled, the system will allow negative inventory entries for this batch, overriding the 'Allow negative inventory for Batch' setting in Inventory Settings. This may lead to incorrect valuation rates, so it is recommended to avoid using this option."
+"If items in stock, proceed with Material Transfer or Purchase.","If items in inventory, proceed with Material Transfer or Purchase."
+"If mentioned, the system will allow only the users with this Role to create or modify any stock transaction earlier than the latest stock transaction for a specific item and warehouse. If set as blank, it allows all users to create/edit back-dated transactions.","If mentioned, the system will allow only the users with this Role to create or modify any inventory transaction earlier than the latest inventory transaction for a specific item and warehouse. If set as blank, it allows all users to create/edit back-dated transactions."
+"If this option is configured 'Yes', ERPNext will prevent you from creating a Purchase Invoice or Receipt without creating a Purchase Order first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Order' checkbox in the Supplier master.","If this option is configured 'Yes', ERP System will prevent you from creating a Purchase Invoice or Receipt without creating a Purchase Order first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Order' checkbox in the Supplier master."
+"If this option is configured 'Yes', ERPNext will prevent you from creating a Purchase Invoice without creating a Purchase Receipt first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Receipt' checkbox in the Supplier master.","If this option is configured 'Yes', ERP System will prevent you from creating a Purchase Invoice without creating a Purchase Receipt first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Receipt' checkbox in the Supplier master."
+"If you are maintaining stock of this Item in your Inventory, ERPNext will make a stock ledger entry for each transaction of this item.","If you are maintaining inventory of this Item in your Inventory, ERP System will make an inventory ledger entry for each transaction of this item."
+Ignore Empty Stock,Ignore Empty Inventory
+In Stock,In Inventory
+In stock,In inventory
+Include Non Stock Items,Include Non Inventory Items
+Include Safety Stock in Required Qty Calculation,Include Safety Inventory in Required Qty Calculation
+Include Zero Stock Items,Include Zero Inventory Items
+Incorrect Stock Asset Account in {0},Incorrect Inventory Asset Account in {0}
+Incorrect Stock Entry,Incorrect Inventory Entry
+Incorrect Stock Value Report,Incorrect Inventory Value Report
+Individual Stock Ledger Entry cannot be cancelled.,Individual Inventory Ledger Entry cannot be cancelled.
+Insufficient Stock,Insufficient Inventory
+Insufficient Stock for Batch,Insufficient Inventory for Batch
+Insufficient Stock for Product Bundle Items,Insufficient Inventory for Product Bundle Items
+Inventory Dimension Negative Stock,Inventory Dimension Negative Inventory
+Inventory Dimension {0} cannot be deleted as stock transactions exist against it,Inventory Dimension {0} cannot be deleted as inventory transactions exist against it
+Is Stock Item,Is Inventory Item
+It can take upto few hours for accurate stock values to be visible after merging items.,It can take upto few hours for accurate inventory values to be visible after merging items.
+It has no stock transactions by then.,It has no inventory transactions by then.
+Item Out of Stock,Item Out of Inventory
+Item Price Stock,Item Price Inventory
+Item {0} ignored since it is not a stock item,Item {0} ignored since it is not an inventory item
+"Item {0} in Warehouse {1} was adjusted by {2} on {3}, so no stock transaction dated before it can be posted or cancelled. Post it on or after that date, or cancel the Adjustment Entry first.","Item {0} in Warehouse {1} was adjusted by {2} on {3}, so no inventory transaction dated before it can be posted or cancelled. Post it on or after that date, or cancel the Adjustment Entry first."
+Item {0} is not a stock Item,Item {0} is not an inventory Item
+Item {0} is not a stock item.,Item {0} is not an inventory item.
+Item {0} must be a Non-Stock Item,Item {0} must be a Non-Inventory Item
+Item {0} must be a non-stock item,Item {0} must be a non-inventory item
+Item {0} must be a stock Item,Item {0} must be an inventory Item
+Item {0} quantity ({1} in stock UOM) does not match the BOM quantity {2}.,Item {0} quantity ({1} in inventory UOM) does not match the BOM quantity {2}.
+Its stock qty and value are already right on this date.,Its inventory qty and value are already right on this date.
+"Its stock should be negative on this date, which cannot be counted in.","Its inventory should be negative on this date, which cannot be counted in."
+Keep track of your stock,Keep track of your inventory
+Last Stock Transaction for item {0} under warehouse {1} was on {2}.,Last Inventory Transaction for item {0} under warehouse {1} was on {2}.
+Later Stock Closing Entry Exists,Later Inventory Closing Entry Exists
+Limit timeslot for Stock Reposting,Limit timeslot for Inventory Reposting
+Made from Stock Valuation Comparison,Made from Inventory Valuation Comparison
+Maintain Stock,Maintain Inventory
+Make Stock Entry,Make Inventory Entry
+Material Request used to make this Stock Entry,Material Request used to make this Inventory Entry
+Max Qty (As Per Stock UOM),Max Qty (As Per Inventory UOM)
+Min Qty (As Per Stock UOM),Min Qty (As Per Inventory UOM)
+"Minimum quantity should be as per Stock UOM
+
+","Minimum quantity should be as per Inventory UOM
+
+"
+Minimum stock level to maintain as a buffer. Used to calculate recommended reorder level: Reorder Level = Safety Stock + (Average Daily Consumption × Lead Time).,Minimum inventory level to maintain as a buffer. Used to calculate recommended reorder level: Reorder Level = Safety Inventory + (Average Daily Consumption × Lead Time).
+Move Stock,Move Inventory
+Move stock between warehouses,Move inventory between warehouses
+Move the raw materials to the Work In Progress warehouse {0} first. Click Move Materials on Job Card {1} and submit the Stock Entry it opens. Then click Start Job.,Move the raw materials to the Work In Progress warehouse {0} first. Click Move Materials on Job Card {1} and submit the Inventory Entry it opens. Then click Start Job.
+"Moves, receives, issues or manufactures stock.","Moves, receives, issues or manufactures inventory."
+Negative Stock,Negative Inventory
+Negative Stock Error,Negative Inventory Error
+New Serial No cannot have Warehouse. Warehouse must be set by Stock Entry or Purchase Receipt,New Serial No cannot have Warehouse. Warehouse must be set by Inventory Entry or Purchase Receipt
+No Stock Available Currently,No Inventory Available Currently
+No default warehouse set for this company. Entry will use Stock Settings default.,No default warehouse set for this company. Entry will use Inventory Settings default.
+No difference found for stock account {0},No difference found for inventory account {0}
+No reserved stock to unreserve.,No reserved inventory to unreserve.
+No stock available for this batch.,No inventory available for this batch.
+No stock ledger entries were created. Please set the quantity or valuation rate for the items properly and try again.,No inventory ledger entries were created. Please set the quantity or valuation rate for the items properly and try again.
+No stock transactions can be created or modified before this date.,No inventory transactions can be created or modified before this date.
+Non stock items,Non inventory items
+Non-phantom BOM cannot be created for non-stock item {0}.,Non-phantom BOM cannot be created for non-inventory item {0}.
+Not Enough Stock,Not Enough Inventory
+Not allowed to update stock transactions older than {0},Not allowed to update inventory transactions older than {0}
+Not in Stock,Not in Inventory
+Not in stock,Not in inventory
+"Note: To merge the items, create a separate Stock Reconciliation for the old item {0}","Note: To merge the items, create a separate Inventory Reconciliation for the old item {0}"
+"Nothing to order, the selected rows are already covered by stock or existing orders","Nothing to order, the selected rows are already covered by inventory or existing orders"
+"On submission of the stock transaction, system will auto create the Serial and Batch Bundle based on the Serial No / Batch fields.","On submission of the inventory transaction, system will auto create the Serial and Batch Bundle based on the Serial No / Batch fields."
+"One layer of one app's dock. Three of them share this table, told apart by `app`, `user` and `standard`: the app's own dock, which an app ships as an exported document and a developer authors; the site's arrangement of it, curated by a Workspace Manager and applying to everyone; and one person's own, applied last and winning. A dock belongs to an app, so arranging ERPNext's rail does not touch frappe's -- and a layer is addressed by app plus user rather than by user alone. Same shape at all three, because the rows are identical and the parent is what says whose they are; see `Custom Sidebar`, which layers a sidebar the same way in a table of its own.","One layer of one app's dock. Three of them share this table, told apart by `app`, `user` and `standard`: the app's own dock, which an app ships as an exported document and a developer authors; the site's arrangement of it, curated by a Workspace Manager and applying to everyone; and one person's own, applied last and winning. A dock belongs to an app, so arranging ERP System's rail does not touch frappe's -- and a layer is addressed by app plus user rather than by user alone. Same shape at all three, because the rows are identical and the parent is what says whose they are; see `Custom Sidebar`, which layers a sidebar the same way in a table of its own."
+Only stock items can be forecast: {0},Only inventory items can be forecast: {0}
+"Only works for Purchase Receipt, Purchase Invoice with Update Stock and Stock Entry with no row that has both a Source and Target Warehouse","Only works for Purchase Receipt, Purchase Invoice with Update Inventory and Inventory Entry with no row that has both a Source and Target Warehouse"
+Open Stock,Open Inventory
+Open Stock Balance,Open Inventory Balance
+Open Stock Ledger,Open Inventory Ledger
+Opening Stock,Opening Inventory
+Opening Stock can only be set for stock items.,Opening Inventory can only be set for inventory items.
+Opening Stock cannot be created as stock transactions already exist for item {0}.,Opening Inventory cannot be created as inventory transactions already exist for item {0}.
+Opening Stock for serialised or batch items must be set via the Stock Reconciliation form.,Opening Inventory for serialised or batch items must be set via the Inventory Reconciliation form.
+Opening Stock reconciliation created with zero valuation rate: {0},Opening Inventory reconciliation created with zero valuation rate: {0}
+Opening Stock reconciliation created: {0},Opening Inventory reconciliation created: {0}
+Opening stock creation has been queued and will be created in the background. Please check the Stock Reconciliation after some time.,Opening inventory creation has been queued and will be created in the background. Please check the Inventory Reconciliation after some time.
+Out of Stock,Out of Inventory
+Out of stock,Out of inventory
+Parent Item {0} must not be a Stock Item,Parent Item {0} must not be an inventory Item
+Partial Stock Reservation,Partial Inventory Reservation
+"Partial stock can be reserved. For example, If you have a Sales Order of 100 units and the Available Stock is 90 units then a Stock Reservation Entry will be created for 90 units. ","Partial inventory can be reserved. For example, If you have a Sales Order of 100 units and the Available Inventory is 90 units then an inventory Reservation Entry will be created for 90 units. "
+"Percentage by which over-delivery or over-receipt is allowed against a Sales/Purchase Order for this item. If not set, value from Stock Settings will be used.","Percentage by which over-delivery or over-receipt is allowed against a Sales/Purchase Order for this item. If not set, value from Inventory Settings will be used."
+Phantom BOM cannot be created for stock item {0}.,Phantom BOM cannot be created for inventory item {0}.
+Picked Qty (in Stock UOM),Picked Qty (in Inventory UOM)
+Please add at least one row in Item Defaults with a Company before setting opening stock.,Please add at least one row in Item Defaults with a Company before setting opening inventory.
+Please create Landed Cost Vouchers against Invoices that have 'Update Stock' enabled.,Please create Landed Cost Vouchers against Invoices that have 'Update Inventory' enabled.
+Please enter <b>Difference Account</b> or set default <b>Stock Adjustment Account</b> for company {0},Please enter <b>Difference Account</b> or set default <b>Inventory Adjustment Account</b> for company {0}
+Please select Stock Asset Account,Please select Inventory Asset Account
+Please set a Temporary Opening account for company {0} to create an Opening Stock reconciliation.,Please set a Temporary Opening account for company {0} to create an Opening Inventory reconciliation.
+Please set default UOM in Stock Settings,Please set default UOM in Inventory Settings
+Please set default cost of goods sold account in company {0} for booking rounding gain and loss during stock transfer,Please set default cost of goods sold account in company {0} for booking rounding gain and loss during inventory transfer
+Prevents the automatic reservation of stock quantities from sales orders when processing sales returns.,Prevents the automatic reservation of inventory quantities from sales orders when processing sales returns.
+Price per Unit (Stock UOM),Price per Unit (Inventory UOM)
+Project wise Stock Tracking,Project wise Inventory Tracking
+Qty (in Stock UOM),Qty (in Inventory UOM)
+Qty In Stock,Qty In Inventory
+Qty as Per Stock UOM,Qty as Per Inventory UOM
+Qty as per Stock UOM,Qty as per Inventory UOM
+Qty in Stock UOM,Qty in Inventory UOM
+Quantity & Stock,Quantity & Inventory
+Quick Stock Balance,Quick Inventory Balance
+Raise Material Request when stock reaches re-order level,Raise Material Request when inventory reaches re-order level
+Rate of Stock UOM,Rate of Inventory UOM
+"Raw materials come out of stock and the finished products go in. From the work order, **Finish** fills this in for you. See [Stock Entry](https://docs.frappe.io/erpnext/user/manual/en/stock-entry).","Raw materials come out of inventory and the finished products go in. From the work order, **Finish** fills this in for you. See [Inventory Entry](https://docs.frappe.io/erpnext/user/manual/en/stock-entry)."
+"Recalculate Valuation Rate is only allowed for a Purchase Receipt, a Purchase Invoice with Update Stock or a Stock Entry with no row that has both a Source and Target Warehouse","Recalculate Valuation Rate is only allowed for a Purchase Receipt, a Purchase Invoice with Update Inventory or an inventory Entry with no row that has both a Source and Target Warehouse"
+Recalculates stock values after a backdated change.,Recalculates inventory values after a backdated change.
+Received Qty in Stock UOM,Received Qty in Inventory UOM
+Received Stock Entries,Received Inventory Entries
+Recreate Stock Ledgers,Recreate Inventory Ledgers
+Regenerate Stock Closing Entry,Regenerate Inventory Closing Entry
+Repost Stock & GL Entries,Repost Inventory & GL Entries
+Reserve Stock,Reserve Inventory
+Reserved Stock,Reserved Inventory
+Reserved Stock for Batch,Reserved Inventory for Batch
+Reserved Stock for Raw Materials,Reserved Inventory for Raw Materials
+Reserved Stock for Sub-assembly,Reserved Inventory for Sub-assembly
+Reserving Stock...,Reserving Inventory...
+Returned Qty in Stock UOM,Returned Qty in Inventory UOM
+Role allowed to edit frozen stock,Role allowed to edit frozen inventory
+Rounding gain/loss Entry for Stock Transfer,Rounding gain/loss Entry for Inventory Transfer
+Row #{0}: Cannot cancel this Manufacturing Stock Entry as billed quantity of Item {1} cannot be greater than consumed quantity.,Row #{0}: Cannot cancel this Manufacturing Inventory Entry as billed quantity of Item {1} cannot be greater than consumed quantity.
+Row #{0}: Cannot cancel this Manufacturing Stock Entry as quantity of Secondary Item {1} produced cannot be less than quantity delivered.,Row #{0}: Cannot cancel this Manufacturing Inventory Entry as quantity of Secondary Item {1} produced cannot be less than quantity delivered.
+Row #{0}: Cannot cancel this Stock Entry as returned quantity cannot be greater than delivered quantity for Item {1} in the linked Subcontracting Inward Order,Row #{0}: Cannot cancel this Inventory Entry as returned quantity cannot be greater than delivered quantity for Item {1} in the linked Subcontracting Inward Order
+Row #{0}: Cannot set quantity less than delivered and reserved quantity. Unreserve stock before reducing the quantity.,Row #{0}: Cannot set quantity less than delivered and reserved quantity. Unreserve inventory before reducing the quantity.
+Row #{0}: Default Inventory Account {1} must be a Stock account that is not a group.,Row #{0}: Default Inventory Account {1} must be an inventory account that is not a group.
+Row #{0}: Expense account {1} is not valid for Purchase Invoice {2}. Only expense accounts from non-stock items are allowed.,Row #{0}: Expense account {1} is not valid for Purchase Invoice {2}. Only expense accounts from non-inventory items are allowed.
+"Row #{0}: Item {1} has been picked, please reserve stock from the Pick List.","Row #{0}: Item {1} has been picked, please reserve inventory from the Pick List."
+Row #{0}: Item {1} has no stock in warehouse {2}.,Row #{0}: Item {1} has no inventory in warehouse {2}.
+Row #{0}: Item {1} is not a stock item,Row #{0}: Item {1} is not an inventory item
+Row #{0}: Item {1} must be a stock item with Supply Raw Materials for Purchase enabled for a Subcontracting Material Request,Row #{0}: Item {1} must be an inventory item with Supply Raw Materials for Purchase enabled for a Subcontracting Material Request
+"Row #{0}: Item {1} quantity ({2} in stock UOM) does not match the quantity derived from the source ({3}). Do not change the UOM, conversion factor or quantity of disassembly rows.","Row #{0}: Item {1} quantity ({2} in inventory UOM) does not match the quantity derived from the source ({3}). Do not change the UOM, conversion factor or quantity of disassembly rows."
+Row #{0}: Stock cannot be reserved for Item {1} against a disabled Batch {2}.,Row #{0}: Inventory cannot be reserved for Item {1} against a disabled Batch {2}.
+Row #{0}: Stock cannot be reserved for a non-stock Item {1},Row #{0}: Inventory cannot be reserved for a non-inventory Item {1}
+Row #{0}: Stock cannot be reserved for the Item {1} as its delivery is ensured based on the produced Serial Nos. The Work Order will reserve them on manufacture.,Row #{0}: Inventory cannot be reserved for the Item {1} as its delivery is ensured based on the produced Serial Nos. The Work Order will reserve them on manufacture.
+Row #{0}: Stock cannot be reserved in group warehouse {1}.,Row #{0}: Inventory cannot be reserved in group warehouse {1}.
+Row #{0}: Stock is already reserved for the Item {1}.,Row #{0}: Inventory is already reserved for the Item {1}.
+Row #{0}: Stock is reserved for item {1} in warehouse {2}.,Row #{0}: Inventory is reserved for item {1} in warehouse {2}.
+Row #{0}: Stock not available to reserve for Item {1} against Batch {2} in Warehouse {3}.,Row #{0}: Inventory not available to reserve for Item {1} against Batch {2} in Warehouse {3}.
+Row #{0}: Stock not available to reserve for the Item {1} in Warehouse {2}.,Row #{0}: Inventory not available to reserve for the Item {1} in Warehouse {2}.
+Row #{0}: Stock quantity {1} ({2}) for item {3} cannot exceed {4},Row #{0}: Inventory quantity {1} ({2}) for item {3} cannot exceed {4}
+Row #{0}: UOM {1} is not configured for Item {2}. Add a UOM conversion on the Item or use its stock UOM.,Row #{0}: UOM {1} is not configured for Item {2}. Add a UOM conversion on the Item or use its inventory UOM.
+Row #{0}: Unreserve stock before changing the UOM or conversion factor of Item {1}.,Row #{0}: Unreserve inventory before changing the UOM or conversion factor of Item {1}.
+Row #{0}: Unreserve stock before deleting item {1}.,Row #{0}: Unreserve inventory before deleting item {1}.
+Row #{0}: You cannot use the inventory dimension '{1}' in Stock Reconciliation to modify the quantity or valuation rate. Stock reconciliation with inventory dimensions is intended solely for performing opening entries.,Row #{0}: You cannot use the inventory dimension '{1}' in Inventory Reconciliation to modify the quantity or valuation rate. Inventory reconciliation with inventory dimensions is intended solely for performing opening entries.
+Row #{1}: Warehouse is mandatory for stock Item {0},Row #{1}: Warehouse is mandatory for inventory Item {0}
+Row #{idx}: Item rate has been updated as per valuation rate since its an internal stock transfer.,Row #{idx}: Item rate has been updated as per valuation rate since its an internal inventory transfer.
+Row {0}: Item rate has been updated as per valuation rate since its an internal stock transfer,Row {0}: Item rate has been updated as per valuation rate since its an internal inventory transfer
+Row {0}: Item {1} must be a stock item.,Row {0}: Item {1} must be an inventory item.
+Row {0}: Landed Cost Voucher can only be made against a Manufacture or Repack Stock Entry. Stock Entry {1} is a {2}.,Row {0}: Landed Cost Voucher can only be made against a Manufacture or Repack Inventory Entry. Inventory Entry {1} is a {2}.
+Row {0}: Purchase Invoice {1} has no stock impact.,Row {0}: Purchase Invoice {1} has no inventory impact.
+Row {0}: Qty in Stock UOM can not be zero.,Row {0}: Qty in Inventory UOM can not be zero.
+Row {0}: Update Stock must be checked for item {1} because it is against Pick List {2}.,Row {0}: Update Inventory must be checked for item {1} because it is against Pick List {2}.
+"Rows {0}: the items already have stock transactions in these warehouses, use the purpose Stock Reconciliation instead of Opening Stock","Rows {0}: the items already have inventory transactions in these warehouses, use the purpose Inventory Reconciliation instead of Opening Inventory"
+"STEP, STL or GLB file of a material added in ERPNext, used to place it in the 3D model.","STEP, STL or GLB file of a material added in ERP System, used to place it in the 3D model."
+Safety Stock,Safety Inventory
+Sales Order {0} has reserved stock. Unreserve it before closing.,Sales Order {0} has reserved inventory. Unreserve it before closing.
+Sample Retention Stock Entry,Sample Retention Inventory Entry
+Select Warehouses to get Stock for Materials Planning,Select Warehouses to get Inventory for Materials Planning
+Select the stock Account to compare with the stock value,Select the inventory Account to compare with the inventory value
+Selling,Sales
+Serial No {0} is still in stock in Warehouse {1},Serial No {0} is still in inventory in Warehouse {1}
+Serial No {0} is still in stock in Warehouse {1} and was not delivered to a customer.,Serial No {0} is still in inventory in Warehouse {1} and was not delivered to a customer.
+"Serial Nos are reserved in Stock Reservation Entries, you need to unreserve them before proceeding.","Serial Nos are reserved in Inventory Reservation Entries, you need to unreserve them before proceeding."
+Serial Number Series is mandatory when entering Opening Stock for a serialized item.,Serial Number Series is mandatory when entering Opening Inventory for a serialized item.
+Serialized items are valued at Moving Average once stock transactions exist and Serial No Wise Valuation is disabled.,Serialized items are valued at Moving Average once inventory transactions exist and Serial No Wise Valuation is disabled.
+Service Item {0} must be a non-stock item.,Service Item {0} must be a non-inventory item.
+Set Opening Stock,Set Opening Inventory
+"Set automatically to the day after the previous Stock Closing Entry, or to the first stock transaction's date","Set automatically to the day after the previous Inventory Closing Entry, or to the first inventory transaction's date"
+Set default {0} account for non stock items,Set default {0} account for non inventory items
+Set up your warehouses and enter the stock you have today.,Set up your warehouses and enter the inventory you have today.
+Sets stock quantities and values to what is actually in your warehouses.,Sets inventory quantities and values to what is actually in your warehouses.
+Show Dimension Wise Stock,Show Dimension Wise Inventory
+Show Stock Ageing Data,Show Inventory Ageing Data
+Show Warehouse-wise Stock,Show Warehouse-wise Inventory
+Show barcode field in stock transactions,Show barcode field in inventory transactions
+"Since {0} are Serial No/Batch No items, you cannot enable 'Recreate Stock Ledgers' in Repost Item Valuation.","Since {0} are Serial No/Batch No items, you cannot enable 'Recreate Inventory Ledgers' in Repost Item Valuation."
+"Since {0} has 'Update Stock' disabled, you cannot create repost item valuation against it","Since {0} has 'Update Inventory' disabled, you cannot create repost item valuation against it"
+Some of its serial nos or batches should be short of stock on this date.,Some of its serial nos or batches should be short of inventory on this date.
+"Something you bought before using ERPNext, with what you paid, where it is, and how much has already depreciated. See [Asset](https://docs.frappe.io/erpnext/user/manual/en/asset).","Something you bought before using ERP System, with what you paid, where it is, and how much has already depreciated. See [Asset](https://docs.frappe.io/erpnext/user/manual/en/asset)."
+Source Stock Entry (Manufacture),Source Inventory Entry (Manufacture)
+"Source Stock Entry {0} belongs to Work Order {1}, not {2}. Please use a manufacture entry from the same Work Order.","Source Inventory Entry {0} belongs to Work Order {1}, not {2}. Please use a manufacture entry from the same Work Order."
+Source Stock Entry {0} has no finished goods quantity,Source Inventory Entry {0} has no finished goods quantity
+Source warehouse required for stock item {0},Source warehouse required for inventory item {0}
+Standard Stock Entry Type {0} cannot be deleted,Standard Inventory Entry Type {0} cannot be deleted
+Stock,Inventory
+Stock Adjustment,Inventory Adjustment
+Stock Adjustment Account,Inventory Adjustment Account
+Stock Ageing,Inventory Ageing
+Stock Analytics,Inventory Analytics
+Stock Asset Account,Inventory Asset Account
+Stock Assets,Inventory Assets
+Stock Available,Inventory Available
+Stock Balance,Inventory Balance
+Stock Balance Report,Inventory Balance Report
+Stock Balance needs a DuckDB sync of Stock Ledger Entry,Inventory Balance needs a DuckDB sync of Inventory Ledger Entry
+Stock Capacity,Inventory Capacity
+Stock Closing,Inventory Closing
+Stock Closing Balance,Inventory Closing Balance
+Stock Closing Entry,Inventory Closing Entry
+Stock Closing Entry Failed,Inventory Closing Entry Failed
+Stock Closing Entry In Progress,Inventory Closing Entry In Progress
+Stock Closing Entry Outdated,Inventory Closing Entry Outdated
+Stock Closing Entry Required,Inventory Closing Entry Required
+Stock Closing Entry {0} already exists for the selected date range,Inventory Closing Entry {0} already exists for the selected date range
+Stock Closing Entry {0} belongs to a closed accounting period. Cancel the Period Closing Voucher {1} first.,Inventory Closing Entry {0} belongs to a closed accounting period. Cancel the Period Closing Voucher {1} first.
+"Stock Closing Entry {0} has been queued for processing, system will take sometime to complete it.","Inventory Closing Entry {0} has been queued for processing, system will take sometime to complete it."
+Stock Closing Entry {0} must be submitted to generate the closing balance,Inventory Closing Entry {0} must be submitted to generate the closing balance
+Stock Closing Log,Inventory Closing Log
+Stock Details,Inventory Details
+Stock Entries,Inventory Entries
+Stock Entries already created for Work Order {0}: {1},Inventory Entries already created for Work Order {0}: {1}
+Stock Entry,Inventory Movement
+Stock Entry (Outward GIT),Inventory Entry (Outward GIT)
+Stock Entry Child,Inventory Entry Child
+Stock Entry Detail,Inventory Entry Detail
+Stock Entry Item,Inventory Entry Item
+Stock Entry Type,Inventory Entry Type
+Stock Entry {0} created,Inventory Entry {0} created
+Stock Entry {0} has created,Inventory Entry {0} has created
+Stock Entry {0} is not submitted,Inventory Entry {0} is not submitted
+Stock Expense,Inventory Expense
+Stock Expense Accounting,Inventory Expense Accounting
+Stock Expenses,Inventory Expenses
+Stock Frozen,Inventory Frozen
+Stock In Hand,Inventory In Hand
+Stock Items,Inventory Items
+Stock Ledger,Inventory Ledger
+Stock Ledger Entries and GL Entries are reposted for the selected Purchase Receipts,Inventory Ledger Entries and GL Entries are reposted for the selected Purchase Receipts
+Stock Ledger Entries of Cancelled Vouchers,Inventory Ledger Entries of Cancelled Vouchers
+Stock Ledger Entries of the selected vouchers have been cancelled and reposting has been queued.,Inventory Ledger Entries of the selected vouchers have been cancelled and reposting has been queued.
+Stock Ledger Entry,Inventory Ledger Entry
+Stock Ledger ID,Inventory Ledger ID
+Stock Ledger Invariant Check,Inventory Ledger Invariant Check
+Stock Ledger Variance,Inventory Ledger Variance
+Stock Ledgers won’t be reposted.,Inventory Ledgers won’t be reposted.
+Stock Levels,Inventory Levels
+Stock Levels HTML,Inventory Levels HTML
+Stock Liabilities,Inventory Liabilities
+Stock Manager,Inventory Manager
+Stock Movement,Inventory Movement
+Stock Onboarding,Inventory Onboarding
+Stock Partially Reserved,Inventory Partially Reserved
+Stock Planning,Inventory Planning
+Stock Projected Qty,Inventory Projected Qty
+Stock Qty,Inventory Qty
+Stock Qty vs Batch Qty,Inventory Qty vs Batch Qty
+Stock Qty vs Serial No Count,Inventory Qty vs Serial No Count
+Stock Received But Not Billed,Inventory Received But Not Billed
+Stock Reconciliation,Inventory Reconciliation
+Stock Reconciliation Item,Inventory Reconciliation Item
+Stock Reconciliations,Inventory Reconciliations
+Stock Reports,Inventory Reports
+Stock Reposting Ongoing,Inventory Reposting Ongoing
+Stock Reposting Settings,Inventory Reposting Settings
+Stock Reservation,Inventory Reservation
+Stock Reservation Entries Cancelled,Inventory Reservation Entries Cancelled
+Stock Reservation Entries Created,Inventory Reservation Entries Created
+Stock Reservation Entries created,Inventory Reservation Entries created
+Stock Reservation Entry,Inventory Reservation Entry
+Stock Reservation Entry cannot be updated as it has been delivered.,Inventory Reservation Entry cannot be updated as it has been delivered.
+"Stock Reservation Entry created against a Pick List cannot be updated. If you need to make changes, we recommend canceling the existing entry and creating a new one.","Inventory Reservation Entry created against a Pick List cannot be updated. If you need to make changes, we recommend canceling the existing entry and creating a new one."
+Stock Reservation Entry {0} is already used by Work Order {1}. Close the Work Order to release the unused stock.,Inventory Reservation Entry {0} is already used by Work Order {1}. Close the Work Order to release the unused inventory.
+Stock Reservation Warehouse Mismatch,Inventory Reservation Warehouse Mismatch
+Stock Reservation can only be created against {0}.,Inventory Reservation can only be created against {0}.
+Stock Reserved,Inventory Reserved
+Stock Reserved Qty,Inventory Reserved Qty
+Stock Reserved Qty (in Stock UOM),Inventory Reserved Qty (in Inventory UOM)
+Stock Settings,Inventory Settings
+Stock Summary,Inventory Summary
+Stock UOM,Inventory UOM
+Stock Unreservation,Inventory Unreservation
+Stock Uom,Inventory Uom
+Stock Update Not Allowed,Inventory Update Not Allowed
+Stock User,Inventory User
+Stock Validations,Inventory Validations
+Stock Valuation Comparison,Inventory Valuation Comparison
+Stock Value,Inventory Value
+Stock Value Difference,Inventory Value Difference
+Stock Value Mismatch,Inventory Value Mismatch
+Stock Value by Item Group,Inventory Value by Item Group
+Stock account where inventory value for this item will be tracked,Inventory account where inventory value for this item will be tracked
+"Stock ageing data is not available from a snapshot. Uncheck {0}, or turn off {1} for this report.","Inventory ageing data is not available from a snapshot. Uncheck {0}, or turn off {1} for this report."
+Stock and Account Value Comparison,Inventory and Account Value Comparison
+Stock and Manufacturing,Inventory and Manufacturing
+Stock and accounting values could not be reconciled by reposting for {0}.,Inventory and accounting values could not be reconciled by reposting for {0}.
+Stock cannot be reserved in group warehouse {0}.,Inventory cannot be reserved in group warehouse {0}.
+Stock cannot be reserved in the group warehouse {0}.,Inventory cannot be reserved in the group warehouse {0}.
+Stock cannot be updated against the following Delivery Notes: {0},Inventory cannot be updated against the following Delivery Notes: {0}
+Stock cannot be updated because the invoice contains a drop shipping item. Please disable 'Update Stock' or remove the drop shipping item.,Inventory cannot be updated because the invoice contains a drop shipping item. Please disable 'Update Inventory' or remove the drop shipping item.
+Stock cannot be updated for Purchase Invoice {0} because a Purchase Receipt {1} has already been created for this transaction. Please disable the 'Update Stock' checkbox in the Purchase Invoice and save the invoice.,Inventory cannot be updated for Purchase Invoice {0} because a Purchase Receipt {1} has already been created for this transaction. Please disable the 'Update Inventory' checkbox in the Purchase Invoice and save the invoice.
+Stock cannot exist for Item {0} since it has variants,Inventory cannot exist for Item {0} since it has variants
+"Stock entries exist with the old account. Changing the account may lead to a mismatch between the warehouse closing balance and the account closing balance. The overall closing balance will still match, but not for the specific account.","Inventory entries exist with the old account. Changing the account may lead to a mismatch between the warehouse closing balance and the account closing balance. The overall closing balance will still match, but not for the specific account."
+Stock frozen up to,Inventory frozen up to
+"Stock goes down as the goods leave, and the invoice can be made from the delivery. See [Delivery Note](https://docs.frappe.io/erpnext/user/manual/en/delivery-note).","Inventory goes down as the goods leave, and the invoice can be made from the delivery. See [Delivery Note](https://docs.frappe.io/erpnext/user/manual/en/delivery-note)."
+"Stock goes up in the warehouse you receive into, and the bill can be made from the receipt. See [Purchase Receipt](https://docs.frappe.io/erpnext/user/manual/en/purchase-receipt).","Inventory goes up in the warehouse you receive into, and the bill can be made from the receipt. See [Purchase Receipt](https://docs.frappe.io/erpnext/user/manual/en/purchase-receipt)."
+Stock has been unreserved for work order {0}.,Inventory has been unreserved for work order {0}.
+Stock not available for Item {0} in Warehouse {1}.,Inventory not available for Item {0} in Warehouse {1}.
+Stock not available to reserve for the Item {0} in Warehouse {1}.,Inventory not available to reserve for the Item {0} in Warehouse {1}.
+Stock quantity not enough for Item Code: {0} under warehouse {1}. Available quantity {2} {3}.,Inventory quantity not enough for Item Code: {0} under warehouse {1}. Available quantity {2} {3}.
+Stock set aside for a sales order or production.,Inventory set aside for a sales order or production.
+Stock transactions before {0} are frozen,Inventory transactions before {0} are frozen
+"Stock transactions dated on or before {0} are frozen because the period is closed and the Stock Closing Entry {1} has been generated. To make changes, cancel the Period Closing Voucher first.","Inventory transactions dated on or before {0} are frozen because the period is closed and the Inventory Closing Entry {1} has been generated. To make changes, cancel the Period Closing Voucher first."
+Stock transactions that are older than the mentioned days cannot be modified.,Inventory transactions that are older than the mentioned days cannot be modified.
+Stock transactions were created or modified after the Stock Closing Entry {0} was generated. Regenerate it before submitting the Period Closing Voucher.,Inventory transactions were created or modified after the Inventory Closing Entry {0} was generated. Regenerate it before submitting the Period Closing Voucher.
+Stock will be reserved on submission of <b>Purchase Receipt</b> created against Material Request for Sales Order.,Inventory will be reserved on submission of <b>Purchase Receipt</b> created against Material Request for Sales Order.
+Stock/Accounts can not be frozen as processing of backdated entries is going on. Please try again later.,Inventory/Accounts can not be frozen as processing of backdated entries is going on. Please try again later.
+"Successfully changed Stock UOM, please redefine conversion factors for new UOM.","Successfully changed Inventory UOM, please redefine conversion factors for new UOM."
+Target Fieldname (Stock Ledger Entry),Target Fieldname (Inventory Ledger Entry)
+"Tax Category has been changed to ""Total"" because all the Items are non-stock items","Tax Category has been changed to ""Total"" because all the Items are non-inventory items"
+"Tax-exclusive additional discount carried from a source document, per stock unit.","Tax-exclusive additional discount carried from a source document, per inventory unit."
+The 3D viewer files are missing. Run yarn install for ERPNext.,The 3D viewer files are missing. Run yarn install for ERP System.
+"The Pick List having Stock Reservation Entries cannot be updated. If you need to make changes, we recommend canceling the existing Stock Reservation Entries before updating the Pick List.","The Pick List having Inventory Reservation Entries cannot be updated. If you need to make changes, we recommend canceling the existing Inventory Reservation Entries before updating the Pick List."
+The Stock Closing Entry for {0} is not completed yet. Wait for it to complete before submitting the Period Closing Voucher.,The Inventory Closing Entry for {0} is not completed yet. Wait for it to complete before submitting the Period Closing Voucher.
+"The Stock Entry of type 'Manufacture' is known as backflush. Raw materials being consumed to manufacture finished goods is known as backflushing. <br><br> When creating Manufacture Entry, raw-material items are backflushed based on BOM of production item. If you want raw-material items to be backflushed based on Material Transfer entry made against that Work Order instead, then you can set it under this field.","The Inventory Entry of type 'Manufacture' is known as backflush. Raw materials being consumed to manufacture finished goods is known as backflushing. <br><br> When creating Manufacture Entry, raw-material items are backflushed based on BOM of production item. If you want raw-material items to be backflushed based on Material Transfer entry made against that Work Order instead, then you can set it under this field."
+The account type of {0} cannot be changed from {1} because stock ledger entries exist against it.,The account type of {0} cannot be changed from {1} because inventory ledger entries exist against it.
+"The closing balance {0} of the Stock Asset accounts differs from the closing value {1} of the Stock Balance report by {2}, which is within the allowed {3}% tolerance. Submit the Period Closing Voucher with this difference?","The closing balance {0} of the Inventory Asset accounts differs from the closing value {1} of the Inventory Balance report by {2}, which is within the allowed {3}% tolerance. Submit the Period Closing Voucher with this difference?"
+The closing balance {0} of the Stock Asset accounts does not match the closing value {1} of the Stock Balance report as on {2}. Resolve the difference using the Stock Ledger Variance report before closing the period.,The closing balance {0} of the Inventory Asset accounts does not match the closing value {1} of the Inventory Balance report as on {2}. Resolve the difference using the Inventory Ledger Variance report before closing the period.
+The reserved stock will be released when you update items. Are you certain you wish to proceed?,The reserved inventory will be released when you update items. Are you certain you wish to proceed?
+The reserved stock will be released. Are you certain you wish to proceed?,The reserved inventory will be released. Are you certain you wish to proceed?
+The rows of Item {0} in Warehouse {1} are not the stock it should hold on this date. Make the Adjustment Entry again from the Stock Valuation Comparison report.,The rows of Item {0} in Warehouse {1} are not the inventory it should hold on this date. Make the Adjustment Entry again from the Inventory Valuation Comparison report.
+"The stock for the item {0} in the {1} warehouse was negative on the {2}. You should create a positive entry {3} before the date {4} and time {5} to post the correct valuation rate. For more details, please read the <a href='https://docs.erpnext.com/docs/user/manual/en/stock-adjustment-cogs-with-negative-stock'>documentation<a>.","The inventory for the item {0} in the {1} warehouse was negative on the {2}. You should create a positive entry {3} before the date {4} and time {5} to post the correct valuation rate. For more details, please read the <a href='https://docs.erpnext.com/docs/user/manual/en/stock-adjustment-cogs-with-negative-stock'>documentation<a>."
+"The stock has been reserved for the following Items and Warehouses, un-reserve the same to {0} the Stock Reconciliation: <br /><br /> {1}","The inventory has been reserved for the following Items and Warehouses, un-reserve the same to {0} the Inventory Reconciliation: <br /><br /> {1}"
+"The stock qty and value of the selected items are set right on this date, without reposting. Stock and accounting reports before it keep the old values, and no stock transaction can be posted before it for these items afterwards.","The inventory qty and value of the selected items are set right on this date, without reposting. Inventory and accounting reports before it keep the old values, and no inventory transaction can be posted before it for these items afterwards."
+"The task has been enqueued as a background job. In case there is any issue on processing in background, the system will add a comment about the error on this Stock Reconciliation and revert to the Draft stage","The task has been enqueued as a background job. In case there is any issue on processing in background, the system will add a comment about the error on this Inventory Reconciliation and revert to the Draft stage"
+"The task has been enqueued as a background job. In case there is any issue on processing in background, the system will add a comment about the error on this Stock Reconciliation and revert to the Submitted stage","The task has been enqueued as a background job. In case there is any issue on processing in background, the system will add a comment about the error on this Inventory Reconciliation and revert to the Submitted stage"
+"The users with this Role are allowed to create/modify a stock transaction, even though the transaction is frozen.","The users with this Role are allowed to create/modify an inventory transaction, even though the transaction is frozen."
+The warehouse account(s) below are not of type 'Stock'. Please set a correct Stock asset account on the warehouse (Account Type must be 'Stock'):,The warehouse account(s) below are not of type 'Inventory'. Please set a correct Inventory asset account on the warehouse (Account Type must be 'Inventory'):
+"There are two options to maintain valuation of stock. FIFO (first in - first out) and Moving Average. To understand this topic in detail please visit <a href='https://docs.frappe.io/erpnext/user/manual/en/calculation-of-valuation-rate-in-fifo-and-moving-average' target='_blank'>Item Valuation, FIFO and Moving Average.</a>","There are two options to maintain valuation of inventory. FIFO (first in - first out) and Moving Average. To understand this topic in detail please visit <a href='https://docs.frappe.io/erpnext/user/manual/en/calculation-of-valuation-rate-in-fifo-and-moving-average' target='_blank'>Item Valuation, FIFO and Moving Average.</a>"
+There must be atleast 1 Finished Good in this Stock Entry,There must be atleast 1 Finished Good in this Inventory Entry
+This action will unlink this account from any external service integrating ERPNext with your bank accounts. It cannot be undone. Are you certain ?,This action will unlink this account from any external service integrating ERP System with your bank accounts. It cannot be undone. Are you certain ?
+This is based on stock movement. See {0} for details,This is based on inventory movement. See {0} for details
+This makes a Stock Entry that puts {0} made in this Job Card into {1}.,This makes an inventory Entry that puts {0} made in this Job Card into {1}.
+This option is useful if you want to ensure a constant supply of raw materials/products and avoid shortage. A Material Request will be raised automatically when stock reached the re-order level defined in the Item form.,This option is useful if you want to ensure a constant supply of raw materials/products and avoid shortage. A Material Request will be raised automatically when inventory reached the re-order level defined in the Item form.
+This will update the warehouse and status of Serial Nos counted in {0} to match the stock ledger. Continue?,This will update the warehouse and status of Serial Nos counted in {0} to match the inventory ledger. Continue?
+"To Date must be after {0}, the To Date of the last Stock Closing Entry {1}","To Date must be after {0}, the To Date of the last Inventory Closing Entry {1}"
+"To allow over receipt / delivery, update ""Over Receipt/Delivery Allowance"" in Stock Settings or the Item.","To allow over receipt / delivery, update ""Over Receipt/Delivery Allowance"" in Inventory Settings or the Item."
+To include non-stock items in the material request planning. i.e. Items for which 'Maintain Stock' checkbox is unticked.,To include non-inventory items in the material request planning. i.e. Items for which 'Maintain Inventory' checkbox is unticked.
+Total Picked Quantity {0} is more than ordered qty {1}. You can set the Over Picking Allowance in Stock Settings.,Total Picked Quantity {0} is more than ordered qty {1}. You can set the Over Picking Allowance in Inventory Settings.
+Total Stock Summary,Total Inventory Summary
+Total Stock Value,Total Inventory Value
+Track each unit with a unique serial number for warranty and return tracking. Cannot be changed after a stock transaction exists.,Track each unit with a unique serial number for warranty and return tracking. Cannot be changed after an inventory transaction exists.
+Track this item in batches. Cannot be changed after a stock transaction exists.,Track this item in batches. Cannot be changed after an inventory transaction exists.
+Transferred Qty (in Stock UOM),Transferred Qty (in Inventory UOM)
+"Turns stock items or services into an asset, or one asset into another.","Turns inventory items or services into an asset, or one asset into another."
+Unreserve Stock,Unreserve Inventory
+Unreserving Stock...,Unreserving Inventory...
+Update Current Stock,Update Current Inventory
+Update Stock,Update Inventory
+Update stock must be enabled for the purchase invoice {0},Update inventory must be enabled for the purchase invoice {0}
+"Upon submission of the Sales Order, Work Order, or Production Plan, the system will automatically reserve the stock.","Upon submission of the Sales Order, Work Order, or Production Plan, the system will automatically reserve the inventory."
+Used to balance the books when recording expenses added to stock,Used to balance the books when recording expenses added to inventory
+User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System Manager of ERPNext.,User not allowed to synchronize data from Frappe CRM on ERP System. Contact System Manager of ERP System.
+Using negative stock disables FIFO/Moving average valuation when inventory is negative.,Using negative inventory disables FIFO/Moving average valuation when inventory is negative.
+Validate Negative Stock,Validate Negative Inventory
+Validate Stock on Save,Validate Inventory on Save
+Valuation Rate is mandatory if Opening Stock entered,Valuation Rate is mandatory if Opening Inventory entered
+"Value every outward movement at each Serial No's own incoming rate. If unchecked, the item is valued at Moving Average once stock transactions exist. Cannot be enabled once Serial Nos exist for this item.","Value every outward movement at each Serial No's own incoming rate. If unchecked, the item is valued at Moving Average once inventory transactions exist. Cannot be enabled once Serial Nos exist for this item."
+View Stock Balance,View Inventory Balance
+View Stock Balance Report,View Inventory Balance Report
+View Stock Ledger,View Inventory Ledger
+"WARNING: Exotel app has been separated from ERPNext, please install the app to continue using Exotel integration.","WARNING: Exotel app has been separated from ERP System, please install the app to continue using Exotel integration."
+Warehouse Capacity for Item '{0}' must be greater than the existing stock level of {1} {2}.,Warehouse Capacity for Item '{0}' must be greater than the existing inventory level of {1} {2}.
+Warehouse Wise Stock Balance,Warehouse Wise Inventory Balance
+Warehouse can not be deleted as stock ledger entry exists for this warehouse.,Warehouse can not be deleted as inventory ledger entry exists for this warehouse.
+Warehouse required for stock Item {0},Warehouse required for inventory Item {0}
+Warehouse {0} cannot be disabled as stock exists for Item {1},Warehouse {0} cannot be disabled as inventory exists for Item {1}
+Warning on Negative Stock,Warning on Negative Inventory
+Warning: Another {0} # {1} exists against stock entry {2},Warning: Another {0} # {1} exists against inventory entry {2}
+"We created a few to start with. Rename them, or add the places you actually keep stock. See [Warehouse](https://docs.frappe.io/erpnext/user/manual/en/warehouse).","We created a few to start with. Rename them, or add the places you actually keep inventory. See [Warehouse](https://docs.frappe.io/erpnext/user/manual/en/warehouse)."
+"When there are multiple finished goods ({0}) in a Repack stock entry, the basic rate for all finished goods must be set manually. To set rate manually, enable the checkbox 'Set Basic Rate Manually' in the respective finished good row.","When there are multiple finished goods ({0}) in a Repack inventory entry, the basic rate for all finished goods must be set manually. To set rate manually, enable the checkbox 'Set Basic Rate Manually' in the respective finished good row."
+Work Order Stock Report,Work Order Inventory Report
+You are not authorized to make/edit Stock Transactions for Item {0} under warehouse {1} before this time.,You are not authorized to make/edit Inventory Transactions for Item {0} under warehouse {1} before this time.
+You are not permitted to repair the Stock Ledger Entries of {0} {1},You are not permitted to repair the Inventory Ledger Entries of {0} {1}
+You have to enable auto re-order in Stock Settings to maintain re-order levels.,You have to enable auto re-order in Inventory Settings to maintain re-order levels.
+[Important] [ERPNext] Auto Reorder Errors,[Important] [ERP System] Auto Reorder Errors
+"{0} As the full stock is reserved for other transactions, you're not allowed to consume the stock.","{0} As the full inventory is reserved for other transactions, you're not allowed to consume the inventory."
+{0} is not a stock Item,{0} is not an inventory Item
+"{0} units are reserved for Item {1} in Warehouse {2}, please un-reserve the same to {3} the Stock Reconciliation.","{0} units are reserved for Item {1} in Warehouse {2}, please un-reserve the same to {3} the Inventory Reconciliation."
+{0} {1} must be submitted to reserve stock against it.,{0} {1} must be submitted to reserve inventory against it.
+Payment Entry,Receipt / Payment
+Journal Entry,Journal Voucher
+Purchase Receipt,Inventory Receipt (GRN)
+Delivery Note,Delivery Challan
+Item,Product
+Item Group,Product Category
+Purchase Invoice,Supplier Invoice
+Total Outgoing Bills,Sales invoiced
+Total Incoming Bills,Purchases invoiced
+Total Incoming Payment,Payments received
+Total Outgoing Payment,Payments made
+Incoming Bills (Purchase Invoice),Purchases
+Outgoing Bills (Sales Invoice),Sales

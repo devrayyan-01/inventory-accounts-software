@@ -4,3 +4,5 @@
 *.yaml text eol=lf
 *.json text eol=lf
 Dockerfile text eol=lf
+# Native translation lookup keys include meaningful spaces before embedded newlines.
+apps/distribution_suite/distribution_suite/translations/en.csv whitespace=-blank-at-eol

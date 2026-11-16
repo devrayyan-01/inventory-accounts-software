@@ -1,0 +1,14 @@
+/* Shared rounded product identity on the native sign-in and password reset screens. */
+body[data-path="login"] { background: #f6f5f9; }
+body[data-path="login"] .page-card {
+    border: 1px solid #e2deea; border-radius: 24px;
+    padding: 32px; box-shadow: 0 16px 48px #3026410d;
+}
+body[data-path="login"] .app-logo { border-radius: 12px; }
+body[data-path="login"] .form-control { border-radius: 12px; min-height: 44px; }
+body[data-path="login"] .es-button { border-radius: 12px; min-height: 44px; }
+body[data-path="login"] .es-button[data-variant="solid"] { background: #b80068; color: #fff; }
+body[data-path="login"] .es-button:focus-visible { outline: 2px solid #b80068; outline-offset: 3px; }
+[data-theme="dark"] body[data-path="login"] { background: #100e14; }
+[data-theme="dark"] body[data-path="login"] .page-card { border-color: #38333f; background: #1a1720; }
+@media (max-width: 480px) { body[data-path="login"] .page-card { padding: 24px; } }

@@ -4,6 +4,7 @@ Usage: py -3 scripts/create_site.py dev company-a.localhost
        py -3 scripts/create_site.py dev company-b.localhost
        py -3 scripts/create_site.py test restore.localhost
        py -3 scripts/create_site.py dev acceptance.localhost
+       py -3 scripts/create_site.py dev demo.localhost
 
 An existing admin-password file always refuses a retry. After a failed attempt,
 inspect the partial site/database before manually moving that file aside; this
@@ -20,7 +21,7 @@ import sys
 
 
 ALLOWED_SITES = {
-    "dev": ("company-a.localhost", "company-b.localhost", "acceptance.localhost"),
+    "dev": ("company-a.localhost", "company-b.localhost", "acceptance.localhost", "demo.localhost"),
     "test": ("restore.localhost",),
 }
 

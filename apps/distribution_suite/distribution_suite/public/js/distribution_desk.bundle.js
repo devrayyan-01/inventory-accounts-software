@@ -1,8 +1,46 @@
 /* Native Desk controls: presentation only; Frappe retains routes and permissions. */
 (() => {
+	const colours = { pink: "Rose", violet: "Violet", blue: "Ocean", teal: "Teal", amber: "Amber", slate: "Slate" };
+	const colour_key = "distribution-colour:" + (frappe.session?.user || "guest");
+	function apply_colour(value) {
+		document.body.dataset.distributionColour = Object.hasOwn(colours, value) ? value : "pink";
+	}
+	function colour_dialog() {
+		const dialog = new frappe.ui.Dialog({ title: __("Theme colour"), fields: [{fieldtype:"HTML", fieldname:"colours"}] });
+		const $choices = $('<div class="distribution-colour-choices" role="group"></div>').attr("aria-label", __("Theme colour"));
+		for (const [value, label] of Object.entries(colours)) {
+			$('<button type="button" class="btn btn-default distribution-colour-choice"></button>')
+				.attr({"data-colour": value, "aria-pressed": String(document.body.dataset.distributionColour === value)})
+				.append($('<span class="distribution-colour-dot" aria-hidden="true"></span>').attr("data-colour", value))
+				.append($('<span></span>').text(__(label))).on("click", () => {
+					apply_colour(value);
+					try { localStorage.setItem(colour_key, value); } catch (_) { /* Session still works if storage is unavailable. */ }
+					$choices.find("button").attr("aria-pressed", "false");
+					$choices.find(`[data-colour="${value}"]`).attr("aria-pressed", "true");
+				}).appendTo($choices);
+		}
+		dialog.fields_dict.colours.$wrapper.append($choices);
+		dialog.show();
+	}
+	// Frappe Charts swaps its SVG during entry animation. Resizing the native
+	// sidebar in that interval makes ResizeObserver remove a detached SVG.
+	// Keep the native chart factory/data/interactions, using its static-render options.
+	if (frappe.Chart && !frappe.Chart.distribution_static) {
+		frappe.Chart = class extends frappe.Chart {
+			static distribution_static = true;
+			constructor(parent, options) {
+				super(parent, { ...options, animate: false, disableEntryAnimation: true });
+			}
+		};
+	}
 	function setup() {
 		if (!frappe.app?.sidebar) return;
 		$(document.body).addClass("distribution-desk");
+		if (!document.body.dataset.distributionColour) {
+			let saved = "pink";
+			try { saved = localStorage.getItem(colour_key) || saved; } catch (_) { /* Default colour. */ }
+			apply_colour(saved);
+		}
 		// The native sidebar is not constructed until the company's setup wizard finishes.
 		if (!frappe.boot.setup_complete || !frappe.app.sidebar.wrapper || document.getElementById("distribution-dock")) return;
 		const $tools = $('<div id="distribution-dock" class="distribution-desk-tools"></div>')
@@ -49,7 +87,11 @@
 			$('<span></span>').text(__(label)).appendTo($button);
 			return $button.on("click", action).appendTo($panel);
 		}
-		button("Sidebar", "panel-left", () => frappe.app.sidebar.toggle_width(), "sidebar-toggle-btn");
+		button("Sidebar", "panel-left", () => {
+			const rail_toggle = document.querySelector(".distribution-rail-toggle");
+			if (rail_toggle) rail_toggle.click();
+			else frappe.app.sidebar.toggle_width();
+		}, "sidebar-toggle-btn");
 		if (frappe.boot.desk_settings?.search_bar) {
 			button("Search", "search", () => frappe.app.awesome_bar?.open());
 		}
@@ -57,6 +99,7 @@
 			frappe.theme_switcher = new frappe.ui.ThemeSwitcher();
 			frappe.theme_switcher.show();
 		});
+		button("Colours", "palette", colour_dialog);
 
 		// A DocType capability is only a UI hint. Every list/form still checks server access.
 		if (!frappe.model.can_read("Company")) return;

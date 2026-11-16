@@ -1,8 +1,9 @@
-"""Check appearance on the actual Desk, preserving native module metadata.
+"""Historical full-menu appearance baseline; use simple_ui.py for current navigation.
 
 --candidate injects local assets into this browser only, before image deployment.
-No business records are written. Native theme selection updates the test user's
-preference and is restored before exit. Never print browser exceptions/passwords.
+Company A/B business records are never written. The isolated restore target checks
+a saved logo and restores it in finally. Theme preference is also restored.
+Never print browser exceptions/passwords.
 """
 
 import argparse
@@ -26,14 +27,15 @@ SIDEBAR_SNAPSHOT = """() => JSON.stringify(Object.fromEntries(
 def main():
     global CHECK
     parser = argparse.ArgumentParser()
-    parser.add_argument("--target", choices=("dev", "test", "company-b"), default="dev")
+    parser.add_argument("--target", choices=("dev", "test", "company-b", "demo"), default="dev")
     parser.add_argument("--candidate", action="store_true")
     parser.add_argument("--inspect", action="store_true")
     parser.add_argument("--diagnose", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     targets = {"dev": ("company-a.localhost", 8090, "dev"),
-        "test": ("restore.localhost", 8091, "test"), "company-b": ("company-b.localhost", 8090, "dev")}
+        "test": ("restore.localhost", 8091, "test"), "company-b": ("company-b.localhost", 8090, "dev"),
+        "demo": ("demo.localhost", 8090, "dev")}
     site, port, environment = targets[args.target]
     password = (root / f".local/{environment}/{site}.admin_password").read_text().strip()
     out = root / ".local/browser"
@@ -43,8 +45,16 @@ def main():
             args=["--host-resolver-rules=MAP *.localhost 127.0.0.1"])
         context = browser.new_context(viewport={"width": 1440, "height": 1000})
         page = context.new_page()
+        if args.candidate:
+            public = root / 'apps/distribution_suite/distribution_suite/public'
+            page.route('**/distribution_desk.bundle.*.js', lambda route: route.fulfill(
+                path=str(public / 'js/distribution_desk.bundle.js'), content_type='application/javascript'))
+            page.route('**/distribution_desk.bundle.*.css', lambda route: route.fulfill(
+                path=str(public / 'css/distribution_desk.bundle.css'), content_type='text/css'))
         errors = []
-        page.on("pageerror", lambda error: errors.append(type(error).__name__))
+        page.on("pageerror", lambda error: errors.append({"type": type(error).__name__,
+            "message": str(error).replace(password, '<redacted>')[:400],
+            "stage": CHECK, "stack": (error.stack or '').replace(password, '<redacted>')[:900]}))
         CHECK = "login"
         page.goto(f"http://{site}:{port}/login", wait_until="domcontentloaded")
         page.locator("#login_email").fill("Administrator")
@@ -78,6 +88,12 @@ def main():
         page.wait_for_function("window.frappe?.app?.sidebar?.current_module === 'Accounts'", timeout=60000)
         page.locator(".body-sidebar .sidebar-items").wait_for(state="visible")
         CHECK = "baseline"
+        page.locator('.ce-block').first.wait_for(timeout=30000)
+        CHECK = "native_display_names"
+        assert page.evaluate("__('Stock')") == 'Inventory'
+        assert page.evaluate("__('ERPNext')") == 'ERP System'
+        assert page.evaluate("frappe.boot.app_data.find(app => app.app_name === 'erpnext').app_title") == 'ERP System'
+        page.wait_for_function("[...document.images].some(img => img.src.endsWith('/erp-system.svg') && img.complete && img.naturalWidth > 0)")
         baseline = page.evaluate(SIDEBAR_SNAPSHOT)
         original_theme = page.evaluate("document.documentElement.getAttribute('data-theme-mode')")
         menu = page.locator(".body-sidebar .sidebar-items").inner_text()
@@ -92,14 +108,6 @@ def main():
             })""")))
             browser.close()
             return
-        if args.candidate:
-            public = root / "apps/distribution_suite/distribution_suite/public"
-            css = public / "css/distribution_desk.bundle.css"
-            js = public / "js/distribution_desk.bundle.js"
-            if css.exists():
-                page.add_style_tag(path=str(css))
-            if js.exists():
-                page.add_script_tag(path=str(js))
         CHECK = "appearance_toolbar"
         page.locator("#distribution-dock").wait_for(state="visible", timeout=5000)
         CHECK = "native_navigation_preserved"
@@ -107,6 +115,8 @@ def main():
         assert page.locator(".body-sidebar .sidebar-items").inner_text() == menu
         def tool(name):
             page.locator(".distribution-tools-handle").focus()
+            if page.locator('#distribution-tools-panel').evaluate('el=>el.inert'):
+                page.locator('.distribution-tools-handle').click()
             return page.locator("#distribution-dock").get_by_role("button", name=name, exact=True)
 
         CHECK = "native_search_suggestions"
@@ -115,6 +125,8 @@ def main():
         page.wait_for_function("frappe.app.awesome_bar.options?.length > 0", timeout=10000)
         page.wait_for_function("frappe.app.awesome_bar.awesomplete?.ul?.textContent.replace(/\\s+/g,' ').includes('Sales Invoice')", timeout=10000)
         assert page.evaluate("frappe.app.awesome_bar.is_open()")
+        page.locator('#navbar-search').fill('Inventory')
+        page.wait_for_function("frappe.app.awesome_bar.awesomplete?.ul?.textContent.includes('Inventory')", timeout=10000)
         page.keyboard.press("Escape")
         page.evaluate("frappe.app.awesome_bar.close()")
 
@@ -122,6 +134,7 @@ def main():
         expanded = page.evaluate("frappe.app.sidebar.sidebar_expanded")
         tool("Sidebar").click()
         page.wait_for_function("value => frappe.app.sidebar.sidebar_expanded !== value", arg=expanded)
+        page.screenshot(path=str(out / f'{args.target}-sidebar-collapsed.png'))
         tool("Sidebar").click()
         page.wait_for_function("value => frappe.app.sidebar.sidebar_expanded === value", arg=expanded)
 
@@ -150,6 +163,8 @@ def main():
         page.locator(".modal.show .distribution-company-links a").first.click(timeout=5000)
         page.wait_for_function("window.cur_frm?.doctype === 'Company'")
         assert page.evaluate("cur_frm.meta.image_field === 'company_logo' && cur_frm.fields_dict.company_logo.df.fieldtype === 'Attach Image'")
+        page.locator('.form-layout:visible').wait_for()
+        page.screenshot(path=str(out / f'{args.target}-company-form.png'))
 
         # Exercise a real saved image only on the dedicated synthetic restore site.
         if args.target == "test":
@@ -183,11 +198,53 @@ def main():
 
         CHECK = "native_module_navigation"
         for module in ("Buying", "Selling", "Stock", "Accounts"):
+            CHECK = 'native_module_navigation_' + module
             workspace = "accounting" if module == "Accounts" else module.lower()
-            page.evaluate("route => frappe.set_route(route)", f"/desk/{module.lower()}/{workspace}")
+            page.evaluate("async route => { await frappe.set_route(route); await frappe.after_ajax(); }", f"/desk/{module.lower()}/{workspace}")
             page.wait_for_function("module => frappe.app.sidebar.current_module === module", arg=module)
+            page.locator('.page-container:visible .ce-block:visible').first.wait_for(timeout=30000)
+            page.wait_for_function("frappe.workspace.editor.blocks.getBlocksCount() === frappe.workspace.content.length", timeout=30000)
+            page.evaluate('frappe.after_ajax()')
             assert page.locator(".body-sidebar .sidebar-items a[href]").count() > 5
             assert page.locator("#distribution-dock").count() == 1
+            if module == 'Stock':
+                assert 'Inventory' in page.locator('.body-sidebar .sidebar-header').inner_text()
+                assert all('stock' not in title.lower() for title in page.locator(
+                    '.page-container:visible .onboarding-widget-box .widget-title').all_inner_texts())
+
+        CHECK = "native_dashboard_and_list"
+        page.evaluate("frappe.set_route('/desk/accounts/dashboard-view/Accounts')")
+        page.locator('.page-container:visible .widget').first.wait_for(timeout=30000)
+        page.locator('.distribution-tools-handle').focus()
+        page.keyboard.press('Escape')
+        page.mouse.move(900, 650)
+        page.screenshot(path=str(out / f'{args.target}-accounts-dashboard.png'))
+        page.evaluate("frappe.set_route('List', 'Sales Invoice', 'List')")
+        page.locator('.frappe-list:visible').wait_for(timeout=30000)
+        page.screenshot(path=str(out / f'{args.target}-sales-list.png'))
+        page.evaluate("frappe.set_route('List', 'User', 'List')")
+        page.locator('.frappe-list:visible').wait_for(timeout=30000)
+        page.screenshot(path=str(out / f'{args.target}-administration-list.png'))
+        CHECK = 'native_inventory_report'
+        page.evaluate("frappe.set_route('query-report', 'Stock Balance')")
+        page.wait_for_function("frappe.query_report?.report_name === 'Stock Balance'", timeout=30000)
+        page.locator('.page-container:visible .page-head').get_by_text('Inventory Balance', exact=True).wait_for(timeout=30000)
+        page.screenshot(path=str(out / f'{args.target}-inventory-report.png'))
+        page.evaluate("async () => { await frappe.set_route('/desk/accounts/accounting'); await frappe.after_ajax(); }")
+        CHECK = 'return_to_workspace'
+        try:
+            page.locator('.page-container:visible .ce-block:visible').first.wait_for(timeout=30000)
+        except Exception:
+            page.screenshot(path=str(out / f'{args.target}-workspace-return.png'))
+            print(json.dumps(page.evaluate("""() => ({route:frappe.get_route(), module:frappe.app.sidebar.current_module,
+                visiblePages:[...document.querySelectorAll('.page-container')].filter(e=>e.getBoundingClientRect().width).map(e=>({route:e.dataset.pageRoute, text:e.innerText.slice(0,300)}))})""")))
+            raise
+
+        CHECK = "workspace_content_bounds"
+        assert page.locator('.page-container:visible .onboarding-step-media').evaluate_all("""elements => elements.every(el => {
+            const box = el.getBoundingClientRect(), card = el.closest('.widget').getBoundingClientRect();
+            return !box.width || (box.left >= card.left && box.right <= card.right + 1);
+        })""")
 
         CHECK = "narrow_layout"
         for width in (390, 768):
@@ -206,8 +263,10 @@ def main():
         assert page.locator("#distribution-tools-panel").evaluate("el=>el.inert")
 
         CHECK = "javascript_errors"
+        if errors:
+            print(json.dumps({'browser_errors': errors}))
         assert not errors, errors
-        print(json.dumps({"toolbar": True, "native_sidebar_metadata_unchanged": True,
+        print(json.dumps({"toolbar": True, "native_display_names": True, "native_inventory_report": True, "native_sidebar_metadata_unchanged": True,
             "search_suggestions": True, "themes": 3, "sidebar_toggle": True,
             "company_native_image_field": True, "modules_navigated": 4,
             "narrow_widths": [390, 768], "keyboard_controls": True,

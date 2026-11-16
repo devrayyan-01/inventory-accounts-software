@@ -28,6 +28,10 @@ Recommended execution: one phase at a time, small testable tasks, independent re
 - [Local development](docs/operations/local-development.md), [site setup](docs/operations/site-setup.md), [backup/restore](docs/operations/backup-restore.md).
 - [Native Desk design and full business scope](docs/design/simplified-navigation.md). Use the existing Desk at `http://company-a.localhost:8090/desk/accounts/accounting`.
 - [Native Desk controls and rollout](docs/operations/native-desk.md), [verified UI evidence](docs/evidence/native-desk-appearance.md).
+- [Refined native design and verification](docs/evidence/trivio-desk-refinement.md): clearer module labels, compact typography, dashboard cards and shared forms. The app displays as ERP System, with Inventory, Sales and Purchases terminology.
+- [Illustrated local demo](docs/operations/demo.md): `http://demo.localhost:8090/desk/accounts/dashboard-view/Accounts`, with five image-equipped products and reconciled native transactions.
 - No production secrets or business records belong in this repository.
 
 See [Current State](Memory/Current%20State.md) for current implementation state.
+
+- [Simplified native Desk verification](docs/evidence/simple-native-desk.md): curated six-section navigation, floating sidebar, theme colours, account-tree styling and tutorial removal.
