@@ -12,5 +12,5 @@
 		report.add_card_button_to_toolbar = function () {};
 		report.add_chart_buttons_to_toolbar = function () {};
 	}
-	frappe.require("query_report.bundle.js").then(simplify);
+	frappe.require("report.bundle.js").then(simplify);
 })();

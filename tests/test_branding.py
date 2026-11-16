@@ -14,6 +14,19 @@ APP = Path(__file__).resolve().parents[1] / "apps/distribution_suite/distributio
 
 
 class DeskBrandingTests(unittest.TestCase):
+    def setUp(self):
+        patcher = patch.dict(sys.modules, {"frappe": SimpleNamespace(conf={})})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_company_theme_is_site_scoped_and_validated(self):
+        extend = runpy.run_path(str(APP / 'branding.py'))['extend_bootinfo']
+        for configured, expected in [('savtech', 'savtech'), ('orange', 'orange'), ('unknown', None), (None, None)]:
+            with patch.dict(sys.modules, {'frappe': SimpleNamespace(conf={'distribution_default_colour': configured})}):
+                boot = {}
+                extend(boot)
+                self.assertEqual(boot.get('distribution_default_colour'), expected)
+
     def test_onboarding_title_metadata_update_is_guarded_and_idempotent(self):
         hooks = runpy.run_path(str(APP / "hooks.py"))
         self.assertEqual(hooks["after_install"], "distribution_suite.branding.apply_terminology_metadata")

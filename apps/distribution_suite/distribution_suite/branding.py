@@ -2,6 +2,10 @@
 
 
 def extend_bootinfo(bootinfo):
+	import frappe
+	default_colour = frappe.conf.get("distribution_default_colour")
+	if default_colour in {"orange", "savtech"}:
+		bootinfo["distribution_default_colour"] = default_colour
 	app_titles = {"erpnext": "ERP System", "frappe": "System Administration"}
 	for app in bootinfo.get("app_data", []):
 		if app.get("app_name") in app_titles:

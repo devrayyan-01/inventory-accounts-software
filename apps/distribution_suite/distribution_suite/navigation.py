@@ -17,7 +17,7 @@ SECTIONS = [
         ("Purchase Order", "Purchase orders"), ("Purchase Receipt", "Receive inventory / GRN"),
         ("Purchase Invoice", "Supplier invoices & returns"), ("Supplier", "Suppliers"),
         ("Material Request", "Reorder requests"))),
-    ("Stock", "Inventory", "Stock", "shelf-rack-soft", links(
+    ("Stock", "Inventory", "Stock", "boxes", links(
         ("Item", "Products"), ("Batch", "Batches & expiry"), ("Stock Entry", "Transfers & adjustments"),
         ("Stock Reconciliation", "Opening inventory & counts"), ("Warehouse", "Warehouses"),
         ("Item Group", "Product categories"), ("UOM", "Pack sizes & units"), ("Manufacturer", "Manufacturers"))),
@@ -76,7 +76,7 @@ def group_items(shell, items):
             continue
         if label:
             grouped.append(dict(type="Section Break", label=label, link_to="", link_type="", child=0,
-                                collapsible=1, keep_closed=1, show_arrow=1, indent=1, icon="folder"))
+                                collapsible=1, keep_closed=1, show_arrow=0, indent=1, icon="folder"))
             for child in children:
                 child["child"] = 1
         grouped.extend(children)

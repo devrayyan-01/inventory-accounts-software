@@ -1,26 +1,61 @@
+import Picker from '../../../../frappe/frappe/public/js/frappe/color_picker/color_picker';
+import { accentTokens } from './theme_colour.mjs';
+
 /* Native Desk controls: presentation only; Frappe retains routes and permissions. */
 (() => {
-	const colours = { pink: "Rose", violet: "Violet", blue: "Ocean", teal: "Teal", amber: "Amber", slate: "Slate" };
-	const colour_key = "distribution-colour:" + (frappe.session?.user || "guest");
+	const colours = { savtech: 'Savtech', orange: 'Orange', pink: "Rose", violet: "Violet", blue: "Ocean", teal: "Teal", amber: "Amber", slate: "Slate" };
+	const company_colour = frappe.boot?.distribution_default_colour;
+	const colour_key = "distribution-colour:" + (frappe.session?.user || "guest") + (company_colour ? ':' + company_colour : '');
+	let selected_colour = 'pink';
+	let colour_loaded = false;
+	let $colour_content;
 	function apply_colour(value) {
-		document.body.dataset.distributionColour = Object.hasOwn(colours, value) ? value : "pink";
+		const tokens = accentTokens(value, document.documentElement.dataset.theme === 'dark');
+		selected_colour = tokens || Object.hasOwn(colours, value) ? value : 'pink';
+		document.body.dataset.distributionColour = tokens ? 'custom' : selected_colour;
+		for (const [name, key] of Object.entries({accent:'accent', 'accent-ink':'ink', 'accent-soft':'soft', 'on-accent':'foreground'})) {
+			if (tokens) document.body.style.setProperty('--distribution-' + name, tokens[key]);
+			else document.body.style.removeProperty('--distribution-' + name);
+		}
 	}
-	function colour_dialog() {
-		const dialog = new frappe.ui.Dialog({ title: __("Theme colour"), fields: [{fieldtype:"HTML", fieldname:"colours"}] });
+	new MutationObserver(() => { if (colour_loaded) apply_colour(selected_colour); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+	function colour_content() {
+		// Native Picker owns document drag listeners and has no destroy method.
+		if ($colour_content) return $colour_content;
+		const $content = $('<div class="distribution-colour-content"></div>');
+		$('<h5></h5>').text(__('Theme colour')).appendTo($content);
 		const $choices = $('<div class="distribution-colour-choices" role="group"></div>').attr("aria-label", __("Theme colour"));
+		function choose(value) {
+			apply_colour(value);
+			try { localStorage.setItem(colour_key, selected_colour); } catch (_) { /* Session still works without storage. */ }
+			$choices.find('button').each((_, el) => el.setAttribute('aria-pressed', String(el.dataset.colour === selected_colour)));
+		}
 		for (const [value, label] of Object.entries(colours)) {
 			$('<button type="button" class="btn btn-default distribution-colour-choice"></button>')
 				.attr({"data-colour": value, "aria-pressed": String(document.body.dataset.distributionColour === value)})
 				.append($('<span class="distribution-colour-dot" aria-hidden="true"></span>').attr("data-colour", value))
 				.append($('<span></span>').text(__(label))).on("click", () => {
-					apply_colour(value);
-					try { localStorage.setItem(colour_key, value); } catch (_) { /* Session still works if storage is unavailable. */ }
-					$choices.find("button").attr("aria-pressed", "false");
-					$choices.find(`[data-colour="${value}"]`).attr("aria-pressed", "true");
+					choose(value);
+					$hex.val(getComputedStyle(document.body).getPropertyValue('--distribution-accent').trim());
+					picker.set_color($hex.val()); picker.refresh();
 				}).appendTo($choices);
 		}
-		dialog.fields_dict.colours.$wrapper.append($choices);
-		dialog.show();
+		$content.append($choices);
+		$('<label for="distribution-custom-colour"></label>').text(__('Custom colour')).appendTo($content);
+		const $hex = $('<input id="distribution-custom-colour" class="form-control" type="text" spellcheck="false" maxlength="7" placeholder="#2563eb">')
+			.val(getComputedStyle(document.body).getPropertyValue('--distribution-accent').trim()).appendTo($content);
+		const $picker = $('<div class="distribution-native-picker"></div>').appendTo($content);
+		const picker = new Picker({parent:$picker[0], color:$hex.val(), swatches:[]});
+		picker.on_change = value => { $hex.val(value); $hex.removeAttr('aria-invalid'); choose(value); };
+		$hex.on('input', () => {
+			const value = $hex.val();
+			const valid = !!accentTokens(value, false);
+			$hex.attr('aria-invalid', String(!valid));
+			if (valid) { choose(value); picker.set_color(value); picker.refresh(); }
+		});
+		$content.data('picker', picker);
+		$colour_content = $content;
+		return $content;
 	}
 	// Frappe Charts swaps its SVG during entry animation. Resizing the native
 	// sidebar in that interval makes ResizeObserver remove a detached SVG.
@@ -29,17 +64,18 @@
 		frappe.Chart = class extends frappe.Chart {
 			static distribution_static = true;
 			constructor(parent, options) {
-				super(parent, { ...options, animate: false, disableEntryAnimation: true });
+				super(parent, { ...options, ...(options.type === 'percentage' ? {height:200, barOptions:{...options.barOptions, height:8}} : {}), animate: false, disableEntryAnimation: true });
 			}
 		};
 	}
 	function setup() {
 		if (!frappe.app?.sidebar) return;
 		$(document.body).addClass("distribution-desk");
-		if (!document.body.dataset.distributionColour) {
-			let saved = "pink";
+		if (!colour_loaded) {
+			let saved = company_colour || "pink";
 			try { saved = localStorage.getItem(colour_key) || saved; } catch (_) { /* Default colour. */ }
 			apply_colour(saved);
+			colour_loaded = true;
 		}
 		// The native sidebar is not constructed until the company's setup wizard finishes.
 		if (!frappe.boot.setup_complete || !frappe.app.sidebar.wrapper || document.getElementById("distribution-dock")) return;
@@ -50,6 +86,7 @@
 		const $panel = $('<div id="distribution-tools-panel" class="distribution-tools-panel" role="group"></div>')
 			.attr("aria-label", __("Workspace controls")).appendTo($tools);
 		let pinned = false;
+		let colour_menu;
 		let close_timer;
 		function set_open(open) {
 			clearTimeout(close_timer);
@@ -62,7 +99,7 @@
 		$tools.on("mouseleave", () => {
 			// Allow a diagonal pointer journey from the narrow handle into the wider panel.
 			close_timer = setTimeout(() => {
-				if (!pinned && !$tools[0].contains(document.activeElement) && !$tools.is(":hover")) set_open(false);
+				if (!pinned && !colour_menu?.is_open && !$tools[0].contains(document.activeElement) && !$tools.is(":hover")) set_open(false);
 			}, 220);
 		});
 		$tools.on("focusin", () => set_open(true));
@@ -70,7 +107,7 @@
 			if (event.relatedTarget && $tools[0].contains(event.relatedTarget)) return;
 			// Blur can momentarily focus body before the next toolbar button gets focus.
 			setTimeout(() => {
-				if (!pinned && !$tools[0].contains(document.activeElement) && !$tools.is(":hover")) set_open(false);
+				if (!pinned && !colour_menu?.is_open && !$tools[0].contains(document.activeElement) && !$tools.is(":hover")) set_open(false);
 			}, 0);
 		});
 		$handle.on("click", () => { pinned = !pinned; set_open(pinned); });
@@ -83,7 +120,7 @@
 			}
 		});
 		$(document).on("pointerdown.distributionDesk", (event) => {
-			if (!$tools[0].contains(event.target)) { pinned = false; set_open(false); }
+			if (!$tools[0].contains(event.target) && !colour_menu?.panel?.contains(event.target)) { pinned = false; set_open(false); }
 		});
 		function button(label, icon, action, class_name = "") {
 			const $button = $('<button type="button" class="distribution-tool"></button>')
@@ -104,7 +141,18 @@
 			frappe.theme_switcher = new frappe.ui.ThemeSwitcher();
 			frappe.theme_switcher.show();
 		});
-		button("Colours", "palette", colour_dialog);
+		colour_menu = new frappe.ui.Popover({
+			trigger: button('Colours', 'palette', () => {}), content: colour_content,
+			side:'bottom', align:'center', offset:8, css_class:'distribution-colour-popover',
+			on_open(menu) {
+				set_open(true);
+				menu.panel.setAttribute('aria-label', __('Theme colour'));
+				const value = getComputedStyle(document.body).getPropertyValue('--distribution-accent').trim();
+				$colour_content.find('input').val(value).removeAttr('aria-invalid');
+				$colour_content.data('picker').set_color(value);
+				$colour_content.data('picker').refresh();
+			},
+		});
 
 		// A DocType capability is only a UI hint. Every list/form still checks server access.
 		if (!frappe.model.can_read("Company")) return;

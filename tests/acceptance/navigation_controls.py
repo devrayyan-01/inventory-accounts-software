@@ -17,7 +17,7 @@ def main():
     password = (root / '.local' / env / f'{site}.admin_password').read_text().strip()
     checks, errors = {}, []
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel='msedge', headless=True)
+        browser = p.chromium.launch(channel='msedge', headless=True, ignore_default_args=['--hide-scrollbars'])
         page = browser.new_page(viewport={'width': 1440, 'height': 900})
         page.on('pageerror', lambda e: errors.append(type(e).__name__))
         if args.candidate:
@@ -59,8 +59,10 @@ def main():
                 anchors = page.locator('.body-sidebar .sidebar-items .item-anchor:visible')
                 checks[section + '_icons'] = anchors.evaluate_all("els => els.every(el => !!el.querySelector('.sidebar-item-icon svg'))")
                 if section != 'Accounts':
+                    before_count = anchors.count()
                     page.locator('.body-sidebar .section-item .item-anchor').first.click()
-                    checks[section + '_child_icons'] = anchors.evaluate_all("els => els.every(el => !!el.querySelector('.sidebar-item-icon svg'))")
+                    checks[section + '_folder_stays_open'] = page.evaluate('frappe.app.sidebar.sidebar_expanded')
+                    checks[section + '_child_icons'] = anchors.count() > before_count and anchors.evaluate_all("els => els.every(el => !!el.querySelector('.sidebar-item-icon svg'))")
                 rail.get_by_role('button', name='Dashboard', exact=True).click()
                 page.wait_for_function("frappe.get_route()[0] === 'dashboard-view'")
                 page.evaluate('frappe.after_ajax()')
@@ -87,13 +89,41 @@ def main():
             page.set_viewport_size({'width':1440, 'height':600})
             page.mouse.move(1300, 300)
             scroller = page.locator('#desk-dock .dock-items')
-            thumb = "el=>getComputedStyle(el).scrollbarColor"
-            checks['scrollbar_idle_hidden'] = scroller.evaluate(thumb) == 'rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)'
+            thumb = "el=>getComputedStyle(el,'::-webkit-scrollbar-thumb').backgroundColor"
+            checks['scrollbar_idle_hidden'] = scroller.evaluate(thumb) == 'rgba(0, 0, 0, 0)'
             scroller.hover()
-            checks['scrollbar_hover_visible'] = scroller.evaluate(thumb) != 'rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)'
+            checks['scrollbar_hover_visible'] = scroller.evaluate(thumb) != 'rgba(0, 0, 0, 0)'
             page.mouse.wheel(0, 400)
             page.wait_for_function("document.querySelector('#desk-dock .dock-items').scrollTop>0")
             checks['wheel_scroll'] = True
+            page.get_by_role('button', name='Collapse sidebar', exact=True).click()
+            checks['collapsed_overflow_icons_aligned'] = page.evaluate("""() => {
+                const center = el => {const r=el.getBoundingClientRect(); return r.x+r.width/2;};
+                const x=center(document.querySelector('#desk-dock .dock-user-button .avatar'));
+                return [...document.querySelectorAll('#desk-dock .dock-item-icon')].every(el=>Math.abs(center(el)-x)<1);
+            }""")
+            scroller.evaluate('el=>el.scrollTop=0')
+            scroller.hover()
+            track = scroller.bounding_box()
+            metrics = scroller.evaluate('el=>({height:el.clientHeight,extent:el.scrollHeight})')
+            thumb_height = metrics['height'] ** 2 / metrics['extent']
+            x = track['x'] + track['width'] - 3
+            page.mouse.move(x, track['y'] + thumb_height / 2)
+            page.screenshot(path=str(root / '.local/browser' / (args.target + '-rail-drag-start.png')))
+            page.mouse.down()
+            page.mouse.move(x, track['y'] + track['height'] - 2, steps=12)
+            page.mouse.up()
+            page.wait_for_function("document.querySelector('#desk-dock .dock-items').scrollTop>0")
+            checks['scrollbar_drag_down'] = True
+            page.screenshot(path=str(root / '.local/browser' / (args.target + '-rail-bottom.png')))
+            page.mouse.move(x, track['y'] + track['height'] - thumb_height / 2)
+            page.mouse.down()
+            page.mouse.move(x, track['y'] + 2, steps=12)
+            page.mouse.up()
+            page.wait_for_function("document.querySelector('#desk-dock .dock-items').scrollTop<2")
+            checks['scrollbar_drag_up'] = True
+            page.screenshot(path=str(root / '.local/browser' / (args.target + '-rail-top.png')))
+            page.get_by_role('button', name='Expand sidebar', exact=True).click()
             page.set_viewport_size({'width':1440, 'height':900})
             rail.get_by_role('button', name='Reports', exact=True).click()
             page.screenshot(path=str(root / '.local/browser' / (args.target + '-navigation-controls.png')))

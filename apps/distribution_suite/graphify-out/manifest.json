@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "distribution_suite/hooks.py": {
-    "mtime": 1794600260.659411,
-    "seen": 1794600701.7702196,
-    "ast_hash": "55e47e342f7d87963c799667719967ed",
+    "mtime": 1794849123.5404837,
+    "seen": 1794849598.5475097,
+    "ast_hash": "d5c446e6f5050307a3d2cee03247ed4c",
     "semantic_hash": ""
   },
   "distribution_suite/patches/__init__.py": {
@@ -78,15 +78,15 @@
     "semantic_hash": ""
   },
   "distribution_suite/branding.py": {
-    "mtime": 1794599762.0678918,
-    "seen": 1794600209.3274624,
-    "ast_hash": "7d88fbc4ea4130e6f8ba24106cb4f1bb",
+    "mtime": 1794850632.6571848,
+    "seen": 1794850824.3096404,
+    "ast_hash": "35bbd44ba56f04191a3131e48fdc2186",
     "semantic_hash": ""
   },
   "distribution_suite/public/js/distribution_desk.bundle.js": {
-    "mtime": 1794846606.9208186,
-    "seen": 1794847035.4675255,
-    "ast_hash": "28db0aa419e993a3adde4ff867ae422c",
+    "mtime": 1794850632.9251819,
+    "seen": 1794850824.3096576,
+    "ast_hash": "d7735b8230f5951301c41175ddc26857",
     "semantic_hash": ""
   },
   "distribution_suite/public/images/erp-system.svg": {
@@ -96,15 +96,15 @@
     "semantic_hash": ""
   },
   "distribution_suite/navigation.py": {
-    "mtime": 1794599245.683682,
-    "seen": 1794600209.3274732,
-    "ast_hash": "4985e493ba04d825bfd5d0af0494fb16",
+    "mtime": 1794848756.0984163,
+    "seen": 1794849598.547514,
+    "ast_hash": "2971891318895582de0b6ccb7fa41099",
     "semantic_hash": ""
   },
   "distribution_suite/public/js/distribution_navigation.bundle.js": {
-    "mtime": 1794846607.1283176,
-    "seen": 1794847035.4675283,
-    "ast_hash": "82f368759597e2549d94399fb7926aaf",
+    "mtime": 1794848755.9317327,
+    "seen": 1794849598.5475252,
+    "ast_hash": "ff815e7bc29a63e8f09c9d7afda3535e",
     "semantic_hash": ""
   },
   "distribution_suite/public/js/simple_dashboard.js": {
@@ -120,9 +120,27 @@
     "semantic_hash": ""
   },
   "distribution_suite/public/js/simple_reports.bundle.js": {
-    "mtime": 1794599835.8844147,
-    "seen": 1794600209.327485,
-    "ast_hash": "fb76a53769fe2da45141cac788e8f9cd",
+    "mtime": 1794851031.7475297,
+    "seen": 1794851064.152072,
+    "ast_hash": "c90ab24aa8164e177abd247e895e2894",
+    "semantic_hash": ""
+  },
+  "distribution_suite/public/js/distribution_realtime.bundle.js": {
+    "mtime": 1794850527.8757932,
+    "seen": 1794850824.3096626,
+    "ast_hash": "81068efe3e546775d187bbb0051c5b60",
+    "semantic_hash": ""
+  },
+  "distribution_suite/public/js/theme_colour.mjs": {
+    "mtime": 1794848872.6158576,
+    "seen": 1794849598.5475442,
+    "ast_hash": "46e916e10ad8abe746e4444a681bcd20",
+    "semantic_hash": ""
+  },
+  "distribution_suite/realtime.py": {
+    "mtime": 1794848957.8661592,
+    "seen": 1794849598.5475476,
+    "ast_hash": "d4e2d04d2d84cbfb779b1bfe719e5c0f",
     "semantic_hash": ""
   }
 }

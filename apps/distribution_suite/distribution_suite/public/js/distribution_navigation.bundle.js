@@ -181,7 +181,7 @@
 			// Native dock refresh replaces its clicked row. The event path still retains
 			// the original dock ancestor after that row is detached from the document.
 			const inside = event.originalEvent?.composedPath().some(el => el.matches?.(".body-sidebar, .dock, #distribution-dock, .sidebar-panel"));
-			if ($(event.target).closest(".sidebar-items a").length || !inside) {
+			if ($(event.target).closest(".sidebar-items a[href]").length || !inside) {
 				sidebar.close(); update_expanded();
 			}
 		}).on("keydown.distributionNavigation", (event) => {

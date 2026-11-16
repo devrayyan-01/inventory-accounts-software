@@ -40,7 +40,10 @@ after_migrate = "distribution_suite.branding.apply_terminology_metadata"
 # include js, css files in header of desk.html
 app_include_css = "distribution_desk.bundle.css"
 web_include_css = "/assets/distribution_suite/css/login.css"
-app_include_js = ["distribution_desk.bundle.js", "distribution_navigation.bundle.js", "simple_reports.bundle.js"]
+app_include_js = ["distribution_desk.bundle.js", "distribution_navigation.bundle.js", "simple_reports.bundle.js", "distribution_realtime.bundle.js"]
+doc_events = {"*": {event: "distribution_suite.realtime.notify_data_changed" for event in (
+    "on_update", "on_cancel", "on_update_after_submit", "on_change", "after_delete",
+)}}
 doctype_js = {name: "public/js/simple_forms.js" for name in [
     "Company", "Item", "Customer", "Sales Invoice", "Purchase Invoice", "Sales Order",
     "Purchase Order", "Delivery Note", "Purchase Receipt", "Print Format", "Accounts Settings", "User", "Stock Entry",

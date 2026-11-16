@@ -5,6 +5,8 @@ body.distribution-desk {
 	--distribution-raised: #f0edf3;
 	--distribution-text: #27222f;
 	--distribution-muted: #645b6d;
+	--distribution-success: #187448;
+	--distribution-danger: #b42332;
 	--distribution-border: #e4dfe8;
 	--distribution-accent: #e6007e;
 	--distribution-accent-ink: #c9006e;
@@ -36,6 +38,9 @@ body.distribution-desk {
 	--text-color: var(--distribution-text);
 	--heading-color: var(--distribution-text);
 	--text-muted: var(--distribution-muted);
+	--text-light: var(--distribution-muted);
+	--text-neutral: var(--distribution-muted);
+	--chart-label-color: var(--distribution-muted);
 	--border-color: var(--distribution-border);
 	--primary: var(--distribution-accent);
 	--btn-primary: var(--distribution-accent);
@@ -52,6 +57,8 @@ body.distribution-desk[data-theme="dark"] {
 	--distribution-raised: #25212e;
 	--distribution-text: #f0edf4;
 	--distribution-muted: #b9afc5;
+	--distribution-success: #65d6a0;
+	--distribution-danger: #ff9ca8;
 	--distribution-border: #3e3548;
 	--distribution-accent: #eb0d83;
 	--distribution-accent-ink: #f57bb9;
@@ -492,7 +499,8 @@ body.distribution-simple.dock-pinned .dock {
 	border-color: var(--distribution-border);
 }
 body.distribution-simple.dock-pinned .dock .dock-items {
-	width: 100%; margin: 0; padding: 4px 0; gap: 6px;
+	width: calc(100% + 8px); margin: 0 -8px 0 0; padding: 4px 2px 4px 0; gap: 6px;
+	align-self: flex-start; overflow-x: hidden;
 }
 body.distribution-simple .dock .dock-item {
 	width: 100%; min-height: 42px; border-radius: 12px;
@@ -554,7 +562,46 @@ body.distribution-simple .body-sidebar .sidebar-item-icon { flex: 0 0 16px; }
 body.distribution-simple .page-head {
 	margin: 12px 18px; border: 1px solid var(--distribution-border); border-radius: 18px;
 	background: var(--distribution-surface); box-shadow: 0 4px 16px #00000008;
+	top: 12px; isolation: isolate;
 }
+body.distribution-simple #page-query-report .page-head { position: sticky; }
+/* Opaque surround covers content behind the sticky header's rounded corners and gaps. */
+body.distribution-simple .page-head::before {
+	content: ''; position: absolute; inset: -13px -19px; z-index: -1;
+	background: var(--distribution-page); pointer-events: none;
+}
+body.distribution-simple .page-head::after {
+	content: ''; position: absolute; inset: -1px; z-index: -1;
+	border: 1px solid var(--distribution-border); border-radius: inherit;
+	background: var(--distribution-surface); pointer-events: none;
+}
+body.distribution-simple .chart-wrapper {
+	margin: 16px 14px; padding: 12px; border: 1px solid var(--distribution-border);
+	border-radius: 18px; background: var(--distribution-surface);
+}
+/* Native percentage legends wrap; keep the lower rows inside their card on small screens. */
+@media (max-width: 1100px) {
+	body.distribution-simple .chart-wrapper .frappe-chart:has(.percentage-chart) { height: 280px; }
+}
+@media (max-width: 600px) {
+	body.distribution-simple .chart-wrapper .frappe-chart:has(.percentage-chart) { height: 460px; }
+}
+body.distribution-desk .form-control::placeholder {
+	color: var(--distribution-muted); opacity: 1;
+}
+body.distribution-desk .chart-container .legend-dataset-label,
+body.distribution-desk .chart-container .legend-dataset-value,
+body.distribution-desk .chart-container .chart-label {
+	fill: var(--distribution-muted) !important;
+}
+body.distribution-desk .chart-container .graph-svg-tip {
+	background: var(--distribution-raised); color: var(--distribution-text);
+}
+body.distribution-desk .summary-value.green { color: var(--distribution-success); }
+body.distribution-desk .summary-value.red { color: var(--distribution-danger); }
+body.distribution-desk .summary-value.blue { color: var(--distribution-accent-ink); }
+body.distribution-desk .text-success { color: var(--distribution-success) !important; }
+body.distribution-desk .text-danger { color: var(--distribution-danger) !important; }
 body.distribution-simple .distribution-simple-form:not(.distribution-details-open) .layout-side-section,
 body.distribution-simple .distribution-simple-form:not(.distribution-details-open) .form-footer { display: none; }
 body.distribution-simple .distribution-simple-form:not(.distribution-details-open) .layout-main-section-wrapper {
@@ -607,6 +654,64 @@ body.distribution-desk .distribution-colour-dot[data-colour="blue"] { background
 body.distribution-desk .distribution-colour-dot[data-colour="teal"] { background: #0f766e; }
 body.distribution-desk .distribution-colour-dot[data-colour="amber"] { background: #b45309; }
 body.distribution-desk .distribution-colour-dot[data-colour="slate"] { background: #475569; }
+/* Savtech's navy/violet/cyan identity, adapted for dense operational screens. */
+body.distribution-desk .distribution-colour-choice[data-colour="savtech"] { grid-column: 1 / -1; }
+body.distribution-desk .distribution-colour-dot[data-colour="savtech"] { background: linear-gradient(90deg, #bf2aed, #7535f9, #0eaced); }
+body.distribution-desk[data-distribution-colour="savtech"] {
+	--distribution-page: #f3f4fa; --distribution-surface: #ffffff; --distribution-raised: #edeff8;
+	--distribution-text: #0b0f26; --distribution-muted: #535d78; --distribution-border: #d8dced;
+	--distribution-accent: #7535f9; --distribution-accent-ink: #6022d4;
+	--distribution-accent-soft: #efe8ff; --distribution-on-accent: #ffffff;
+}
+[data-theme="dark"] body.distribution-desk[data-distribution-colour="savtech"] {
+	--distribution-page: #0b0f26; --distribution-surface: #101329; --distribution-raised: #1b2140;
+	--distribution-text: #ffffff; --distribution-muted: #c6cddd; --distribution-border: #3d4766;
+	--distribution-accent: #b19bff; --distribution-accent-ink: #cebfff;
+	--distribution-accent-soft: #302451; --distribution-on-accent: #0b0f26;
+}
+body.distribution-desk[data-distribution-colour="savtech"] #desk-dock {
+	--distribution-page: #0b0f26; --distribution-surface: #101329; --distribution-raised: #1b2140;
+	--distribution-text: #ffffff; --distribution-muted: #c6cddd; --distribution-border: #3d4766;
+	--distribution-accent: #b19bff; --distribution-accent-ink: #cebfff; --distribution-accent-soft: #302451;
+	--distribution-on-accent: #0b0f26; --text-color: var(--distribution-text); --heading-color: var(--distribution-text);
+	--icon-stroke: var(--distribution-muted); color: var(--distribution-text);
+}
+body.distribution-desk[data-distribution-colour="savtech"] :focus-visible { outline-color: #0eaced; }
+body.distribution-desk .distribution-colour-choice[data-colour="orange"] { grid-column: 1 / -1; }
+body.distribution-desk .distribution-colour-dot[data-colour="orange"] { background: #f97316; }
+body.distribution-desk[data-distribution-colour="orange"] {
+	--distribution-page: #f5f5f5; --distribution-surface: #ffffff; --distribution-raised: #f5f5f5;
+	--distribution-text: #171717; --distribution-muted: #57534e; --distribution-border: #e5e5e5;
+	--distribution-accent: #f97316; --distribution-accent-ink: #9a3412;
+	--distribution-accent-soft: #fff0e6; --distribution-on-accent: #171717;
+}
+[data-theme="dark"] body.distribution-desk[data-distribution-colour="orange"] {
+	--distribution-page: #121212; --distribution-surface: #1c1c1c; --distribution-raised: #292929;
+	--distribution-text: #fafafa; --distribution-muted: #d6d3d1; --distribution-border: #454545;
+	--distribution-accent: #fb923c; --distribution-accent-ink: #ffb77e; --distribution-accent-soft: #3b2417;
+}
+body.distribution-desk[data-distribution-colour="orange"] #desk-dock {
+	--distribution-page: #121212; --distribution-surface: #171717; --distribution-raised: #292929;
+	--distribution-text: #fafafa; --distribution-muted: #d6d3d1; --distribution-border: #454545;
+	--distribution-accent-ink: #ffb77e; --distribution-accent-soft: #3b2417;
+	--text-color: var(--distribution-text); --heading-color: var(--distribution-text);
+	--icon-stroke: var(--distribution-muted); color: var(--distribution-text);
+}
+body.distribution-desk .distribution-colour-popover {
+	width: 304px; max-width: calc(100vw - 24px); padding: 16px;
+	background: var(--distribution-surface); color: var(--distribution-text);
+	border: 1px solid var(--distribution-border); border-radius: 18px; z-index: 1100;
+}
+body.distribution-desk .distribution-colour-popover .distribution-colour-choices { gap: 6px; }
+body.distribution-desk .distribution-colour-popover .distribution-colour-choice {
+	min-height: 38px; padding: 8px; gap: 6px; font-size: 12px; border-radius: 10px;
+}
+body.distribution-desk .distribution-colour-popover .distribution-colour-dot { width: 12px; height: 12px; }
+body.distribution-desk .distribution-colour-popover .color-picker { padding: 12px 0 0; }
+body.distribution-desk .distribution-colour-popover .color-map { width: 100%; height: 120px; border-radius: 10px; }
+body.distribution-desk .distribution-colour-popover .hue-map { width: 100%; border-radius: 8px; }
+body.distribution-desk .distribution-colour-popover .swatches:empty { display: none; }
+body.distribution-desk .distribution-colour-popover input[aria-invalid="true"] { outline: 2px solid var(--red-500); }
 @media (max-width: 600px) { body.distribution-desk .distribution-colour-choices { grid-template-columns: repeat(2, 1fr); } }
 
 /* Shared finishing across native lists, menus, dialogs, reports and account trees. */
@@ -628,6 +733,16 @@ body.distribution-desk:hover::-webkit-scrollbar-thumb,
 body.distribution-desk *:hover::-webkit-scrollbar-thumb { background: var(--distribution-accent-ink, #c9006e) !important; }
 body.distribution-desk ::-webkit-scrollbar-track { background: transparent; }
 body.distribution-desk ::-webkit-scrollbar-button { display: none; }
+/* Keep the native moving thumb in the rail's outer padding, outside the icon column. */
+@supports selector(::-webkit-scrollbar) {
+	body.distribution-simple #desk-dock .dock-items { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+	body.distribution-simple #desk-dock .dock-items::-webkit-scrollbar { width: 6px; }
+	body.distribution-simple #desk-dock .dock-items::-webkit-scrollbar-thumb { min-height: 24px; }
+	body.distribution-simple #desk-dock .dock-items::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+}
+@supports not selector(::-webkit-scrollbar) {
+	body.distribution-simple #desk-dock .dock-items { scrollbar-gutter: stable; }
+}
 body.distribution-desk .modal-content, body.distribution-desk .es-dropdown,
 body.distribution-desk .awesomplete > ul { border-radius: 18px; border-color: var(--distribution-border); }
 body.distribution-desk .modal-header { padding: 20px 24px; }
