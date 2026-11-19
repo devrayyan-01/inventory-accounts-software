@@ -7,29 +7,20 @@ x-app: &app
     - sites:/home/frappe/frappe-bench/sites
     - logs:/home/frappe/frappe-bench/logs
 
-x-configured: &configured
-  <<: *app
-  depends_on:
-    configurator:
-      condition: service_completed_successfully
-
 services:
-  configurator:
+  backend:
     <<: *app
-    restart: "no"
-    entrypoint: ["bash", "-ec"]
-    command:
-      - |
-        ls -1 apps > sites/apps.txt
-        bench set-config -g db_host db
-        bench set-config -gp db_port 3306
-        bench set-config -g redis_cache redis://redis-cache:6379
-        bench set-config -g redis_queue redis://redis-queue:6379
-        bench set-config -g redis_socketio redis://redis-queue:6379
-        bench set-config -gp socketio_port 9000
-        bench set-config -g webserver_host backend
-        bench set-config -gp webserver_port 8000
-        bench set-config -g chromium_path /usr/lib/chromium/chromium-headless-shell
+    command: ["/opt/distribution-runtime/start-backend.sh"]
+    stop_grace_period: 31m
+    environment:
+      GUNICORN_WORKERS: "2"
+      GUNICORN_THREADS: "4"
+    healthcheck:
+      test: ["CMD", "env/bin/python", "/opt/distribution-runtime/health.py"]
+      start_period: 60s
+      interval: 15s
+      timeout: 10s
+      retries: 4
     depends_on:
       db:
         condition: service_healthy
@@ -38,18 +29,12 @@ services:
       redis-queue:
         condition: service_healthy
 
-  backend:
-    <<: *configured
-    environment:
-      GUNICORN_WORKERS: "2"
-      GUNICORN_THREADS: "4"
-
   frontend:
-    <<: *configured
+    <<: *app
     command: ["nginx-entrypoint.sh"]
     environment:
       BACKEND: backend:8000
-      SOCKETIO: websocket:9000
+      SOCKETIO: backend:9000
       FRAPPE_SITE_NAME_HEADER: $$host
       UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
       UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
@@ -58,25 +43,7 @@ services:
       CLIENT_MAX_BODY_SIZE: 50m
     depends_on:
       backend:
-        condition: service_started
-      websocket:
-        condition: service_started
-
-  websocket:
-    <<: *configured
-    command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
-
-  queue-short:
-    <<: *configured
-    command: ["bench", "worker", "--queue", "short,default"]
-
-  queue-long:
-    <<: *configured
-    command: ["bench", "worker", "--queue", "long,default,short"]
-
-  scheduler:
-    <<: *configured
-    command: ["bench", "schedule"]
+        condition: service_healthy
 
   db:
     image: mariadb@sha256:d36f18d65a0459510b8b0f643b226a6d299e3206486e2b64ff20754a6d291707

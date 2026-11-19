@@ -18,7 +18,7 @@ def initialize(root: Path, environment: str) -> Path:
     port = 8090 if environment == "dev" else 8091
     # No credential values belong in Compose interpolation or process arguments.
     config = (
-        "APP_IMAGE=inventory-accounts:phase01\n"
+        "APP_IMAGE=inventory-accounts:compact\n"
         f"HTTP_PORT={port}\n"
         f"DB_ROOT_PASSWORD_FILE='{secret.as_posix()}'\n"
     )

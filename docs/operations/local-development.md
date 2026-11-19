@@ -2,16 +2,18 @@
 
 Use PowerShell in this checkout. Docker Desktop must run Linux containers. These commands operate only on this project; do not prune shared Docker storage or remove volumes to restart the application.
 
+Updated 20 November: the default runtime now has five containers and only gateway port 8090. Use [compact runtime](compact-runtime.md) for current process controls and recovery. The old separate test stack on 8091 has been removed; do not initialize or recreate it for routine tests. Historical test/restore references below apply only to a separately requested recovery exercise. Set APP_IMAGE in .local/dev/compose.env to the built compact image digest. Site creation now uses exec in the running backend and creates no temporary container.
+
 ## Build and configuration
 
 ```powershell
 py -3 scripts/init_local.py dev
-py -3 scripts/init_local.py test
 docker build --platform linux/amd64 --secret id=apps_json,src=deploy/apps.json --tag inventory-accounts:phase01 --file deploy/Dockerfile .
-docker image inspect inventory-accounts:phase01 --format '{{.Id}} {{json .RepoDigests}}'
+docker build -f deploy/compact.Dockerfile --build-arg APP_BASE=inventory-accounts:phase01 -t inventory-accounts:compact .
+docker image inspect inventory-accounts:compact --format '{{.Id}} {{json .RepoDigests}}'
 ```
 
-Initialization refuses existing directories so it cannot replace credentials. Run it once per environment. `.local/dev` and `.local/test` contain independent database passwords and Compose environment files. Passwords are not in source, image build arguments, or Compose interpolation. The Compose environment file holds only an image reference, port and secret file path. After building, replace `APP_IMAGE` in both local files with the inspected immutable repository digest; preserve all other values.
+Initialization refuses existing directories so it cannot replace credentials. Run it once for dev. Passwords are not in source, image build arguments, or Compose interpolation. The ignored .local/dev/compose.env holds only an image reference, port and secret file path. After building, replace APP_IMAGE there with the inspected compact image digest; preserve all other values.
 
 The source build follows pinned Frappe Docker resources. Unchanged entrypoint scripts and the upstream license are in `deploy/upstream`. Local differences are exact source/image pins, commit assertions, the custom distribution app, localhost publication, separate development/test project names and generated secrets. Build context is allowlisted and excludes local configuration, dependencies and graph outputs.
 
@@ -21,9 +23,9 @@ docker compose --env-file .local/dev/compose.env -f deploy/compose.yaml -f deplo
 docker compose --env-file .local/dev/compose.env -f deploy/compose.yaml -f deploy/compose.local.yaml ps
 ```
 
-The single development gateway is `127.0.0.1:8090`; backend 8000, websocket 9000, MariaDB 3306 and Redis 6379 remain inside the Compose network. Company A and B use different hostnames on the same gateway. Test/restoration uses its own project, volumes, credentials and gateway at `127.0.0.1:8091`; it is a separate environment, not another port required by a business user.
+The single development gateway is 127.0.0.1:8090; backend 8000/9000, MariaDB 3306 and Redis 6379 remain inside the Compose network. Company A and B use different hostnames on that gateway. The previously used separate test gateway on 8091 is no longer running.
 
-Named resources use the `inventory-accounts-dev` or `inventory-accounts-test` prefix. `sites` contains site configuration and private/public files; `db-data` stores databases; `redis-queue-data` stores queued work; `logs` stores framework logs. All application process roles use the same image reference. Only the database mounts the root-password file. The trusted local creation command sends credentials to a temporary operator process via stdin; ordinary web and worker containers receive no database root secret.
+Active named resources use the inventory-accounts-dev prefix. The sites volume contains site configuration and files; db-data stores databases; redis-queue-data stores queued work; logs stores framework logs. Only the database mounts the root-password file. The trusted local creation command sends credentials over stdin to an operator process in the running backend; ordinary web and worker processes receive no database root secret.
 
 ## Sites and checks
 
@@ -43,4 +45,4 @@ Company A: `http://company-a.localhost:8090/login`; company B: `http://company-b
 
 Owner-selected display names are **ERP** and **System Administration**. Internal application IDs remain `erpnext` and `frappe`, respectively. Technical instructions, upstream attribution and licenses retain the original names.
 
-For the isolated test stack, always use deploy/compose.test.yaml with .local/test/compose.env. The local overlay selects the development project even if a test env file is supplied. Inspect config --format json and verify project name and published port before up. The image build alone does not deploy any running site.
+Historical test configuration/volumes remain for a separately requested restore exercise. An image build does not deploy running sites. Inspect the resolved project name, image and published port before applying any Compose change.

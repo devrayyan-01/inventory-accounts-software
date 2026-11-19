@@ -65,7 +65,7 @@ def create_site(root: Path, environment: str, site: str) -> int:
         "docker", "compose", "--env-file", str(configuration),
         "-f", str(root / "deploy" / "compose.yaml"),
         "-f", str(root / "deploy" / f"compose.{overlay}.yaml"),
-        "run", "--rm", "--no-deps", "-T", "--entrypoint", "env",
+        "exec", "-T",
         "backend", "env/bin/python", "-c", CONTAINER_CODE,
     ]
     result = subprocess.run(

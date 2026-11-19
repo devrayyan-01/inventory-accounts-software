@@ -68,8 +68,8 @@ class CreateSiteTests(unittest.TestCase):
                     self.assertIn(str((local / "compose.env").resolve()), command)
                     self.assertIn(str(root.resolve() / "deploy" / "compose.yaml"), command)
                     self.assertIn(str(root.resolve() / "deploy" / f"compose.{overlay}.yaml"), command)
-                    self.assertEqual(command[-10:-1], [
-                        "run", "--rm", "--no-deps", "-T", "--entrypoint", "env",
+                    self.assertEqual(command[-6:-1], [
+                        "exec", "-T",
                         "backend", "env/bin/python", "-c",
                     ])
                     payload = json.loads(kwargs["input"])

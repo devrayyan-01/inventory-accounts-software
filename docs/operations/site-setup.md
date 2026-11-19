@@ -1,6 +1,6 @@
 # Evaluation site setup
 
-Start the database, Redis and configurator using [local development](local-development.md). The application image must be built locally first. The commands below are for empty synthetic sites only.
+Start the compact stack using [local development](local-development.md) and wait for backend health. Backend startup performs configuration; there is no separate configurator container. Site creation executes in that running backend. The commands below are for empty sites only.
 
 ```powershell
 py -3 scripts/create_site.py dev company-a.localhost

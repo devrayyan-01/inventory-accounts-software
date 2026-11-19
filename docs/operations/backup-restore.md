@@ -1,5 +1,7 @@
 # Evaluation backup and isolated restoration
 
+Historical restore procedure: the separate test stack was removed on 20 November 2026. Its volumes remain, but routine verification must not recreate it. Starting that stack requires a separately requested recovery exercise. Native backup commands below still apply to the compact runtime.
+
 Run only against the documented evaluation sites. Keep backups and encryption material under ignored, access-restricted `.local/backups`. A database dump without the site encryption key and files is not a complete recovery set.
 
 1. Run the native scenario on `acceptance.localhost` and seed the private attachment/encrypted marker with `RESTORE_PROBE_MODE=seed` and `tests/acceptance/restore_probe.py` through `bench execute`.
