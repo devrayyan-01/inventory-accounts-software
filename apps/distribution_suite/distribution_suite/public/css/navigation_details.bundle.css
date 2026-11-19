@@ -1,0 +1,138 @@
+/* Group boundaries stay in the same position in the expanded and icon-only rail. */
+body.distribution-simple .dock .dock-utilities:not(:empty) {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--distribution-border);
+}
+body.distribution-simple .dock [data-distribution-module="System Administration"] {
+  position: relative;
+  margin-top: auto;
+}
+body.distribution-simple.dock-pinned .dock .dock-items {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 0;
+}
+body.distribution-simple .dock .dock-user { margin-top: 0; }
+body.distribution-simple .dock [data-distribution-module="System Administration"]::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -10px;
+  height: 1px;
+  background: var(--distribution-border);
+  pointer-events: none;
+}
+@media (max-height: 720px) {
+  body.distribution-simple.dock-pinned .dock { gap: 4px; padding-block: 8px; }
+  body.distribution-simple .dock .dock-item { min-height: 30px; padding-block: 6px; }
+  body.distribution-simple .dock .dock-utilities:not(:empty) { padding-bottom: 6px; }
+}
+/* Native folder nesting supplies the hierarchy; these lines never intercept clicks. */
+body.distribution-simple .body-sidebar .nested-container:not(:empty) {
+  margin-inline-start: 18px;
+  padding-inline-start: 16px;
+  border: 0;
+}
+body.distribution-simple .body-sidebar .nested-container > .sidebar-item-container {
+  position: relative;
+}
+body.distribution-simple .body-sidebar .nested-container > .sidebar-item-container::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -16px;
+  top: 0;
+  bottom: 0;
+  border-inline-start: 1px solid var(--distribution-border);
+  pointer-events: none;
+}
+body.distribution-simple .body-sidebar .nested-container > .sidebar-item-container:last-child::before {
+  bottom: auto;
+  height: 21px;
+}
+body.distribution-simple .body-sidebar .nested-container > .sidebar-item-container > .standard-sidebar-item::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -16px;
+  top: 21px;
+  width: 12px;
+  border-top: 1px solid var(--distribution-border);
+  pointer-events: none;
+}
+
+/* Use flat controls throughout Desk; native focus shadows otherwise persist after clicks. */
+body.distribution-desk {
+  --focus-default: none;
+  --checkbox-focus-shadow: none;
+}
+body.distribution-desk :is(button, .btn, [role="button"], [role="tab"], .nav-link, .form-control, input, textarea, select) {
+  box-shadow: none !important;
+}
+body.distribution-desk :is(button, .btn, [role="button"], [role="tab"], .nav-link):not(:focus-visible),
+body.distribution-desk :is(input, textarea, select, .form-control):focus:not(:focus-visible) {
+  outline: none !important;
+}
+body.distribution-desk :is(button, a, input, textarea, select, [role="button"], [role="tab"]):focus-visible {
+  outline: 2px solid var(--distribution-text) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+body.distribution-desk :is(.form-tabs-list, .nav-tabs) .nav-link,
+body.distribution-desk [role="tab"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--distribution-text) !important;
+}
+body.distribution-desk :is(.form-tabs-list, .nav-tabs) .nav-link.active,
+body.distribution-desk [role="tab"][aria-selected="true"] {
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--distribution-accent-ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+body.distribution-desk .distribution-back {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-inline-end: 12px;
+}
+body.distribution-desk .distribution-product-tag {
+  background: hsl(var(--distribution-tag-hue) 55% 94%) !important;
+  color: hsl(var(--distribution-tag-hue) 55% 28%) !important;
+  --icon-stroke: currentColor;
+}
+html[data-theme="dark"] body.distribution-desk .distribution-product-tag {
+  background: hsl(var(--distribution-tag-hue) 35% 20%) !important;
+  color: hsl(var(--distribution-tag-hue) 65% 82%) !important;
+}
+/* Keep the native form builder's search icon inside its own inset, not on the text. */
+body.distribution-desk .form-builder-container .search-box .search-input {
+  padding-inline-start: 36px !important;
+}
+body.distribution-desk .form-builder-container .search-box .search-icon {
+  inset-inline-start: 12px;
+  top: 50%; transform: translateY(-50%); line-height: 1;
+  display: flex; align-items: center; pointer-events: none;
+}
+body.distribution-desk .form-builder-container {
+  --yellow-highlight-color: var(--distribution-raised);
+  --border-primary: var(--distribution-border);
+}
+body.distribution-desk .comment-box .comment-input-wrapper {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+}
+body.distribution-desk .comment-box .comment-input-container {
+  margin: 0; display: flex; gap: 12px; align-items: flex-start;
+}
+body.distribution-desk .comment-input-container > .avatar { flex: 0 0 32px; width: 32px; height: 32px; }
+body.distribution-desk .comment-input-container > .frappe-control { min-width: 0; padding: 0; margin: 0; }
+body.distribution-desk .comment-box .comment-input-container .frappe-control .ql-editor {
+  min-height: 96px; max-height: 280px; padding: 12px 14px; overflow-y: auto; border: 0;
+}
+body.distribution-desk .comment-input-container .ql-container {
+  border: 1px solid var(--distribution-border); border-radius: 12px; background: var(--distribution-raised);
+}
+body.distribution-desk .comment-box .btn-comment {
+  justify-self: end; margin: 0 !important; min-height: 36px; padding: 8px 16px;
+}
+@media (max-width: 600px) {
+  body.distribution-desk .distribution-back span { display: none; }
+  body.distribution-desk .distribution-back { margin-inline-end: 8px; }
+}

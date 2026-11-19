@@ -2,8 +2,11 @@
 !deploy/
 !deploy/Dockerfile
 !deploy/compact.Dockerfile
+!deploy/company-entry.Dockerfile
 !deploy/runtime/
 !deploy/runtime/**
+!deploy/launcher/
+!deploy/launcher/**
 !deploy/upstream/
 !deploy/upstream/**
 !apps/
