@@ -499,8 +499,8 @@ body.distribution-simple.dock-pinned .dock {
 	border-color: var(--distribution-border);
 }
 body.distribution-simple.dock-pinned .dock .dock-items {
-	width: calc(100% + 8px); margin: 0 -8px 0 0; padding: 4px 2px 4px 0; gap: 6px;
-	align-self: flex-start; overflow-x: hidden;
+	width: 100%; margin: 0; padding: 0; gap: 6px;
+	flex: 0 0 auto; align-self: flex-start; overflow: visible;
 }
 body.distribution-simple .dock .dock-item {
 	width: 100%; min-height: 42px; border-radius: 12px;
@@ -517,14 +517,14 @@ body.distribution-simple .dock .dock-item.active {
 }
 body.distribution-simple .dock .dock-item:hover { background: var(--distribution-raised); }
 body.distribution-simple .dock .dock-logo { width: 100%; padding: 4px 0 10px; border-bottom: 0; }
-body.distribution-simple .dock .dock-logo .shell-header { justify-content: flex-start; padding-left: 10px; }
+body.distribution-simple .dock .dock-logo .shell-header { justify-content: flex-start; padding-left: 5px; }
 body.distribution-simple .dock .dock-logo .header-logo { min-width: 32px; flex: 0 0 32px; }
 body.distribution-simple .dock .dock-logo .title-container { display: block; min-width: 0; margin-left: 8px; }
-body.distribution-simple .dock .dock-logo .header-title { font-size: 13px; font-weight: 650; }
-body.distribution-simple .dock .dock-utilities { width: 100%; border: 0; padding: 0; }
+body.distribution-simple .dock .dock-logo .header-title { font-size: 13px; font-weight: 650; color: var(--distribution-text); }
+body.distribution-simple .dock .dock-utilities { width: 100%; border: 0; padding: 0; margin: 0; }
 body.distribution-simple .dock .dock-utilities .dock-item { justify-content: flex-start; }
 body.distribution-simple .dock .dock-item-icon { width: 22px; flex: 0 0 22px; display: inline-flex; justify-content: center; }
-body.distribution-simple .dock .dock-user { gap: 4px; justify-content: flex-start; }
+body.distribution-simple .dock .dock-user { gap: 4px; justify-content: flex-start; margin-top: auto; }
 body.distribution-simple .dock .dock-user .dock-item { width: 42px; flex: 0 0 42px; padding: 7px; justify-content: center; }
 body.distribution-simple .dock .dock-user-button .avatar,
 body.distribution-simple .dock .dock-user-button .avatar img,
@@ -535,7 +535,7 @@ body.distribution-simple .distribution-rail-toggle { background: var(--distribut
 body.distribution-simple.distribution-rail-small .dock .dock-item-label { display: none; }
 body.distribution-simple.distribution-rail-small .dock .dock-logo .title-container { display: none; }
 body.distribution-simple.distribution-rail-small .dock .dock-item { justify-content: center; padding: 8px; }
-body.distribution-simple.distribution-rail-small .dock .dock-logo .shell-header { padding: 0; }
+body.distribution-simple.distribution-rail-small .dock .dock-logo .shell-header { padding: 0; justify-content: center; }
 body.distribution-simple.distribution-rail-small .dock .dock-user { flex-direction: column; align-items: center; }
 body.distribution-simple.distribution-rail-small .dock .dock-user .dock-item { width: 38px; padding: 5px; }
 body.distribution-simple .body-sidebar-container {
@@ -612,6 +612,30 @@ body.distribution-simple .form-layout .form-control { border-radius: 10px; min-h
 body.distribution-simple .form-layout .form-tabs-list { padding-inline: 22px; gap: 8px; }
 body.distribution-simple .form-layout .form-tabs-list .nav-link { border-radius: 10px; margin-block: 8px; padding: 9px 12px; }
 body.distribution-simple .form-layout .form-tabs-list .nav-link.active { background: var(--distribution-accent-soft); color: var(--distribution-accent-ink); }
+/* Shared native form tabs: a single rounded active state, without the stock underline. */
+body.distribution-desk .form-tabs-list .nav-link {
+	border: 0 !important; box-shadow: none; border-radius: 10px;
+	color: var(--distribution-text); font-weight: 550; opacity: 1;
+}
+body.distribution-desk .form-tabs-list .nav-link:hover { background: var(--distribution-raised); }
+body.distribution-desk .form-tabs-list .nav-link.active {
+	background: var(--distribution-accent-soft); color: var(--distribution-accent-ink); font-weight: 650;
+}
+body.distribution-desk .form-tabs-list .nav-link:focus-visible {
+	outline: 2px solid var(--distribution-accent-ink); outline-offset: 2px;
+}
+body.distribution-desk :is(.form-section, .form-dashboard-section) > .section-head:not(:empty) {
+	display: flex; align-items: center; gap: 10px; width: 100%;
+	padding: 10px 12px; margin: 0 0 14px; border: 1px solid var(--distribution-border);
+	border-inline-start: 3px solid var(--distribution-accent); border-radius: 12px;
+	background: var(--distribution-accent-soft); color: var(--distribution-text);
+	font-size: 13px; font-weight: 650; line-height: 1.5;
+}
+body.distribution-desk .form-section > .section-head.collapsed { margin-bottom: 0; }
+body.distribution-desk .section-head .collapse-indicator {
+	margin-inline-start: auto; color: var(--distribution-accent-ink); --icon-stroke: currentColor;
+}
+body.distribution-simple .dock .dock-logo .header-logo img[data-company-logo="true"] { filter: none; }
 body.distribution-simple .layout-main-section { border-radius: 18px; overflow: clip; }
 body.distribution-simple button:focus-visible, body.distribution-simple a:focus-visible {
 	outline: 2px solid var(--distribution-accent-ink); outline-offset: 2px;
@@ -733,16 +757,6 @@ body.distribution-desk:hover::-webkit-scrollbar-thumb,
 body.distribution-desk *:hover::-webkit-scrollbar-thumb { background: var(--distribution-accent-ink, #c9006e) !important; }
 body.distribution-desk ::-webkit-scrollbar-track { background: transparent; }
 body.distribution-desk ::-webkit-scrollbar-button { display: none; }
-/* Keep the native moving thumb in the rail's outer padding, outside the icon column. */
-@supports selector(::-webkit-scrollbar) {
-	body.distribution-simple #desk-dock .dock-items { scrollbar-width: auto !important; scrollbar-color: auto !important; }
-	body.distribution-simple #desk-dock .dock-items::-webkit-scrollbar { width: 6px; }
-	body.distribution-simple #desk-dock .dock-items::-webkit-scrollbar-thumb { min-height: 24px; }
-	body.distribution-simple #desk-dock .dock-items::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-}
-@supports not selector(::-webkit-scrollbar) {
-	body.distribution-simple #desk-dock .dock-items { scrollbar-gutter: stable; }
-}
 body.distribution-desk .modal-content, body.distribution-desk .es-dropdown,
 body.distribution-desk .awesomplete > ul { border-radius: 18px; border-color: var(--distribution-border); }
 body.distribution-desk .modal-header { padding: 20px 24px; }
@@ -755,6 +769,7 @@ body.distribution-desk .dt-cell { font-variant-numeric: tabular-nums; }
 body.distribution-desk .tree { padding: 18px; }
 body.distribution-desk .tree.tree-rows .tree-link {
     min-height: 44px; padding-block: 8px; border-radius: 10px; margin-block: 3px;
+    background: var(--distribution-raised); color: var(--distribution-text);
 }
 body.distribution-desk .tree.tree-rows .tree-link:has(> .node-parent) {
     font-weight: 600; background: var(--distribution-raised);
@@ -773,3 +788,69 @@ body.distribution-desk .tree.tree-rows .tree-node > .tree-link:focus-visible {
 body.distribution-simple .dock .dock-logo .shell-header { width: 100%; }
 body.distribution-simple .dock .dock-item-label { overflow: visible; text-overflow: clip; white-space: normal !important; }
 body.distribution-desk .tree.tree-rows li.tree-node > .balance-area { background: var(--distribution-surface); margin-left: 8px; }
+
+/* Keep the seven main sections stationary; short windows compact the same native controls. */
+body.distribution-simple .dock .dock-logo .header-logo img {
+    width: 32px; height: 32px; max-width: none; object-fit: contain;
+    filter: var(--distribution-brand-filter, none);
+}
+/* Form selection is styled independently from the sidebar's soft accent. */
+body.distribution-desk .form-layout .form-tabs-list .nav-link.active {
+    background: var(--distribution-accent); color: var(--distribution-on-accent);
+    --icon-stroke: var(--distribution-on-accent);
+}
+body.distribution-desk .distribution-company-mark img[data-company-logo="false"] {
+    filter: var(--distribution-brand-filter, none);
+}
+body.distribution-desk .form-control:focus {
+    border-color: var(--distribution-accent-ink); outline: 2px solid var(--distribution-accent-ink); outline-offset: 2px;
+}
+body.distribution-desk :is(input, textarea, [contenteditable="true"]) { caret-color: var(--distribution-accent-ink); }
+body.distribution-desk ::selection { background: var(--distribution-accent-soft); color: var(--distribution-accent-ink); }
+/* Native checked state and keyboard behavior, with automatic contrasting tick colour. */
+body.distribution-desk input[type="checkbox"] {
+    appearance: auto; accent-color: var(--distribution-accent); background-image: none;
+}
+body.distribution-desk input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--distribution-accent-ink); outline-offset: 2px; box-shadow: none;
+}
+body.distribution-desk[data-distribution-colour="orange"] .page-head {
+    border-color: var(--distribution-accent);
+}
+body.distribution-desk .treeview .tree-toolbar-actions .es-button {
+    border-radius: 10px; min-height: 36px; color: var(--distribution-text);
+    background: var(--distribution-raised);
+}
+@media (max-height: 760px) {
+    body.distribution-simple.dock-pinned .dock { padding: 8px 10px; gap: 6px; }
+    body.distribution-simple .dock .dock-logo { height: 44px; margin: 0; padding: 0 0 6px; }
+    body.distribution-simple .dock .dock-item { height: 36px; min-height: 36px; padding-block: 6px; }
+    body.distribution-simple.dock-pinned .dock .dock-items { gap: 4px; }
+    body.distribution-simple .dock .dock-item-label { line-height: 1.25; }
+    body.distribution-simple .dock .dock-user .dock-item { flex-basis: 36px; }
+}
+/* Preserve access at extreme zoom/short heights without creating a second tab scroller. */
+@media (max-height: 599px) {
+    body.distribution-simple.dock-pinned .dock { overflow-y: auto; }
+}
+@media (max-width: 767px) {
+    body.distribution-simple .dock .dock-logo .shell-header { padding: 0; justify-content: center; }
+}
+
+/* Short native chooser: one spacing layer instead of document-section padding. */
+body.distribution-desk .distribution-company-dialog .modal-dialog { width: calc(100% - 32px); max-width: 480px; margin-inline: auto; }
+body.distribution-desk .distribution-company-dialog .modal-header,
+body.distribution-desk .distribution-company-dialog .modal-body,
+body.distribution-desk .distribution-company-dialog .modal-footer { padding: 16px 20px; }
+body.distribution-desk .distribution-company-dialog .modal-title { line-height: 1.4; }
+body.distribution-desk .distribution-company-dialog .form-layout .form-section { padding: 0; }
+body.distribution-desk .distribution-company-dialog .section-body { padding: 0; margin: 0; }
+body.distribution-desk .distribution-company-dialog .frappe-control { margin-bottom: 0; }
+body.distribution-desk .distribution-company-dialog p { margin: 0 0 16px; }
+body.distribution-desk .distribution-company-dialog .distribution-company-links { margin: 0 0 12px; }
+body.distribution-simple .dock .dock-user .distribution-signout { width: auto; flex: 1 1 auto; gap: 6px; padding-inline: 4px; justify-content: flex-start; }
+body.distribution-simple.distribution-rail-small .dock .dock-user .distribution-signout { width: 38px; flex: 0 0 42px; justify-content: center; }
+body.distribution-simple .dock .dock-utilities { border-bottom: 1px solid var(--distribution-border); padding-bottom: 8px; }
+@media (max-width: 767px) {
+    body.distribution-simple .dock .dock-user .distribution-signout { width: 38px; flex: 0 0 42px; justify-content: center; }
+}

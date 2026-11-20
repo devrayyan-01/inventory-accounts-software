@@ -1,6 +1,7 @@
 """Curated native Desk presentation. Native server permissions remain authoritative."""
 
 from copy import deepcopy
+from urllib.parse import quote
 
 
 def links(*rows):
@@ -38,7 +39,7 @@ SECTIONS = [
             ("Batch-Wise Balance History", "Batch inventory"), ("Batch Item Expiry Status", "Batch expiry"),
         ]]),
     ("System Administration", "System Administration", "Setup", "settings", links(
-        ("Company", "Company settings & logo"), ("User", "Users"), ("User Permission", "User permissions"),
+        ("Company", "Company settings"), ("User", "Users"), ("User Permission", "User permissions"),
         ("Workflow", "Approval rules"),
         ("Sales Taxes and Charges Template", "Sales taxes"), ("Purchase Taxes and Charges Template", "Purchase taxes"),
         ("Mode of Payment", "Payment methods & bank instruments"), ("Price List", "Price lists"),
@@ -99,6 +100,9 @@ def configure_navigation(boot):
     for shell, label, module, icon, entries in SECTIONS:
         items = []
         for kind, name, title in entries:
+            if kind == "DocType" and name == "Company" and "distribution_current_company" in boot:
+                if not boot["distribution_current_company"]:
+                    continue
             allowed = ((kind == "DocType" and name in readable) or (kind == "Report" and name in reports)
                        or (kind == "Dashboard" and name in dashboards) or (kind == "Page" and name in pages))
             if not allowed:
@@ -106,6 +110,8 @@ def configure_navigation(boot):
             item = deepcopy(source.get((kind, name), {}))
             item.update(type="Link", link_type=kind, link_to=name, label=title, child=0,
                         hidden=0, icon=item.get("icon") or "file-text", indent=0)
+            if kind == "DocType" and name == "Company" and boot.get("distribution_current_company"):
+                item.update(link_type="URL", url="/desk/company/" + quote(boot["distribution_current_company"], safe=""))
             item.pop("nested_items", None)
             if kind == "Report":
                 item["report"] = deepcopy(reports[name])

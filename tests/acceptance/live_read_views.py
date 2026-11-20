@@ -1,4 +1,4 @@
-"""Two independent browser contexts on synthetic restore only. Run after candidate build.
+"""Two independent browser contexts on synthetic acceptance site only. Run after candidate build.
 
 Uses one login copied in memory to avoid invalidating a concurrent Administrator session.
 Creates/deletes a synthetic Customer, never financial transactions. No credentials in output.
@@ -22,8 +22,8 @@ def main():
     parser.add_argument('--candidate', action='store_true', help='Override only the realtime bundle with local candidate source')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
-    password = (root / '.local/test/restore.localhost.admin_password').read_text().strip()
-    origin = 'http://restore.localhost:8091'
+    password = (root / '.local/dev/acceptance.localhost.admin_password').read_text().strip()
+    origin = 'http://acceptance.localhost:8090'
     checks, errors, names = {}, [], []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='msedge', headless=True)
@@ -66,6 +66,8 @@ def main():
             guest = browser.new_context()
             denied = guest.request.get(origin + '/api/method/frappe.realtime.has_permission', params={'doctype': 'Customer', 'name': ''})
             checks['native_socket_permission_check_denies_guest'] = denied.status in (401, 403)
+            denied = guest.request.get(origin + '/api/method/distribution_suite.realtime.subscription_doctypes')
+            checks['app_subscription_denies_guest'] = denied.status in (401, 403)
             guest.close()
             sid = next(cookie['value'] for cookie in writer_context.cookies(origin) if cookie['name'] == 'sid')
             isolation = p.request.new_context()
@@ -80,9 +82,15 @@ def main():
             reader.evaluate('frappe.after_ajax()')
             reader.wait_for_timeout(1000)
             CHECK = 'socket_ready'
-            reader.wait_for_function('!!frappe.realtime.socket.connected', timeout=15000)
+            reader.wait_for_function('!!frappe.realtime.socket.connected && frappe.distribution_live?.ready', timeout=30000)
             reader.evaluate('''() => {
-                window.liveProbe = {events: [], cards: 0, charts: 0};
+                window.liveProbe = {events: [], cards: 0, charts: 0, subscriptions: [], nativeEvents: []};
+                frappe.realtime.socket.onAnyOutgoing((event, doctype) => {
+                    if (doctype === 'Customer') liveProbe.subscriptions.push({event, at: Date.now()});
+                });
+                frappe.realtime.socket.onAny((event, data) => {
+                    if (event === 'list_update' && data?.doctype === 'Customer') liveProbe.nativeEvents.push({event, at: Date.now()});
+                });
                 frappe.realtime.on('distribution_data_changed', data => liveProbe.events.push(data));
                 for (const [group, method, key] of [
                     [frappe.dashboard.number_card_group, 'render_card', 'cards'],
@@ -130,7 +138,7 @@ def main():
             reader.evaluate('frappe.realtime.socket.disconnect(); liveProbe.cards = 0')
             update('Live reconnect check')
             reader.evaluate('frappe.realtime.socket.connect()')
-            reader.wait_for_function('frappe.realtime.socket.connected && liveProbe.cards > 0', timeout=30000)
+            reader.wait_for_function('frappe.realtime.socket.connected && frappe.distribution_live?.ready && liveProbe.cards > 0', timeout=30000)
             checks['reconnect_reads_missed_change'] = True
 
             CHECK = 'native_list'
@@ -149,8 +157,14 @@ def main():
             reader.evaluate('frappe.after_ajax()')
             reader.wait_for_function('name => cur_list.data.some(row => row.name === name)', arg=name)
             reader.evaluate('liveProbe.listFilters = JSON.stringify(cur_list.filter_area.get())')
+            reader.evaluate('''() => {
+                liveProbe.listReads = [];
+                const original = cur_list.refresh;
+                cur_list.refresh = function(...args) {liveProbe.listReads.push(Date.now()); return original.apply(this,args);};
+            }''')
+            reader.evaluate('liveProbe.listUpdateAt = Date.now()')
             update('Live native list check')
-            reader.wait_for_function("cur_list.data.some(row => row.customer_name === 'Live native list check')", timeout=30000)
+            reader.wait_for_function("cur_list.data.some(row => row.customer_name === 'Live native list check')", timeout=15000)
             checks['native_list_live_update_preserves_filter'] = reader.evaluate('JSON.stringify(cur_list.filter_area.get()) === liveProbe.listFilters')
             reader.evaluate('cur_list.filter_area.clear()')
             reader.evaluate('frappe.after_ajax()')
@@ -216,6 +230,7 @@ def main():
             checks['no_browser_errors'] = not errors
         except Exception:
             try:
+                server_label = writer.evaluate("async name => (await frappe.xcall('frappe.client.get_value',{doctype:'Customer',filters:{name},fieldname:'customer_name'}))?.customer_name", name) if names else None
                 BROWSER_STATE = reader.evaluate('''() => ({
                     socket_connected: !!frappe.realtime?.socket?.connected,
                     socket_namespace: frappe.realtime?.socket?.nsp,
@@ -242,8 +257,15 @@ def main():
                     list_filter_editing: window.cur_list?.filter_area?.is_being_edited?.(),
                     list_disable_auto_refresh: window.cur_list?.list_view_settings?.disable_auto_refresh,
                     native_list_checked_count: window.cur_list?.checked_docnames?.size,
-                    native_list_disable_update: window.cur_list?.disable_list_update
+                    native_list_disable_update: window.cur_list?.disable_list_update,
+                    list_update_at: window.liveProbe?.listUpdateAt,
+                    subscriptions: window.liveProbe?.subscriptions,
+                    native_events: window.liveProbe?.nativeEvents
+                    ,list_reads: window.liveProbe?.listReads,
+                    list_filters: window.cur_list?.filter_area?.get(),
+                    live_ready: frappe.distribution_live?.ready
                 })''')
+                BROWSER_STATE['synthetic_server_label'] = server_label
                 BROWSER_STATE['page_errors'] = errors
                 BROWSER_STATE['completed_checks'] = checks
             except Exception:

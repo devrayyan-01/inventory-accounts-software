@@ -21,11 +21,12 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e).replace(password, '[redacted]')))
     if args.candidate:
         js = (public / 'js/chart_colours.mjs').read_text().replace('export ', '')
+        js += '\n' + '\n'.join(line.replace('export ', '') for line in (public / 'js/chart_appearance.mjs').read_text().splitlines() if not line.startswith('import '))
         js += '\n' + (public / 'js/product_tags.mjs').read_text().replace('export ', '')
+        js += '\n' + (public / 'js/comment_controls.js').read_text()
         js += '\n' + '\n'.join(line for line in (public / 'js/navigation_details.bundle.js').read_text().splitlines() if not line.startswith('import '))
         def candidate(route):
-            response = route.fetch()
-            route.fulfill(response=response, body=response.text()+'\n'+js)
+            route.fulfill(body=(public/'js/distribution_navigation.bundle.js').read_text()+'\n'+js,content_type='application/javascript')
         page.route('**/distribution_navigation.bundle.*.js', candidate)
         page.route('**/navigation_details.bundle.*.js', lambda route: route.fulfill(body='',content_type='application/javascript'))
         def style(route):
@@ -41,6 +42,11 @@ with sync_playwright() as p:
         page.locator('#page-dashboard-view').wait_for(state='visible',timeout=60000)
         page.wait_for_function("document.querySelector('#desk-dock [data-distribution-module]')")
         page.evaluate('frappe.after_ajax()')
+        back=page.locator('.page-container:visible .page-head .page-actions .distribution-back')
+        back.wait_for(state='visible')
+        assert back.bounding_box()['x'] > page.viewport_size['width']/2
+        assert page.locator('.page-container:visible .page-title .distribution-back').count()==0
+        assert page.locator('.page-container:visible .page-title').evaluate("el=>!!el.textContent.trim()")
         for small in [False, True]:
             page.evaluate('(small)=>document.body.classList.toggle("distribution-rail-small",small)',small)
             assert page.locator('#desk-dock .dock-utilities').evaluate("el=>getComputedStyle(el).borderBottomWidth === '1px'")
@@ -65,9 +71,31 @@ with sync_playwright() as p:
             assert child.evaluate("el=>getComputedStyle(el,'::before').borderInlineStartWidth === '1px'")
             assert child.locator(':scope > .standard-sidebar-item').evaluate("el=>getComputedStyle(el,'::before').width === '12px'")
             assert page.evaluate('frappe.app.sidebar.sidebar_expanded')
+            child.locator('a[href]').first.click()
+            page.evaluate('frappe.after_ajax()')
+            assert page.evaluate('frappe.app.sidebar.sidebar_expanded'), 'Sub-item navigation must keep the secondary sidebar open'
+            if section=='Reports':
+                geometry=page.evaluate("""()=>{
+                    const refresh=frappe.query_report.refresh_button[0].getBoundingClientRect();
+                    const back=document.querySelector('.page-container:not([style*="display: none"]) .distribution-back');
+                    const b=frappe.query_report.page.page_actions.find('.distribution-back')[0].getBoundingClientRect();
+                    return {refresh:refresh.height,back:b.height,offset:Math.abs(refresh.y+refresh.height/2-b.y-b.height/2)};
+                }""")
+                assert geometry['refresh']==geometry['back']==36 and geometry['offset']<1,geometry
             page.screenshot(path=f'.local/navigation-details-{section.replace(" ", "-")}.png')
             rail.get_by_role('button',name='Dashboard',exact=True).click()
         page.screenshot(path='.local/navigation-details-charts.png',full_page=True)
+        page.evaluate("""()=>{
+            const host=document.createElement('div');host.id='distribution-chart-check';
+            document.body.appendChild(host);
+            window.chartCheck=new frappe.Chart(host,{type:'bar',height:200,animate:false,
+                data:{labels:['Positive','Negative'],datasets:[{name:'Net Profit/Loss',values:[12,-4]}]}});
+        }""")
+        page.wait_for_function("[...document.querySelectorAll('#distribution-chart-check .bar')].map(e=>e.style.fill).join(',')==='rgb(34, 197, 94),rgb(239, 68, 68)'")
+        page.evaluate("chartCheck.update({labels:['Positive','Negative'],datasets:[{name:'Net Profit/Loss',values:[-8,5]}]})")
+        page.wait_for_function("[...document.querySelectorAll('#distribution-chart-check .bar')].map(e=>e.style.fill).join(',')==='rgb(239, 68, 68),rgb(34, 197, 94)'")
+        assert page.locator('#distribution-chart-check .bar').first.evaluate("e=>getComputedStyle(e).filter.includes('drop-shadow')")
+        page.evaluate("document.getElementById('distribution-chart-check').remove()")
         page.evaluate("frappe.set_route('Form','Item','new-item')")
         page.wait_for_function("window.cur_frm?.doctype === 'Item' && cur_frm.fields_dict.image?.$wrapper.is(':visible')")
         assert page.locator('[data-fieldname="image"] .control-label').inner_text().strip() == 'Product image'

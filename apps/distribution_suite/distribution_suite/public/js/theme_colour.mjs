@@ -21,3 +21,19 @@ export function accentTokens(value, dark) {
   const foreground = contrast(value, '#ffffff') >= contrast(value, '#000000') ? '#ffffff' : '#000000';
   return { accent: value, ink, soft, foreground };
 }
+
+// Recolour the supplied transparent mark while retaining its original light/dark detail.
+export function brandFilter(value, monochrome = false) {
+  if (typeof value !== 'string' || !/^#[\da-f]{6}$/i.test(value)) return 'none';
+  if (monochrome) return 'grayscale(1)';
+  const [r,g,b] = rgb(value).map(v => v / 255);
+  const max = Math.max(r,g,b), delta = max - Math.min(r,g,b);
+  if (!delta) return 'grayscale(1)';
+  const hue = 60 * (max === r ? (g-b)/delta : max === g ? (b-r)/delta+2 : (r-g)/delta+4);
+  return `grayscale(1) sepia(1) saturate(4) hue-rotate(${Math.round(hue-45)}deg)`;
+}
+
+// Stable categories across light/dark mode; colours contrast with both surfaces.
+export function chartPalette() {
+  return ['#0d9488','#8b5cf6','#ea580c','#db2777','#b98309','#16a34a','#0284c7','#c026d3'];
+}

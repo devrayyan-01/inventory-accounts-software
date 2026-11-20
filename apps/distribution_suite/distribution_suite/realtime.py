@@ -13,6 +13,14 @@ BUSINESS_DOCTYPES = frozenset({
 })
 
 
+@frappe.whitelist()
+def subscription_doctypes():
+    """One authenticated permission read for the app's fixed live-update scope."""
+    if frappe.session.user == "Guest" or frappe.get_cached_value("User", frappe.session.user, "user_type") != "System User":
+        raise frappe.PermissionError
+    return sorted(doctype for doctype in BUSINESS_DOCTYPES if frappe.has_permission(doctype, ptype="read"))
+
+
 def notify_data_changed(doc, method=None):
     if doc.doctype not in BUSINESS_DOCTYPES or any(
         getattr(frappe.flags, flag, False)
@@ -20,11 +28,11 @@ def notify_data_changed(doc, method=None):
     ):
         return
 
-    # Explicit room is required: doctype= alone falls back to the site-wide room.
+    # Dedicated rooms cannot be left by native ListView navigation.
     # Frappe deduplicates these hints per transaction and clears them on rollback.
     frappe.publish_realtime(
         "distribution_data_changed",
         {"doctype": doc.doctype},
-        room=f"doctype:{doc.doctype}",
+        room=f"distribution:doctype:{doc.doctype}",
         after_commit=True,
     )

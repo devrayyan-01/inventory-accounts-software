@@ -13,7 +13,10 @@ APP = ROOT / 'apps/distribution_suite/distribution_suite'
 
 class RealtimeTests(unittest.TestCase):
     def load(self, flags=None):
-        self.frappe = SimpleNamespace(flags=SimpleNamespace(**(flags or {})), publish_realtime=Mock())
+        self.frappe = SimpleNamespace(flags=SimpleNamespace(**(flags or {})), publish_realtime=Mock(),
+            whitelist=lambda: lambda fn: fn, session=SimpleNamespace(user='member@example.invalid'),
+            get_cached_value=lambda *args: 'System User', PermissionError=PermissionError,
+            has_permission=lambda doctype, ptype: doctype == 'Customer')
         with patch.dict(sys.modules, {'frappe': self.frappe}):
             return runpy.run_path(str(APP / 'realtime.py'))
 
@@ -22,7 +25,18 @@ class RealtimeTests(unittest.TestCase):
         module['notify_data_changed'](SimpleNamespace(doctype='Sales Invoice', name='PRIVATE', total=900))
         self.frappe.publish_realtime.assert_called_once_with(
             'distribution_data_changed', {'doctype': 'Sales Invoice'},
-            room='doctype:Sales Invoice', after_commit=True)
+            room='distribution:doctype:Sales Invoice', after_commit=True)
+
+    def test_subscription_returns_only_readable_business_types(self):
+        module = self.load()
+        self.assertEqual(module['subscription_doctypes'](), ['Customer'])
+        self.frappe.session.user = 'Guest'
+        with self.assertRaises(PermissionError):
+            module['subscription_doctypes']()
+        self.frappe.session.user = 'member@example.invalid'
+        self.frappe.get_cached_value = lambda *args: 'Website User'
+        with self.assertRaises(PermissionError):
+            module['subscription_doctypes']()
 
     def test_only_curated_business_documents_and_no_install_migrate_patch_events(self):
         for flag in ['in_install', 'in_migrate', 'in_patch', 'in_import']:
@@ -56,7 +70,7 @@ class RealtimeTests(unittest.TestCase):
         module['notify_data_changed'](doc)
         module['notify_data_changed'](doc)
         commit[-1]()
-        self.assertEqual(emitted, [('distribution_data_changed', {'doctype': 'GL Entry'}, 'doctype:GL Entry')])
+        self.assertEqual(emitted, [('distribution_data_changed', {'doctype': 'GL Entry'}, 'distribution:doctype:GL Entry')])
 
     def test_registered_save_cancel_submit_update_after_submit_and_delete_hooks(self):
         hooks = runpy.run_path(str(APP / 'hooks.py'))

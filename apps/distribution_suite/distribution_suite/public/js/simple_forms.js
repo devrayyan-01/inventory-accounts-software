@@ -35,6 +35,10 @@
 					if (field && !field.reqd) frm.set_df_property(name, "hidden", 1);
 				}
 				if (doctype === "Company") {
+					frm.set_df_property("company_logo", "hidden", 0);
+					frm.set_df_property("company_logo", "description", "Upload your company logo, then save. Remove it to leave the logo space empty.");
+					// Keep the native attachment control in the visible Details section.
+					frm.fields_dict.company_logo.$wrapper.insertAfter(frm.fields_dict.reporting_currency.$wrapper);
 					const field = frm.get_docfield("registration_details");
 					if (field && !frm.fields_dict.registration_details.distribution_compact) {
 						field.fieldtype = "Small Text";

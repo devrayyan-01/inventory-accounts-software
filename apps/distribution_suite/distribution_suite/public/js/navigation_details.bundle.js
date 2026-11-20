@@ -1,11 +1,13 @@
 import { chartColours, palette } from './chart_colours.mjs';
 import { productTagHues, tagHue } from './product_tags.mjs';
+import { decorateChartAppearance } from './chart_appearance.mjs';
+import './comment_controls.js';
 
 (() => {
   if (!frappe.boot?.distribution_navigation) return;
   function addBackButton() {
-    const title = $('.page-container:visible .page-head .page-title')[0];
-    if (!title || title.querySelector('.distribution-back')) return;
+    const actions = $('.page-container:visible .page-head .page-actions')[0];
+    if (!actions || actions.querySelector('.distribution-back')) return;
     $('<button type="button" class="btn btn-default btn-sm distribution-back"></button>')
       .attr({'aria-label':__('Go back'), title:__('Go back')})
       .append(frappe.utils.icon('arrow-left', 'sm')).append($('<span></span>').text(__('Back')))
@@ -21,7 +23,7 @@ import { productTagHues, tagHue } from './product_tags.mjs';
           const target = frappe.app.sidebar.module_landing_route(frappe.boot.home_shell);
           if (target) frappe.set_route(target);
         }
-      }).prependTo(title);
+      }).prependTo(actions);
   }
   $(document).on('app_ready.distributionDetails page-change.distributionDetails', () => queueMicrotask(addBackButton));
   $(addBackButton);
@@ -58,7 +60,9 @@ import { productTagHues, tagHue } from './product_tags.mjs';
   const Chart = frappe.Chart;
   if (Chart) frappe.Chart = class extends Chart {
     constructor(parent, options) {
-      super(parent, {...options, colors:chartColours(options, __)});
+      const chart = super(parent, {...options, colors:chartColours(options, __)});
+      decorateChartAppearance(chart, options, __);
+      return chart;
     }
   };
   frappe.ui.form.on('Item', {

@@ -1,5 +1,5 @@
 import Picker from '../../../../frappe/frappe/public/js/frappe/color_picker/color_picker';
-import { accentTokens } from './theme_colour.mjs';
+import { accentTokens, brandFilter, chartPalette } from './theme_colour.mjs';
 
 /* Native Desk controls: presentation only; Frappe retains routes and permissions. */
 (() => {
@@ -17,6 +17,7 @@ import { accentTokens } from './theme_colour.mjs';
 			if (tokens) document.body.style.setProperty('--distribution-' + name, tokens[key]);
 			else document.body.style.removeProperty('--distribution-' + name);
 		}
+		document.body.style.setProperty('--distribution-brand-filter', selected_colour === 'savtech' ? 'none' : brandFilter(getComputedStyle(document.body).getPropertyValue('--distribution-accent').trim(), selected_colour === 'slate'));
 	}
 	new MutationObserver(() => { if (colour_loaded) apply_colour(selected_colour); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 	function colour_content() {
@@ -57,6 +58,7 @@ import { accentTokens } from './theme_colour.mjs';
 		$colour_content = $content;
 		return $content;
 	}
+	frappe.utils.get_chart_palette = chartPalette;
 	// Frappe Charts swaps its SVG during entry animation. Resizing the native
 	// sidebar in that interval makes ResizeObserver remove a detached SVG.
 	// Keep the native chart factory/data/interactions, using its static-render options.
@@ -64,7 +66,12 @@ import { accentTokens } from './theme_colour.mjs';
 		frappe.Chart = class extends frappe.Chart {
 			static distribution_static = true;
 			constructor(parent, options) {
-				super(parent, { ...options, ...(options.type === 'percentage' ? {height:200, barOptions:{...options.barOptions, height:8}} : {}), animate: false, disableEntryAnimation: true });
+				const palette = chartPalette();
+                const default_colours = !options.colors?.length || JSON.stringify(options.colors) === JSON.stringify(palette);
+                const semantic = { [__('Sales')]:palette[5], [__('Income')]:palette[0], [__('Purchases')]:palette[2], [__('Expense')]:palette[2], [__('Net Profit/Loss')]:palette[5] };
+                const colours = ['pie','donut','percentage'].includes(options.type) ? palette :
+                    (options.data?.datasets || []).map((series, i) => semantic[series.name] || palette[i % palette.length]);
+                super(parent, { ...options, ...(default_colours && options.type !== 'heatmap' ? {colors:colours} : {}), ...(options.type === 'percentage' ? {height:200, barOptions:{...options.barOptions, height:8}} : {}), animate: false, disableEntryAnimation: true });
 			}
 		};
 	}
@@ -156,11 +163,16 @@ import { accentTokens } from './theme_colour.mjs';
 
 		// A DocType capability is only a UI hint. Every list/form still checks server access.
 		if (!frappe.model.can_read("Company")) return;
-		const $company = button("Companies", "building-2", () => company_dialog(false), "distribution-company");
+		let current_company = null;
+		function open_company_settings() {
+			if (current_company) frappe.set_route("Form", "Company", current_company);
+			else frappe.msgprint(__("Current company is not configured for this site."));
+		}
+		const $company = button("Company settings", "building-2", open_company_settings, "distribution-company");
 		const $mark = $('<span class="distribution-company-mark" aria-hidden="true"></span>').text("C");
 		$company.find("svg").replaceWith($mark);
 		if (frappe.model.can_write("Company")) {
-			button("System Administration", "settings", () => company_dialog(true), "distribution-admin");
+			button("System Administration", "settings", open_company_settings, "distribution-admin");
 		}
 
 		function local_logo(value) {
@@ -168,79 +180,47 @@ import { accentTokens } from './theme_colour.mjs';
 			try {
 				const url = new URL(value, window.location.origin);
 				if (url.origin !== window.location.origin || url.search || url.hash) return null;
+				if (url.pathname === '/assets/distribution_suite/images/savtech.svg') return url.href;
 				if (/^\/(?:private\/)?files\/[^/]/.test(url.pathname)) return url.href;
-			} catch (_) { /* Invalid paths use initials. */ }
+			} catch (_) { /* Invalid paths leave the logo space empty. */ }
 			return null;
 		}
 		function show_company(company) {
-			const name = company?.name || __("Companies");
+			current_company = company?.name || null;
+			const name = company?.name || __("Company settings");
 			$company.find("span:not(.distribution-company-mark)").text(name);
 			$company.attr({ title: name, "aria-label": name });
-			const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
-			$mark.empty().text(initials || "C");
+			$mark.empty();
 			const logo = local_logo(company?.company_logo);
+			const $rail_mark = $('.dock-logo .header-logo');
+			$rail_mark.empty();
 			if (logo) {
-				const $image = $('<img alt="">').attr("src", logo);
-				$image.on("error", () => $mark.empty().text(initials || "C"));
+				const image_attributes = {src:logo, 'data-company-logo':String(!logo.endsWith('/assets/distribution_suite/images/savtech.svg'))};
+				const $image = $('<img alt="">').attr(image_attributes);
+				$image.on("error", () => $mark.empty());
 				$mark.empty().append($image);
+				$('<img alt="">').attr(image_attributes)
+					.on('error', function() { $(this).remove(); }).appendTo($rail_mark);
 			}
 		}
 		let company_refresh = 0;
-		async function company_list(args) {
-			// Use the same native endpoint as db.get_list, retaining its rejected request.
-			const response = await frappe.call({
-				method: "frappe.desk.reportview.get_list",
-				type: "GET",
-				args: { doctype: "Company", ...args },
-			});
-			if (response.exc || !Array.isArray(response.message)) throw new Error("Company lookup failed");
-			return response.message;
-		}
 		async function refresh_company() {
 			const refresh = ++company_refresh;
-			show_company(null);
 			try {
-				const default_company = frappe.defaults.get_user_default("Company") || frappe.defaults.get_user_default("company");
-				const args = { fields: ["name", "company_logo"], page_length: 2 };
-				if (default_company) { args.filters = { name: default_company }; args.page_length = 1; }
-				const companies = await company_list(args);
-				if (refresh === company_refresh) show_company(companies?.length === 1 ? companies[0] : null);
+				const response = await frappe.call({method: "distribution_suite.company_scope.get_current_company_info"});
+				if (response.exc) throw new Error("Company lookup failed");
+				if (refresh === company_refresh) show_company(response.message || null);
 			} catch (_) {
 				if (refresh === company_refresh) show_company(null);
-			}
-		}
-		async function company_dialog(administration) {
-			const dialog = new frappe.ui.Dialog({
-				title: __(administration ? "System Administration" : "Companies"),
-				fields: [{ fieldtype: "Link", fieldname: "company", label: __("Company"), options: "Company" }],
-				primary_action_label: __("Open Company"),
-				primary_action(values) {
-					if (!values.company) return;
-					dialog.hide();
-					frappe.set_route("Form", "Company", values.company);
-				},
-			});
-			$('<p class="text-muted"></p>').text(__(frappe.model.can_write("Company")
-				? "Open a company to manage its profile and logo."
-				: "Open a company to view its profile.")).prependTo(dialog.$body);
-			if (administration) $('<h5></h5>').text(__("Company Settings")).prependTo(dialog.$body);
-			// Keep shortcuts above the Link field so its native suggestion menu cannot cover them.
-			const $links = $('<div class="distribution-company-links"></div>').insertBefore(dialog.fields_dict.company.$wrapper);
-			dialog.show();
-			try {
-				const companies = await company_list({ fields: ["name"], page_length: 20, order_by: "name asc" });
-				for (const company of companies || []) {
-					$('<a></a>').attr("href", frappe.utils.get_form_link("Company", company.name))
-						.text(company.name).on("click", () => dialog.hide()).appendTo($links);
-				}
-			} catch (_) {
-				$('<p class="text-muted"></p>').text(__("Company links could not be loaded. Use the Company field to search."))
-					.appendTo($links);
 			}
 		}
 		refresh_company();
 		// Re-entering Desk after editing Company refreshes the native saved logo.
 		$(document).on("page-change.distributionDeskCompany", refresh_company);
+		frappe.realtime.on('distribution_data_changed', data => {
+			if (data?.doctype === 'Company') refresh_company();
+		});
+		frappe.realtime.on('connect', refresh_company);
 	}
 	// app_ready fires inside Application's constructor, before frappe.app is assigned.
 	$(document).on("app_ready.distributionDesk page-change.distributionDesk", () => queueMicrotask(setup));

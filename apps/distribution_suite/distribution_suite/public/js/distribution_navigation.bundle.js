@@ -3,6 +3,8 @@
 	const profile = frappe.boot?.distribution_navigation;
 	if (!profile) return;
 	const allowed = (key, name) => (profile[key] || []).includes(name);
+	// Formatted values are read-only; reserve checkbox controls for editable fields and selection.
+	frappe.form.formatters.Check = value => frappe.utils.escape_html(__(cint(value) ? "Yes" : "No"));
 	// Native list views retain images and account/warehouse trees, with scoped reports.
 	const list = frappe.views.ListViewSelect?.prototype;
 	if (list) {
@@ -131,8 +133,7 @@
 	function route_changed() {
 		const sidebar = frappe.app?.sidebar;
 		if (!sidebar?.wrapper) return;
-		sidebar.distribution_menu_shell = null;
-		sidebar.close();
+		if (!sidebar.sidebar_expanded) sidebar.distribution_menu_shell = null;
 		update_expanded();
 		const route = frappe.get_route();
 		if (route[0] === "Workspaces" || !route.length) {
@@ -170,6 +171,7 @@
 			.attr({"aria-label": __("Sign out"), title: __("Sign out")})
 			.append(frappe.utils.icon("log-out", "sm"))
 			.on("click", () => frappe.app.logout())
+			.append($('<span class="dock-item-label"></span>').text(__("Sign out")))
 			.appendTo(sidebar.dock.$dock.find(".dock-user"));
 		sidebar.dock.$dock.find(".dock-utilities .dock-item").each((_, el) => {
 			$('<span class="dock-item-label"></span>').text(el.getAttribute("aria-label")).appendTo(el);
@@ -181,7 +183,7 @@
 			// Native dock refresh replaces its clicked row. The event path still retains
 			// the original dock ancestor after that row is detached from the document.
 			const inside = event.originalEvent?.composedPath().some(el => el.matches?.(".body-sidebar, .dock, #distribution-dock, .sidebar-panel"));
-			if ($(event.target).closest(".sidebar-items a[href]").length || !inside) {
+			if (!inside) {
 				sidebar.close(); update_expanded();
 			}
 		}).on("keydown.distributionNavigation", (event) => {

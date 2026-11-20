@@ -8,30 +8,33 @@ This checklist reconciles the owner's requests, the phase plan, current source c
 - Company A/B already have separate local sites, databases, files and sign-ins. Separate production hosting has not been provisioned.
 - Native purchasing, selling, stock and accounting have a reconciled synthetic baseline. This is not acceptance of every requested business case.
 
-## Latest UI changes prepared but awaiting final release/verification
+## Completed local checkpoint — 20 November 2026
 
-- Comments: standard caret inset; Enter posts, Shift+Enter inserts a line; independent View comments / Close comments control; hide Publish/Unpublish actions; native @mentions. Candidate checks exist, but the latest code is not included in the launcher-only release.
-- Brighter semantic chart colours, green profit/red loss including changing values, and restrained chart-only glow. Candidate checks exist; release pending.
-- Keep the secondary sidebar open when following sub-items, and align Refresh with header actions. Candidate checks exist; release pending.
-- Earlier Back-on-right and shorter scrollbar changes are in the inherited running image; reconcile their source/evidence into a verified milestone with the remaining UI work.
-- Final shared-UI sweep: Slate logo colouring, Orange accents, readable theme text, page-tab highlighting, checkboxes/filters, company logo save/clear and live propagation, form-section styling, comment/dialog spacing, and sidebar/profile/sign-out alignment. Some fixes and tests exist; confirm the exact deployed build across themes and non-Administrator users before closing these requests.
-- Product images, unique product tag colours, sidebar separators and parent-child lines have earlier evidence. Include regression coverage when releasing the pending navigation changes.
+Evidence and exact image: [local readiness](../evidence/local-readiness-2026-11-20.md).
+
+- [x] Native comments: aligned caret, Enter/Shift+Enter, independent View/Close control, mention selection, removed publication actions.
+- [x] Semantic chart colours, green profit/red loss and chart-only glow; actual rendered Demo bars checked after animation.
+- [x] Shared navigation, secondary folders, right-side Back/Refresh alignment, product images/tags and flat tabs; preserve repaired sidebar order and saved logos, remove only the logo/collapse divider, add the requested small workspace gap.
+- [x] Eight light/dark palette checks, Slate logo persistence, native checkbox/report filters, company logo save/clear/live propagation and themed section headings. Remaining non-Administrator business UI coverage belongs to the client-profile rollout.
+- [x] Company B native onboarding with explicitly labelled test settings; no real business opening transactions.
+- [x] Current-company settings shortcut, hidden report company selectors, server company boundary for curated reports and native receivable/payable summaries. Saved-report/file guards added; see their coverage limits in the evidence.
+- [x] Live native list/report/tree/dashboard recovery and dirty-form protection; real submit/cancel payment reflected in a second browser.
+- [x] Limited opt-in access fixture plus guarded member APIs; native session/API-key revocation and cleanup verified. This is not the full client capability matrix.
+- [x] Native partial receipts, multi-batch FEFO, returns, quarantine transfer, traceability and quantity reconciliation; opt-in outbound shelf-life/quarantine validation.
+- [x] Native pack conversion, zero-value bonus units, supplier return/debit note, partial delivery/backorder and customer return/credit note reconciled in rollback-only tests. Physical returns and financial notes still need operational matching controls.
 
 ## Company and permission behaviour
 
-- Company settings must open only the current company's settings, without a company list/create-another-company workflow for clients.
-- Remove redundant cross-company selectors from reports and enforce the current company on the server, including direct API requests. Keep useful warehouse/date/customer filters.
+- Complete native list/search/create controls for client Company access, beyond the verified direct settings shortcut and query-report boundary.
 - Ctrl+K/search must show only permitted records in the current site. The old request to expose other accounting companies in Demo search is superseded by independent company deployments.
 - Preserve the additional `company 1` record created inside Demo. It is not an isolated site; any transfer to its own installation needs a migration decision and reconciliation, not deletion.
 - Provider-only Super Admin, least-privilege Company Admin and Member roles; guarded user management and approval permissions.
 - Server-enforced enabled-feature profiles: client users cannot regain hidden/unpurchased modules through URLs, APIs, searches, exports or jobs.
-- Provider oversight dashboard across separately hosted companies, with authorised summaries, audit/backup/health status and explicit unavailable/stale-site indicators.
-- Complete Company B onboarding with real business details; collect users, warehouses, countries/provinces and business policies.
+- Replace Company B's labelled test settings with real business details later; collect users, warehouses, countries/provinces and business policies.
 
 ## Real-time behaviour and audit
 
-- Release and verify the pending list-update/subscription fixes, navigation recovery, reconnect/hidden-tab catch-up and permission revocation.
-- Verify submitted and cancelled transactions update dashboard totals, inventory, outstanding amounts and relevant open reports without overwriting dirty forms.
+- Extend the verified live-update baseline to remaining business workflows and final non-Administrator profiles; inventory and accounting calculations remain native and transaction-driven.
 - Define refresh behaviour for prepared report snapshots and custom widgets; these are not automatically covered by standard report refresh.
 - Finish the security audit: boot/navigation, attachments/files, reports/exports, role boundaries, jobs and restore coverage. Validate the socket availability lead before calling it a vulnerability.
 - Finish report visibility-condition, selected-marker and tree-refresh-during-search regressions. A broad 'all bugs fixed' claim is not justified.
@@ -55,6 +58,7 @@ This checklist reconciles the owner's requests, the phase plan, current source c
 
 ## Deferred or superseded
 
+- Provider oversight dashboard is deferred by the owner (20 November): use each company's direct URL and separate sign-in. Keep each site's operational dashboard and System Administration.
 - Payroll/HR remains deferred by the owner.
 - Separate frontend/Next.js app remains superseded by the native Desk approach.
 - Company launcher, username-based cross-host routing and public automatic company creation are superseded by direct URLs and separate hosting.

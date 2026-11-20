@@ -1,4 +1,37 @@
 /* Group boundaries stay in the same position in the expanded and icon-only rail. */
+/* A small offset glow belongs to data marks only; labels and controls stay crisp. */
+body.distribution-desk .frappe-chart :is(.dataset-bars .bar, .dataset-line .line-graph-path, .dataset-line circle, .donut-path, .pie-path, .percentage-bar) {
+  filter: drop-shadow(0 1px 2px rgb(99 102 241 / 14%));
+}
+html[data-theme="dark"] body.distribution-desk .frappe-chart :is(.dataset-bars .bar, .dataset-line .line-graph-path, .dataset-line circle, .donut-path, .pie-path, .percentage-bar) {
+  filter: drop-shadow(0 1px 3px rgb(148 163 255 / 25%));
+}
+/* Inset the painted grip without shrinking the native drag target. */
+@supports selector(::-webkit-scrollbar) {
+  html:has(body.distribution-desk), body.distribution-desk, body.distribution-desk * {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+  html:has(body.distribution-desk)::-webkit-scrollbar-thumb,
+  body.distribution-desk::-webkit-scrollbar-thumb,
+  body.distribution-desk ::-webkit-scrollbar-thumb,
+  html:has(body.distribution-desk):hover::-webkit-scrollbar-thumb,
+  body.distribution-desk:hover::-webkit-scrollbar-thumb,
+  body.distribution-desk *:hover::-webkit-scrollbar-thumb {
+    border-block: 12px solid transparent;
+    border-inline: 0;
+    border-radius: 16px;
+    background-clip: content-box !important;
+    min-height: 40px;
+  }
+  html:has(body.distribution-desk)::-webkit-scrollbar-thumb:horizontal,
+  body.distribution-desk::-webkit-scrollbar-thumb:horizontal,
+  body.distribution-desk ::-webkit-scrollbar-thumb:horizontal {
+    border-block: 0;
+    border-inline: 12px solid transparent;
+    min-width: 40px;
+  }
+}
 body.distribution-simple .dock .dock-utilities:not(:empty) {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--distribution-border);
@@ -91,8 +124,14 @@ body.distribution-desk [role="tab"][aria-selected="true"] {
   text-underline-offset: 6px;
 }
 body.distribution-desk .distribution-back {
-  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-inline-end: 12px;
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
 }
+body.distribution-desk .page-head .page-actions { display: flex; align-items: center; }
+body.distribution-desk .page-head .page-actions :is(.btn, .es-button) {
+  height: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center;
+  align-self: center; vertical-align: middle;
+}
+body.distribution-desk .page-head .page-actions .icon-btn { min-width: 36px; }
 body.distribution-desk .distribution-product-tag {
   background: hsl(var(--distribution-tag-hue) 55% 94%) !important;
   color: hsl(var(--distribution-tag-hue) 55% 28%) !important;
@@ -116,23 +155,29 @@ body.distribution-desk .form-builder-container {
   --border-primary: var(--distribution-border);
 }
 body.distribution-desk .comment-box .comment-input-wrapper {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px;
 }
+body.distribution-desk .comment-box :is(.comment-input-header, .comment-input-container) { grid-column: 1 / -1; }
+body.distribution-desk .form-footer.distribution-comments-open { display: block !important; }
+body.distribution-desk .form-footer.distribution-comments-closed { display: none !important; }
+body.distribution-desk .distribution-comments-toggle { gap: 6px; }
+body.distribution-desk .distribution-comment-hint { grid-column: 1; grid-row: 3; align-self: center; padding-inline-start: 44px; font-size: 12px; color: var(--distribution-muted); }
 body.distribution-desk .comment-box .comment-input-container {
   margin: 0; display: flex; gap: 12px; align-items: flex-start;
 }
 body.distribution-desk .comment-input-container > .avatar { flex: 0 0 32px; width: 32px; height: 32px; }
 body.distribution-desk .comment-input-container > .frappe-control { min-width: 0; padding: 0; margin: 0; }
 body.distribution-desk .comment-box .comment-input-container .frappe-control .ql-editor {
-  min-height: 96px; max-height: 280px; padding: 12px 14px; overflow-y: auto; border: 0;
+  min-height: 96px; max-height: 280px; padding: 12px; overflow-y: auto; border: 0;
 }
+body.distribution-desk .comment-box .ql-editor.ql-blank::before { left: 12px; right: 12px; font-style: normal; }
+body.distribution-desk .comment-box .ql-editor > p { margin: 0; text-indent: 0; }
 body.distribution-desk .comment-input-container .ql-container {
   border: 1px solid var(--distribution-border); border-radius: 12px; background: var(--distribution-raised);
 }
 body.distribution-desk .comment-box .btn-comment {
-  justify-self: end; margin: 0 !important; min-height: 36px; padding: 8px 16px;
+  grid-column: 2; grid-row: 3; justify-self: end; margin: 0 !important; min-height: 36px; padding: 8px 16px;
 }
 @media (max-width: 600px) {
   body.distribution-desk .distribution-back span { display: none; }
-  body.distribution-desk .distribution-back { margin-inline-end: 8px; }
 }

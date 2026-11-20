@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { accentTokens, contrast } from '../apps/distribution_suite/distribution_suite/public/js/theme_colour.mjs';
+import { accentTokens, contrast, brandFilter, chartPalette } from '../apps/distribution_suite/distribution_suite/public/js/theme_colour.mjs';
 
 test('custom colours retain readable text on light and dark surfaces', () => {
   for (const dark of [false, true]) {
@@ -38,4 +38,24 @@ test('company presets retain readable controls and text across surfaces', () => 
       assert.ok(contrast(inherited['on-accent'],inherited.accent)>=4.5,`${name} button text`);
     }
   }
+});
+
+test('brand filters accept validated hex colours and preserve neutral marks', () => {
+  for (const value of ['red', 'url(x)', null, '#fff']) assert.equal(brandFilter(value), 'none');
+  assert.equal(brandFilter('#000000'), 'grayscale(1)');
+  assert.notEqual(brandFilter('#f97316'), brandFilter('#2563eb'));
+  assert.match(brandFilter('#f97316'), /^grayscale\(1\) sepia\(1\) saturate\(4\) hue-rotate\(-?\d+deg\)$/);
+});
+
+test('Slate uses a monochrome logo in both appearance modes', () => {
+  for (const colour of ['#475569', '#b7c5d9'])
+    assert.equal(brandFilter(colour, true), 'grayscale(1)');
+  assert.equal(brandFilter('url(x)', true), 'none');
+});
+
+test('categorical charts use distinct colours visible on light and dark surfaces', () => {
+  const palette=chartPalette();
+  assert.equal(new Set(palette).size,8);
+  for (const bg of ['#ffffff','#1c1c1c','#101329'])
+    for (const colour of palette) assert.ok(contrast(colour,bg)>=3, `${colour} on ${bg}`);
 });

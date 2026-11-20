@@ -43,7 +43,29 @@ web_include_css = "/assets/distribution_suite/css/login.css"
 app_include_js = ["direct_entry.bundle.js", "distribution_desk.bundle.js", "distribution_navigation.bundle.js", "simple_reports.bundle.js", "distribution_realtime.bundle.js", "navigation_details.bundle.js"]
 doc_events = {"*": {event: "distribution_suite.realtime.notify_data_changed" for event in (
     "on_update", "on_cancel", "on_update_after_submit", "on_change", "after_delete",
-)}}
+)}, "Company": {"before_insert": "distribution_suite.company_scope.prevent_extra_company"},
+    "Prepared Report": {"validate": "distribution_suite.report_scope.guard_prepared_report"},
+    "Delivery Note": {"before_submit": "distribution_suite.distribution.policy.validate_outbound"},
+    "Sales Invoice": {"before_submit": "distribution_suite.distribution.policy.validate_outbound"},
+    "Bank Transaction": {"validate": "distribution_suite.distribution.bank_import.reject_duplicate_transaction"}}
+permission_query_conditions = {
+    "Company": "distribution_suite.company_scope.company_query_condition",
+    "Prepared Report": "distribution_suite.report_scope.prepared_report_query_condition",
+    "File": "distribution_suite.report_scope.prepared_file_query_condition",
+}
+has_permission = {
+    "Company": "distribution_suite.company_scope.company_has_permission",
+    "Prepared Report": "distribution_suite.report_scope.prepared_report_has_permission",
+    "File": "distribution_suite.report_scope.prepared_file_has_permission",
+}
+override_whitelisted_methods = {
+    "erpnext.accounts.doctype.bank_transaction.bank_transaction_upload.create_bank_entries": "distribution_suite.distribution.bank_import.create_bank_entries",
+    "frappe.desk.query_report.run": "distribution_suite.report_scope.run",
+    "frappe.desk.query_report.export_query": "distribution_suite.report_scope.export_query",
+    "frappe.core.doctype.prepared_report.prepared_report.make_prepared_report": "distribution_suite.report_scope.make_prepared_report",
+    "frappe.core.doctype.prepared_report.prepared_report.get_reports_in_queued_state": "distribution_suite.report_scope.get_reports_in_queued_state",
+}
+extend_doctype_class = {"Report": ["distribution_suite.report_scope.ReportCompanyScope"]}
 doctype_js = {name: "public/js/simple_forms.js" for name in [
     "Company", "Item", "Customer", "Sales Invoice", "Purchase Invoice", "Sales Order",
     "Purchase Order", "Delivery Note", "Purchase Receipt", "Print Format", "Accounts Settings", "User", "Stock Entry",

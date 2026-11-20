@@ -5,13 +5,15 @@ const vm = require('node:vm');
 const source = () => fs.readFileSync('apps/distribution_suite/distribution_suite/public/js/distribution_realtime.bundle.js', 'utf8');
 
 function desk(route = ['dashboard-view', 'Accounts']) {
-  const events = {}, dom = {}, win = {}, timers = new Map(), subscriptions = [], warnings = [], outgoing = [];
+  const events = {}, dom = {}, win = {}, timers = new Map(), subscriptions = [], warnings = [], outgoing = [], acknowledgements = [];
   let id = 0, currentRoute = route;
   const document = {hidden: false, body: {contains: () => true}, addEventListener: (e, fn) => dom[e] = fn};
   const window = {addEventListener: (e, fn) => win[e] = fn};
   const frappe = {
     boot: {distribution_navigation: {}},
-    realtime: {socket: {onAnyOutgoing: fn => outgoing.push(fn)}, on: (e, fn) => events[e] = fn, doctype_subscribe: dt => subscriptions.push(dt)},
+    realtime: {socket: {connected:true, onAnyOutgoing: fn => outgoing.push(fn), timeout: () => ({emit:(event,callback)=>{
+      subscriptions.push(event); acknowledgements.push(callback);
+    }})}, on: (e, fn) => events[e] = fn, doctype_subscribe: dt => subscriptions.push(dt)},
     router: {on: (e, fn) => events.route = fn},
     get_route: () => currentRoute, after_ajax: () => Promise.resolve(),
     model: {can_read: () => true}, request: {ajax_count: 0},
@@ -20,32 +22,32 @@ function desk(route = ['dashboard-view', 'Accounts']) {
     setTimeout: fn => {timers.set(++id, fn); return id;}, clearTimeout: i => timers.delete(i), queueMicrotask,
     $: () => ({on: () => {}})};
   vm.runInNewContext(source(), context);
-  return {frappe, context, document, window, events, dom, win, subscriptions, warnings, outgoing,
+  return {frappe, context, document, window, events, dom, win, subscriptions, warnings, outgoing, acknowledgements,
     route: r => {currentRoute = r;},
     flush: async () => {const batch = [...timers.values()]; timers.clear(); for(const fn of batch) await fn(); await new Promise(resolve => setImmediate(resolve));},
     change: dt => events.distribution_data_changed({doctype: dt}), timers};
 }
 
-test('uses permission-checked subscriptions and reconnects without replacing native handlers', async () => {
-  const d = desk();
-  assert.ok(d.subscriptions.includes('GL Entry'));
-  assert.ok(d.subscriptions.includes('Stock Ledger Entry'));
-  assert.equal(d.events.list_update, undefined);
-  const before = d.subscriptions.length;
-  d.events.connect();
-  assert.ok(d.subscriptions.length > before);
+test('waits for server acknowledgement, retries failures and catches up after joining', async () => {
+  const d = desk(['List','Customer','List']); let reads=0;
+  d.window.cur_list={doctype:'Customer',refresh:async()=>reads++};
+  assert.deepEqual(d.subscriptions,['distribution_subscribe']);
+  assert.equal(d.frappe.distribution_live.ready,false);
+  d.acknowledgements.shift()(Error('timeout')); await d.flush();
+  assert.equal(d.subscriptions.length,2); assert.equal(reads,0);
+  d.acknowledgements.shift()(null,{ok:true,doctypes:['Customer']}); await d.flush();
+  assert.equal(d.frappe.distribution_live.ready,true); assert.equal(reads,1);
 });
 
-test('retains custom room ownership after a delayed native list unsubscribe', async () => {
-  const d = desk(); const before = d.subscriptions.length;
-  for (const listener of d.outgoing) listener('doctype_unsubscribe', 'Customer');
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(d.subscriptions.length, before + 1);
-  assert.equal(d.subscriptions.at(-1), 'Customer');
-  assert.ok(d.timers.size > 0);
-  for (const listener of d.outgoing) listener('doctype_unsubscribe', 'User');
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(d.subscriptions.length, before + 1);
+test('ignores stale acknowledgements after disconnect and joins again', async () => {
+  const d=desk(), old=d.acknowledgements.shift();
+  d.frappe.realtime.socket.connected=false; d.events.disconnect();
+  old(null,{ok:true,doctypes:['Customer']});
+  assert.equal(d.frappe.distribution_live.ready,false);
+  d.frappe.realtime.socket.connected=true; d.events.connect();
+  assert.equal(d.subscriptions.length,2);
+  d.acknowledgements.shift()(null,{ok:true,doctypes:['Customer']});
+  assert.equal(d.frappe.distribution_live.ready,true);
 });
 
 test('coalesces events, retains chart filters and avoids concurrent refresh', async () => {
@@ -80,11 +82,9 @@ test('defers hidden tabs and refreshes on visibility restoration and focus', asy
   d.win.focus(); await d.flush(); assert.equal(calls, 2);
 });
 
-test('leaves dirty forms, native lists, custom methods and prepared snapshots untouched', async () => {
+test('leaves dirty forms, custom methods and prepared snapshots untouched', async () => {
   const d = desk(['Form', 'Sales Invoice', 'DRAFT']); let calls = 0;
   d.context.cur_frm = {is_dirty: () => true, reload_doc: () => calls++};
-  d.change('Sales Invoice'); await d.flush(); assert.equal(calls, 0);
-  d.route(['List', 'Sales Invoice']); d.window.cur_list = {refresh: () => calls++};
   d.change('Sales Invoice'); await d.flush(); assert.equal(calls, 0);
   d.route(['query-report', 'General Ledger']);
   for(const flag of ['prepared_report', 'prepared_report_name']) {
@@ -95,6 +95,25 @@ test('leaves dirty forms, native lists, custom methods and prepared snapshots un
   d.route(['dashboard-view', 'Accounts']);
   d.frappe.dashboard = {number_card_group: {widgets_list: [{card_doc: {type: 'Custom'}, widget: {is: () => true}, render_card: () => calls++}]}};
   d.change('GL Entry'); await d.flush(); assert.equal(calls, 0);
+});
+
+test('list catch-up retains native state and defers while selecting or editing', async()=>{
+  const d=desk(['List','Customer','List']); let reads=0, editing=true;
+  const filters={name:'customer'}, selected=new Set();
+  d.window.cur_list={doctype:'Customer',checked_docnames:selected,avoid_realtime_update:()=>editing,
+    filters,refresh:async()=>{reads++; assert.equal(d.window.cur_list.filters,filters);}};
+  d.change('Customer'); await d.flush(); assert.equal(reads,0);
+  editing=false; selected.add('customer'); await d.flush(); assert.equal(reads,0);
+  selected.clear(); await d.flush(); assert.equal(reads,1);
+});
+
+test('committed list invalidation bypasses native identical-request throttle', async()=>{
+  const d=desk(['List','Customer','List']); let reads=0;
+  d.window.cur_list={doctype:'Customer',last_args:'same recent request',refresh:async function(){
+    if(this.last_args) return;
+    reads++;
+  }};
+  d.change('Customer'); await d.flush(); assert.equal(reads,1);
 });
 
 test('refreshes account tree through native reads and restores expanded branches', async () => {

@@ -93,7 +93,7 @@ class DeskBrandingTests(unittest.TestCase):
         }
         expected = copy.deepcopy(bootinfo)
         expected["app_data"][0]["app_title"] = "ERP System"
-        expected["app_data"][0]["app_logo_url"] = "/assets/distribution_suite/images/erp-system.svg"
+        expected["app_data"][0]["app_logo_url"] = "/assets/distribution_suite/images/savtech.svg"
         expected["app_data"][1]["app_title"] = "System Administration"
 
         extend_bootinfo(bootinfo=bootinfo)

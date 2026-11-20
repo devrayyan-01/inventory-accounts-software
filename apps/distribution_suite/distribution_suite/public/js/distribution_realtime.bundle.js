@@ -1,4 +1,4 @@
-/* Invalidate visible read views; native ListView and Form own their realtime handlers. */
+/* Invalidate visible native reads after committed changes without replacing form handlers. */
 (() => {
 	if (!frappe.boot?.distribution_navigation) return;
 	const doctypes = new Set([
@@ -11,13 +11,28 @@
 		"Payment Ledger Entry", "Serial and Batch Bundle",
 	]);
 	let timer, running = false, pending = false, started = false;
+	let joining = false, retry, retry_delay = 1000, generation = 0;
+	const live = frappe.distribution_live = {ready: false};
 	const route_key = () => JSON.stringify(frappe.get_route());
 	const visible = widget => widget.widget?.is(":visible") && !widget.in_customize_mode;
 	function subscribe() {
-		for (const doctype of doctypes) {
-			// Boot is only a request filter; the socket server checks permission before joining.
-			if (frappe.model.can_read(doctype)) frappe.realtime.doctype_subscribe(doctype);
-		}
+		if (joining || !frappe.realtime.socket.connected) return;
+		clearTimeout(retry);
+		joining = true;
+		const current = generation;
+		frappe.realtime.socket.timeout(10000).emit("distribution_subscribe", (error, result) => {
+			if (current !== generation) return;
+			joining = false;
+			live.ready = !error && result?.ok === true;
+			if (!live.ready) {
+				retry = setTimeout(subscribe, retry_delay);
+				retry_delay = Math.min(retry_delay * 2, 30000);
+				return;
+			}
+			retry_delay = 1000;
+			// Join acknowledgement precedes this read, closing the missed-event window.
+			schedule();
+		});
 	}
 	function schedule() {
 		pending = true;
@@ -78,6 +93,16 @@
 						chart.fetch_and_update_chart();
 					}
 				}
+			} else if (route[0] === "List") {
+				const list = window.cur_list;
+				if (list?.doctype === route[1]) {
+					if (list.checked_docnames?.size || list.avoid_realtime_update?.()) schedule();
+					else {
+						// A committed change invalidates BaseList's three-second same-query throttle.
+						list.last_args = null;
+						jobs.push(list.refresh());
+					}
+				}
 			} else if (route[0] === "query-report") {
 				const report = frappe.query_report;
 				if (report?.report_name === route[1] && report.report_doc?.is_standard === "Yes" &&
@@ -107,24 +132,14 @@
 	function start() {
 		if (started || !frappe.realtime.socket) return;
 		started = true;
-		// A previous ListView may leave its room from a delayed refresh after navigation.
-		// Rejoin our independent subscription after that leave without replacing native APIs.
-		frappe.realtime.socket.onAnyOutgoing((event, doctype) => {
-			if (event === "doctype_unsubscribe" && doctypes.has(doctype)) {
-				queueMicrotask(() => {
-					if (frappe.model.can_read(doctype)) {
-						frappe.realtime.doctype_subscribe(doctype);
-						// Recover any invalidation arriving during the permission-checked rejoin.
-						schedule();
-					}
-				});
-			}
-		});
 		frappe.realtime.on("distribution_data_changed", data => { if (doctypes.has(data?.doctype)) schedule(); });
-		frappe.realtime.on("connect", () => { subscribe(); schedule(); });
+		frappe.realtime.on("connect", subscribe);
+		frappe.realtime.on("distribution_subscription_expired", () => { live.ready = false; subscribe(); });
+		frappe.realtime.on("disconnect", () => {
+			generation++; joining = false; live.ready = false; clearTimeout(retry);
+		});
 		frappe.router.on("change", () => {
-			// Native lists may leave a shared doctype room when switching views.
-			frappe.after_ajax(() => { subscribe(); schedule(); });
+			frappe.after_ajax(schedule);
 		});
 		window.addEventListener("focus", () => { subscribe(); schedule(); });
 		document.addEventListener("visibilitychange", () => {
