@@ -1,6 +1,6 @@
 {
   "platform": "linux/amd64",
-  "status": "company-selector-navigation-details",
+  "status": "direct-company-login",
   "sources": {
     "frappe_docker": {
       "url": "https://github.com/frappe/frappe_docker",
@@ -26,7 +26,7 @@
     "mariadb": "mariadb@sha256:d36f18d65a0459510b8b0f643b226a6d299e3206486e2b64ff20754a6d291707",
     "redis": "redis@sha256:91c71f9ea78fa3fe268ff832a985c48e592244f707993773f8b3e1b244ac1137",
     "bootstrap": "inventory-accounts@sha256:74b4dd758e90471cc1c13bba72ca10dc33ac5de57f9e3fd0d3b8e38f3eb3f205",
-    "application": "inventory-accounts@sha256:a6aa20eff825f868135ec50be0a410c0486148499ef84708c2076d3127d0d15b",
+    "application": "inventory-accounts@sha256:340d7de34ef3ea3423e77fe13f0c73583e51b679b42ef3d9dc0160eac4807ff0",
     "pre_navigation_details": "inventory-accounts@sha256:efff05059205ab973fa5a83776d31cfc034a62583541d1c51a117e52779c4025",
     "pre_compact": "inventory-accounts@sha256:218541e31af3e6513bc10e9550c759f63e93d647a19fe7ecddf17030b39a75de",
     "pre_direct_entry": "inventory-accounts@sha256:8981699b39495f6d5523696a10d2494e639fd162a8e16f9463b1d5938f3f29d3",
@@ -36,7 +36,8 @@
     "navigation_recovery": "inventory-accounts@sha256:ebe2afd236bedb5436b6957bfad1f2d82246c99b0259b9fbbdb008a30e845e49",
     "pre_live_refinement": "inventory-accounts@sha256:8977d3db1ee3103700bb3e9989626a9045f35313d9a63c1e1d02187cba338d25",
     "pre_static_sidebar": "inventory-accounts@sha256:4173443b00227fc4b8077aaf49a51899ba115fab5e47b86097a76e88b63e68cf",
-    "pre_company_entry": "inventory-accounts@sha256:8140eaa866deb01d0607d6a73e4f73eb887910489aea4fcc3a0661eabb673f14"
+    "pre_company_entry": "inventory-accounts@sha256:8140eaa866deb01d0607d6a73e4f73eb887910489aea4fcc3a0661eabb673f14",
+    "pre_launcher_removal": "inventory-accounts@sha256:621441a626faa8f14c813d484fd13cda49a2116f61f8fcb472b75f0c5e1c0d6c"
   },
   "observed_versions": {
     "python": "3.14.10",

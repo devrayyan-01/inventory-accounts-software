@@ -2,8 +2,7 @@
 # digest recorded in docs/evidence/company-entry.md before building.
 FROM inventory-accounts:compact-direct-entry
 USER frappe
-COPY --chown=frappe:0 deploy/launcher /opt/company-launcher
-COPY --chown=frappe:0 deploy/launcher/company-launcher.conf /etc/nginx/conf.d/zz-company-launcher.conf
+COPY --chown=frappe:0 deploy/local-entry.conf /etc/nginx/conf.d/zz-local-entry.conf
 COPY --chown=frappe:0 apps/distribution_suite/distribution_suite/public/js/navigation_details.bundle.js apps/distribution_suite/distribution_suite/public/js/navigation_details.bundle.js
 COPY --chown=frappe:0 apps/distribution_suite/distribution_suite/public/js/chart_colours.mjs apps/distribution_suite/distribution_suite/public/js/chart_colours.mjs
 COPY --chown=frappe:0 apps/distribution_suite/distribution_suite/public/js/product_tags.mjs apps/distribution_suite/distribution_suite/public/js/product_tags.mjs

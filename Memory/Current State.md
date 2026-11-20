@@ -1,5 +1,9 @@
 # Current State
 
+## Docker cleanup — 20 November 2026
+
+The owner requested local project-folder tests without unnecessary Docker test containers. Removed the entire `inventory-accounts-test` Compose group (10 containers and its network) using `down` without volume deletion. Its four named data volumes remain available for recovery. The main `inventory-accounts-dev` stack remains running on port 8090; demo login returned HTTP 200 after cleanup. Port 8091 is no longer an active test environment. This supersedes references below to a running separate restore/test stack. Further runtime consolidation remains pending; do not recreate a separate Docker test stack during routine verification.
+
 Updated: 16 November 2026.
 
 The independent repository and Obsidian vault are established. Active implementation/runtime checkout: .local/worktrees/phase-01 on feat/phase-01-docker; the root checkout remains on main. Use the worktree's source, plans, evidence and Docker commands. Private remote: devrayyan-01/inventory-accounts-software. Consult Git for committed/pushed state.
@@ -45,3 +49,14 @@ This supersedes the preceding image: inventory-accounts@sha256:a6aa20eff825f8681
 System Administration is at the bottom above the profile, separated from Reports. Buttons/tabs have no glowing borders; active tabs use a simple underline and keyboard focus stays visible. Custom product tags have distinct colours within each product. Native header Back follows internal route history, skipping new-document aliases. Customize Form search icon is inset correctly. Shared comment editors have a readable minimum height, aligned avatar and lower-right Comment button.
 
 Verified on the exact deployed image: Demo and Company A navigation, flat tabs, native image uploader and Back, with zero JavaScript errors; Demo tag form/list rendering, comment geometry at 1440x1000 and 1280x720, and form-builder search. Checks did not submit comments, change tags, save customization or add business records. 46 Python and 8 targeted JavaScript tests passed; four site HTTP checks, unchanged core record counts, six login assets, Socket.IO and five supervised processes passed. Graphify refreshed to 106 nodes/143 edges, code only. Evidence: active worktree docs/evidence/company-entry.md. Company B setup, Phase 2 access controls and the broad audit remain pending.
+
+
+## Direct company login - launcher removed
+
+This supersedes the company-selector entry flow above. The owner chose separate production hosting and direct company URLs, without a launcher or username-based company routing. The local selector was removed; localhost:8090 now redirects to company-a.localhost:8090/login. Company A, Company B and Demo retain independent login URLs. Separate production hosting has not been provisioned.
+
+Current local image: inventory-accounts@sha256:340d7de34ef3ea3423e77fe13f0c73583e51b679b42ef3d9dc0160eac4807ff0. Recovery: inventory-accounts@sha256:621441a626faa8f14c813d484fd13cda49a2116f61f8fcb472b75f0c5e1c0d6c. This nginx/static-file-only release preserves the inherited application, databases and five-container layout. No test containers were added.
+
+Verified: four local redirects, three native login pages, removed selector stylesheet, Company A direct dashboard/inventory entry without launcher requests or browser errors, Company B unfinished setup, six login assets, three direct-entry Node tests, nginx syntax and runtime health. Evidence: active worktree docs/evidence/direct-login.md.
+
+The owner's outstanding requests are reconciled in active worktree docs/operations/unfinished-work.md. Pending comment controls, semantic chart appearance, persistent secondary navigation and Refresh alignment are not included in this launcher-only release. Broader real-time/security verification, client permissions, provider monitoring, business workflow acceptance and production rollout remain unfinished. Payroll/HR remain deferred.
