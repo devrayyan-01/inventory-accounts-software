@@ -9,14 +9,18 @@
 	const list = frappe.views.ListViewSelect?.prototype;
 	if (list) {
 		const reports = list.get_reports, views = list.get_views;
+		const report_items = list.get_report_items;
 		list.get_reports = function () { return reports.call(this).filter(r => allowed("reports", r.title)); };
-		list.get_report_items = function () { return this.get_reports().map(r => ({label:r.name, href:r.route})); };
+		list.get_report_items = function () {
+			// The curated list only shows report rows from the native saved/related groups.
+			return report_items.call(this).flatMap(item => item.options || []);
+		};
 		list.get_views = function () {
 			const result = views.call(this);
 			for (const name of Object.keys(result)) {
 				if (!["List", "Tree", "Image", "Report"].includes(name)) delete result[name];
 			}
-			if (result.Report) result.Report.condition = this.get_reports().length > 0;
+			if (result.Report) result.Report.condition = result.Report.condition && this.get_reports().length > 0;
 			return result;
 		};
 	}

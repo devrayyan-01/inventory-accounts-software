@@ -1,6 +1,6 @@
 # Current State
 
-## Docker cleanup — 20 November 2026
+## Docker cleanup â€” 20 November 2026
 
 The owner requested local project-folder tests without unnecessary Docker test containers. Removed the entire `inventory-accounts-test` Compose group (10 containers and its network) using `down` without volume deletion. Its four named data volumes remain available for recovery. The main `inventory-accounts-dev` stack remains running on port 8090; demo login returned HTTP 200 after cleanup. Port 8091 is no longer an active test environment. This supersedes references below to a running separate restore/test stack. Further runtime consolidation remains pending; do not recreate a separate Docker test stack during routine verification.
 
@@ -22,11 +22,11 @@ Phase 2 source audit and its 16 November access foundation plan are prepared; im
 
 The 16 November live-view/theme milestone is deployed to the shared 8090 Docker gateway, exact image inventory-accounts@sha256:2d7b5e75f566b1dcede84a3780790b39b64a8f69684112fd5b7c13f8f98c32be. Company A defaults to the Savtech navy/violet/cyan preset; generic Orange remains available. Other company identities/defaults are preserved. Native colour dropdown, folder expansion, moving hover-only scrollbar, icon alignment, readable text, rounded ageing card and opaque sticky heading checks passed. The exact restore image passed two-context live-update acceptance; native dashboard/report/tree reads retain state, and dirty forms remain intact. Socket authentication uses backend:8000 inside Docker with tenant headers; no extra public port. Prepared snapshots/custom-method widgets are not automatically regenerated. Test/demo/Savtech native UI, navigation and theme suites passed; Company B onboarding remains unfinished and preserved. Evidence: docs/evidence/live-refinements.md. Phase 2 permissions/entitlements remain pending. Impeccable 4.9.2 is installed at workspace scope and was used for polish and palette adaptation.
 
-## Paused audit checkpoint — 17 November 2026
+## Paused audit checkpoint â€” 17 November 2026
 
 The owner paused work after the first security-audit coverage critic. Resume from the canonical project `.local/security-audits/run-1/REPORT.md` and its source-only coverage ledger/candidates. Ten source units were reviewed and the ledger validator passed in a restricted Linux container; the critic requested follow-up boot navigation, attachment lifecycle, report/export and restore coverage. One socket availability lead remains unvalidated, not a confirmed vulnerability. Three frontend issues await regression tests and fixes: native report visibility condition, report selected marker, and dropped tree refresh during search. No app edits or rollout occurred during this audit; earlier uncommitted implementation work remains in the active phase-01 worktree. Do not claim the audit or implementation complete.
 
-## Verified runtime update — 20 November 2026
+## Verified runtime update â€” 20 November 2026
 
 This supersedes the earlier running test-stack and image descriptions. The local app now runs five containers in inventory-accounts-dev: frontend, backend, MariaDB, Redis cache and Redis queue. Only 127.0.0.1:8090 is published. Backend supervises HTTP, Socket.IO, two workers and the scheduler. All company databases and named data volumes were retained; the ten-container test stack and obsolete stopped scaffold were removed, with test data volumes preserved. Routine tests run from the project folder and must not recreate unnecessary test containers.
 
@@ -34,7 +34,7 @@ Current image: inventory-accounts@sha256:8140eaa866deb01d0607d6a73e4f73eb8879104
 
 Active worktree docs/operations/compact-runtime.md and docs/evidence/compact-runtime.md contain controls, recovery and evidence. deploy/compose.legacy.yaml preserves the earlier recovery layout. Ignored .local/compact-recovery contains local recovery configuration, never credentials for source control. Graphify deployment graph was added and the app source graph refreshed. Earlier UI/realtime edits and the broad security audit remain pending; this milestone is not a claim of complete app/security verification.
 
-## Company selector and navigation details — 20 November 2026
+## Company selector and navigation details â€” 20 November 2026
 
 This supersedes the shared-entry flow and current image stated above: http://localhost:8090/ now shows Savtech (Company A) and Company B, each linking to its own native login. The old ERP app grid remains bypassed after sign-in; Demo is outside the company selector. Passwords were retained and confirmed distinct; separate sessions were verified in both directions. Company B still needs its native initial setup.
 
@@ -67,3 +67,21 @@ The owner's outstanding requests are reconciled in active worktree docs/operatio
 This supersedes the current local image above: inventory-accounts@sha256:6300cc0c0940642686743973fac0b10915b1ad399e1fa9aa8a776a88a90f598b is running. An intermediate integration introduced a missing logo, stale sidebar ordering and overly strong active colour; the narrow divider check missed them. The sidebar now again places Accounts and Reports before System Administration, with Administration above the profile, soft selection colour, visible saved Savtech logos on Demo and Company A, and no divider between logo and collapse. Demo explicitly uses Demo Distribution; company 1 is retained. Saved empty logos still have no fallback.
 
 Demo and Company A passed the expanded/collapsed identity checks and the native navigation suite with no browser errors. Company B Desk verification remains blocked by incomplete setup. Only five existing containers are used. Broader access, security and real-time acceptance are unfinished; this sidebar repair is not full checklist completion. Evidence: active worktree docs/evidence/sidebar-repair.md; persistent check: tests/acceptance/sidebar_identity.py. Earlier pending source changes remain in the worktree.
+
+
+## Local readiness checkpoint - 20 November 2026
+
+This supersedes the image and pending UI/onboarding statements above. The five-container local stack now runs inventory-accounts@sha256:0dec2fc1d675438e5d0adfad5a9f32e565970b20fcbc08688658f948b4525ce1; recovery is 8804f2ec537770eddbb0c96b5b24954fdbd175a28c63bfb1fb9c6a45a7d6f784. Company B native onboarding is complete as TEST Company B - Not Production (96 accounts, five warehouses, no financial transactions). No real Company A/B permissions or users were changed. Direct URLs and no launcher remain; only frontend localhost:8090 is published.
+
+Verified local checkpoint: 102 Python and 40 JavaScript checks; Demo/A/B direct current-company settings, scoped reports and both native Summary links; eight light/dark palettes, saved/cleared logo propagation, flat tabs, section styling, checkbox/filter checks, repaired sidebar and four-pixel extra workspace gap. Final-image comments, live list/report/tree/dashboard recovery, dirty-form preservation and actual submit/cancel payment refresh passed. Limited access fixture, guarded member APIs and actual session/API-key revocation passed native synthetic tests with cleanup. Distributor and trading rollback probes reconciled pack/bonus quantities, partial receipts/deliveries, FEFO, returns/credit/debit notes, quarantine and scoped expiry totals. Graphify source corpus refreshed to 219 nodes/333 edges. Evidence and limitations: active-worktree docs/evidence/local-readiness-2026-11-20.md and docs/operations/unfinished-work.md.
+
+The full checklist is not complete. Functional client profiles, purchased-feature enforcement, operational alerts, remaining finance/recall/instrument acceptance and broad security audit remain. Hosting and real legal/opening data are deferred by the owner. Sales/warehouse costs and margins must be hidden by default with an explicit per-member access option; Admin/Accounts default to access. This approved preference is not a claim that cost-safe profiles are deployed. The current Customer/Item fixture remains opt-in and must not be mistaken for the full operational role matrix.
+
+
+Provider dashboard is explicitly deferred by the owner; each company uses its direct URL. On the final image, Budget Variance HTTP 200 and populated native total parity passed. Comments passed immediate display with a disconnected socket, delayed-event deduplication and draft preservation on denial. Bank duplicate import, row rollback and two-writer concurrency passed with synthetic cleanup. The owner additionally requested a multi-user readiness assessment and defensive hardening. The baseline is recorded below.
+
+## Multi-user readiness baseline - 20 November 2026
+
+The local assessment is available at `docs/evidence/production-readiness/report.html` in the active worktree, committed as `fb47f20`. It records a 53.9/100 readiness index, 47 applicable requirements passed, 10 failed, 10 blocked and 17 untested. Twelve synthetic sign-ins, four concurrent reads and 59 operator navigation entries were exercised. Exactly owned test drafts, users and sessions were removed. A focused same-image Accounts retest opened, edited and removed a Payment Entry draft successfully. It did not reproduce the initial form timeout. Staff denial and other browser error observations remain open.
+
+The security review remains incomplete. The source audit considered 18 areas and recorded unresolved native list/record permission, socket and upload concerns. The runtime and independent review limits are in the report and canonical project `.local/security-audits/run-2/run-metadata.json`. Confirmed client-policy gaps include cost visibility and posting/cancellation grants in the native baseline. Finish client roles, defensive fixes and repeat synthetic acceptance before rollout. Production recovery, HTTPS and hosting remain pending.
