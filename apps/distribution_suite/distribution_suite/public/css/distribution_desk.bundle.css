@@ -516,7 +516,7 @@ body.distribution-simple .dock .dock-item.active {
 	box-shadow: none;
 }
 body.distribution-simple .dock .dock-item:hover { background: var(--distribution-raised); }
-body.distribution-simple .dock .dock-logo { width: 100%; padding: 4px 0 10px; }
+body.distribution-simple .dock .dock-logo { width: 100%; padding: 4px 0 10px; border-bottom: 0; }
 body.distribution-simple .dock .dock-logo .shell-header { justify-content: flex-start; padding-left: 10px; }
 body.distribution-simple .dock .dock-logo .header-logo { min-width: 32px; flex: 0 0 32px; }
 body.distribution-simple .dock .dock-logo .title-container { display: block; min-width: 0; margin-left: 8px; }
