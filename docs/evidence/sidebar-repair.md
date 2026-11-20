@@ -1,0 +1,9 @@
+# Sidebar regression repair — 20 November 2026
+
+The requested change was only removal of the divider below the company logo. An earlier integration image also contained a stale System Administration ordering change, a stronger active-tab colour and a company-logo renderer that cleared the inherited logo when no saved Company logo existed. The initial divider check missed these adjacent regressions.
+
+The repair restores Dashboard, Sales, Purchases, Inventory, Accounts, Reports, then System Administration immediately above the profile. It restores the soft sidebar accent and keeps the logo divider removed. Existing chart colours and other running code are retained. Demo Distribution and Savtech now explicitly store the requested Savtech asset as their logo; this is saved company data, not a fallback for companies without a logo. Demo's current company is explicitly configured as Demo Distribution; the extra company record is retained.
+
+Local image: `inventory-accounts@sha256:6300cc0c0940642686743973fac0b10915b1ad399e1fa9aa8a776a88a90f598b` (`inventory-accounts:sidebar-repair`). Previous image: `inventory-accounts@sha256:d4d7a481c8319c6eb3975c3729814fb60b340bd89cb43b25554a09df9e2c2cbf`. Five existing containers only; no financial or inventory transactions changed.
+
+Verified on Demo and Company A: visible square logo, correct section order, System Administration/profile spacing, removed logo divider and retained utility/admin separators in expanded and collapsed modes. The native navigation regression suite also passes on Demo, including secondary navigation, Back, Refresh alignment, chart styling, product uploader, tabs, tags and comments with no browser errors. Company B's incomplete setup still prevents Desk verification. Broader integration/security and real-time acceptance remain separate unfinished work; this is not a complete app-readiness claim.

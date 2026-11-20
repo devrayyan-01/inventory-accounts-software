@@ -60,3 +60,10 @@ Current local image: inventory-accounts@sha256:340d7de34ef3ea3423e77fe13f0c73583
 Verified: four local redirects, three native login pages, removed selector stylesheet, Company A direct dashboard/inventory entry without launcher requests or browser errors, Company B unfinished setup, six login assets, three direct-entry Node tests, nginx syntax and runtime health. Evidence: active worktree docs/evidence/direct-login.md.
 
 The owner's outstanding requests are reconciled in active worktree docs/operations/unfinished-work.md. Pending comment controls, semantic chart appearance, persistent secondary navigation and Refresh alignment are not included in this launcher-only release. Broader real-time/security verification, client permissions, provider monitoring, business workflow acceptance and production rollout remain unfinished. Payroll/HR remain deferred.
+
+
+## Sidebar regression repair - 20 November 2026
+
+This supersedes the current local image above: inventory-accounts@sha256:6300cc0c0940642686743973fac0b10915b1ad399e1fa9aa8a776a88a90f598b is running. An intermediate integration introduced a missing logo, stale sidebar ordering and overly strong active colour; the narrow divider check missed them. The sidebar now again places Accounts and Reports before System Administration, with Administration above the profile, soft selection colour, visible saved Savtech logos on Demo and Company A, and no divider between logo and collapse. Demo explicitly uses Demo Distribution; company 1 is retained. Saved empty logos still have no fallback.
+
+Demo and Company A passed the expanded/collapsed identity checks and the native navigation suite with no browser errors. Company B Desk verification remains blocked by incomplete setup. Only five existing containers are used. Broader access, security and real-time acceptance are unfinished; this sidebar repair is not full checklist completion. Evidence: active worktree docs/evidence/sidebar-repair.md; persistent check: tests/acceptance/sidebar_identity.py. Earlier pending source changes remain in the worktree.
