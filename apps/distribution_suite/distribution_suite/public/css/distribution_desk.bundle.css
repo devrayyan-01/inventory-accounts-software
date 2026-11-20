@@ -489,7 +489,7 @@ body.distribution-simple.distribution-rail-small {
 body.distribution-simple.dock-pinned .dock {
 	width: var(--distribution-rail-width);
 	height: calc(100dvh - 24px);
-	margin: 12px 0 12px 12px;
+	margin: 12px 4px 12px 12px;
 	border: 1px solid var(--distribution-border);
 	border-radius: 22px;
 	box-shadow: 0 8px 28px #00000012;
