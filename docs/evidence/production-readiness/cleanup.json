@@ -1,0 +1,9 @@
+{
+  "site": "acceptance.localhost",
+  "synthetic_users_removed": 12,
+  "sessions_removed": true,
+  "sales_inventory_fixture_cleanup": "Eight exact identifiers checked, zero remaining; agent evidence records owned drafts and customer records.",
+  "accounts_fixture_cleanup": "Journal and Payment Entry drafts deleted through native user API; exact marked Purchase Invoice draft deleted by acceptance-site operator after native account deletion was denied.",
+  "real_company_business_writes": false,
+  "additional_docker_containers_created": false
+}

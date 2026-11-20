@@ -1,0 +1,2656 @@
+{
+  "site": "acceptance.localhost",
+  "policy": "native-baseline",
+  "target_policy": "intended-v2",
+  "users_created": 12,
+  "users_logged_in": 2,
+  "concurrent_contexts": 2,
+  "rows": [
+    {
+      "id": "AA-accounts-login",
+      "area": "Authentication",
+      "role": "accounts",
+      "action": "Native login and own-session identity",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-dashboard/dashboard-view/Accounts"
+      }
+    },
+    {
+      "id": "AA-accounts-payment-entry-read",
+      "area": "Accounts",
+      "role": "accounts",
+      "action": "Open native Payment Entry and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/accounts/payment-entry",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Receipt / Payment Back List View Add Receipt / Payment name Rece",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-journal-entry-read",
+      "area": "Accounts",
+      "role": "accounts",
+      "action": "Open native Journal Entry and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/accounts/journal-entry",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Journal Voucher Back List View Add Journal Voucher name Begin ty",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-account-read",
+      "area": "Accounts",
+      "role": "accounts",
+      "action": "Open native Account and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/accounts/account",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Chart of Accounts Back Tree View View Add Account tree_search Ph",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-bank-account-read",
+      "area": "Accounts",
+      "role": "accounts",
+      "action": "Open native Bank Account and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/accounts/bank-account",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Bank Account Back List View Add Bank Account name account_name B",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-bank-reconciliation-tool-read",
+      "area": "Accounts",
+      "role": "accounts",
+      "action": "Open native Bank Reconciliation Tool and read list",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/bank-reconciliation-tool",
+        "http": null,
+        "ui_denied": true,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Bank Account Back List View Add Bank Account name account_name B",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-payment-reconciliation-read",
+      "area": "Accounts",
+      "role": "accounts",
+      "action": "Open native Payment Reconciliation and read list",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "blocked",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/bank-reconciliation-tool",
+        "http": null,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Payment Reconciliation Not Saved Back Company Begin typing for r",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-period-closing-voucher-read",
+      "area": "Accounts",
+      "role": "accounts",
+      "action": "Open native Period Closing Voucher and read list",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/period-closing-voucher",
+        "http": 403,
+        "ui_denied": true,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Payment Reconciliation Not Saved Back Company Begin typing for r",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-purchase-order-read",
+      "area": "Purchases",
+      "role": "accounts",
+      "action": "Open native Purchase Order and read list",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/period-closing-voucher",
+        "http": 403,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Payment Reconciliation Not Saved Back Company Begin typing for r",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-purchase-receipt-read",
+      "area": "Purchases",
+      "role": "accounts",
+      "action": "Open native Purchase Receipt and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/buying/purchase-receipt",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Inventory Receipt (GRN) Back List View name supplier_name Begin ",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-purchase-invoice-read",
+      "area": "Purchases",
+      "role": "accounts",
+      "action": "Open native Purchase Invoice and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/buying/purchase-invoice",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Supplier Invoice Back List View Add Supplier Invoice name Begin ",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-supplier-read",
+      "area": "Purchases",
+      "role": "accounts",
+      "action": "Open native Supplier and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/buying/supplier",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Supplier Back List View name supplier_name Begin typing for resu",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-material-request-read",
+      "area": "Purchases",
+      "role": "accounts",
+      "action": "Open native Material Request and read list",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/material-request",
+        "http": 403,
+        "ui_denied": true,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Supplier Back List View name supplier_name Begin typing for resu",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-company-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Company and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/material-request",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Company Back List View name Filter Created On ID Default Currenc",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-user-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native User and read list",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "review",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/user?enabled=1",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out User Back List View name full_name username Filters 1 Created On",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-user-permission-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native User Permission and read list",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/user-permission",
+        "http": 403,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out User Back List View name full_name username Filters 1 Created On",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-workflow-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Workflow and read list",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/workflow",
+        "http": 403,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out User Back List View name full_name username Filters 1 Created On",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-sales-taxes-and-charges-template-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Sales Taxes and Charges Template and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/sales-taxes-and-charges-template",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out User Back List View name full_name username Filters 1 Created On",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-purchase-taxes-and-charges-template-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Purchase Taxes and Charges Template and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/purchase-taxes-and-charges-template",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out User Back List View name full_name username Filters 1 Created On",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-mode-of-payment-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Mode of Payment and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/mode-of-payment",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Mode of Payment Back List View name Cash Bank General Phone type",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-price-list-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Price List and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/price-list",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Mode of Payment Back List View name Cash Bank General Phone type",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-print-format-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Print Format and read list",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "review",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/print-format",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Mode of Payment Back List View name Cash Bank General Phone type",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-letter-head-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Letter Head and read list",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "review",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/letter-head",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Letter Head Back List View name Filter Created On ID Status Lett",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-address-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Address and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/address",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Address Back List View Add Address name Billing Shipping Office ",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-contact-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Contact and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/contact",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Contact Back List View Add Contact name full_name Passive Open R",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-accounts-settings-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Accounts Settings and read list",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/accounts-settings#invoice_and_billing_tab",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Accounts Settings Close comments Back Details & attachments Invo",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-stock-settings-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Stock Settings and read list",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/stock-settings",
+        "http": 403,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Accounts Settings Close comments Back Details & attachments Invo",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-fiscal-year-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native Fiscal Year and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/fiscal-year",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Fiscal Year Back List View name Filter ID ID Status Year Name Ye",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-permission-manager-read",
+      "area": "System Administration",
+      "role": "accounts",
+      "action": "Open native permission-manager and read list",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/permission-manager",
+        "http": null,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Fiscal Year Back List View name Filter ID ID Status Year Name Ye",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-accounts-trial-balance-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Trial Balance",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Trial%20Balance?company=Phase+1+Evaluation+A&fiscal_year=2026&from_date=2026-01-01&to_date=2026-12-31&with_period_closing_entry_for_opening=1&with_period_closing_entry_for_current_period=1&include_default_book_entries=1&show_net_values=1&show_group_accounts=1",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "fiscal_year",
+          "from_date",
+          "include_default_book_entries",
+          "show_group_accounts",
+          "show_net_values",
+          "to_date",
+          "with_period_closing_entry_for_current_period",
+          "with_period_closing_entry_for_opening"
+        ],
+        "columns": [
+          "account",
+          "acc_name",
+          "acc_number",
+          "currency",
+          "opening_debit",
+          "opening_credit",
+          "debit",
+          "credit",
+          "closing_debit",
+          "closing_credit"
+        ],
+        "rows_returned": 24,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Trial Balance "
+      }
+    },
+    {
+      "id": "AA-accounts-balance-sheet-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Balance Sheet",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Balance%20Sheet?company=Phase+1+Evaluation+A&filter_based_on=Fiscal+Year&period_start_date=2026-01-01&period_end_date=2026-12-31&from_fiscal_year=2026&to_fiscal_year=2026&periodicity=Yearly&show_account_details=Summary&selected_view=Report&include_default_book_entries=1&accumulated_values=1",
+        "http": 200,
+        "filter_keys": [
+          "accumulated_values",
+          "company",
+          "filter_based_on",
+          "from_fiscal_year",
+          "include_default_book_entries",
+          "period_end_date",
+          "period_start_date",
+          "periodicity",
+          "selected_view",
+          "show_account_details",
+          "to_fiscal_year"
+        ],
+        "columns": [
+          "account",
+          "acc_name",
+          "acc_number",
+          "currency",
+          "dec_2026"
+        ],
+        "rows_returned": 22,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Balance Sheet "
+      }
+    },
+    {
+      "id": "AA-accounts-profit-and-loss-statement-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Profit and Loss Statement",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Profit%20and%20Loss%20Statement?company=Phase+1+Evaluation+A&filter_based_on=Fiscal+Year&period_start_date=2026-01-01&period_end_date=2026-12-31&from_fiscal_year=2026&to_fiscal_year=2026&periodicity=Yearly&show_account_details=Summary&selected_view=Report&include_default_book_entries=1&accumulated_values=1",
+        "http": 200,
+        "filter_keys": [
+          "accumulated_values",
+          "company",
+          "filter_based_on",
+          "from_fiscal_year",
+          "include_default_book_entries",
+          "period_end_date",
+          "period_start_date",
+          "periodicity",
+          "selected_view",
+          "show_account_details",
+          "to_fiscal_year"
+        ],
+        "columns": [
+          "account",
+          "acc_name",
+          "acc_number",
+          "currency",
+          "dec_2026"
+        ],
+        "rows_returned": 12,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Profit and Los"
+      }
+    },
+    {
+      "id": "AA-accounts-cash-flow-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Cash Flow",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Cash%20Flow",
+        "http": 200,
+        "filter_keys": [
+          "accumulated_values",
+          "company",
+          "filter_based_on",
+          "from_fiscal_year",
+          "period_end_date",
+          "period_start_date",
+          "periodicity",
+          "to_fiscal_year"
+        ],
+        "columns": [
+          "section",
+          "currency",
+          "dec_2026"
+        ],
+        "rows_returned": 18,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Cash Flow Back"
+      }
+    },
+    {
+      "id": "AA-accounts-general-ledger-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute General Ledger",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/General%20Ledger?company=Phase+1+Evaluation+A&from_date=2026-10-20&to_date=2026-11-20&categorize_by=Categorize+by+Voucher+%28Consolidated%29&include_dimensions=1&include_default_book_entries=1",
+        "http": 200,
+        "filter_keys": [
+          "categorize_by",
+          "company",
+          "from_date",
+          "include_default_book_entries",
+          "include_dimensions",
+          "to_date"
+        ],
+        "columns": [
+          "gl_entry",
+          "posting_date",
+          "account",
+          "debit",
+          "credit",
+          "balance",
+          "voucher_type",
+          "voucher_subtype",
+          "voucher_no",
+          "against",
+          "party_type",
+          "party",
+          "project",
+          "cost_center",
+          "against_voucher_type",
+          "against_voucher",
+          "bill_no"
+        ],
+        "rows_returned": 17,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out General Ledger"
+      }
+    },
+    {
+      "id": "AA-accounts-general-ledger-export",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Export filtered General Ledger CSV",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "fail",
+      "evidence": {
+        "http": 200,
+        "content_type": "application/octet-stream",
+        "bytes": 3177,
+        "exception_type": null
+      }
+    },
+    {
+      "id": "AA-accounts-general-ledger-print",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Invoke filtered General Ledger native print rendering",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/General%20Ledger?company=Phase+1+Evaluation+A&from_date=2026-10-20&to_date=2026-11-20&categorize_by=Categorize+by+Voucher+%28Consolidated%29&include_dimensions=1&include_default_book_entries=1",
+        "preview_observed": false,
+        "available": true,
+        "preview": false
+      }
+    },
+    {
+      "id": "AA-accounts-accounts-receivable-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Accounts Receivable",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Accounts%20Receivable?company=Phase+1+Evaluation+A&report_date=2026-11-20&ageing_based_on=Due+Date&age_as_on=Report+Date&range=30%2C+60%2C+90%2C+120",
+        "http": 200,
+        "filter_keys": [
+          "age_as_on",
+          "ageing_based_on",
+          "company",
+          "range",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "report_date",
+          "to_date"
+        ],
+        "columns": [
+          "posting_date",
+          "party_type",
+          "party",
+          "party_account",
+          "customer_primary_contact",
+          "cost_center",
+          "project",
+          "voucher_type",
+          "voucher_no",
+          "due_date",
+          "invoiced",
+          "paid",
+          "credit_note",
+          "outstanding",
+          "age",
+          "range0",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "range5",
+          "currency",
+          "po_no",
+          "territory",
+          "customer_group"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Accounts Recei"
+      }
+    },
+    {
+      "id": "AA-accounts-accounts-payable-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Accounts Payable",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Accounts%20Payable?company=Phase+1+Evaluation+A&report_date=2026-11-20&ageing_based_on=Due+Date&age_as_on=Report+Date&range=30%2C+60%2C+90%2C+120&supplier_group=undefined",
+        "http": 200,
+        "filter_keys": [
+          "age_as_on",
+          "ageing_based_on",
+          "company",
+          "range",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "report_date",
+          "to_date"
+        ],
+        "columns": [
+          "posting_date",
+          "party_type",
+          "party",
+          "party_account",
+          "cost_center",
+          "project",
+          "voucher_type",
+          "voucher_no",
+          "due_date",
+          "bill_no",
+          "bill_date",
+          "invoiced",
+          "paid",
+          "credit_note",
+          "outstanding",
+          "age",
+          "range0",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "range5",
+          "currency",
+          "supplier_group"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Accounts Payab"
+      }
+    },
+    {
+      "id": "AA-accounts-sales-register-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Sales Register",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Sales%20Register?from_date=2026-10-20&to_date=2026-11-20&company=Phase+1+Evaluation+A",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [
+          "voucher_type",
+          "voucher_no",
+          "posting_date",
+          "customer",
+          "customer_name",
+          "customer_group",
+          "territory",
+          "tax_id",
+          "receivable_account",
+          "mode_of_payment",
+          "project",
+          "owner",
+          "sales_order",
+          "delivery_note",
+          "cost_center",
+          "warehouse",
+          "currency",
+          "sales___p1a",
+          "net_total",
+          "tax_total",
+          "grand_total",
+          "rounded_total",
+          "outstanding_amount",
+          "remarks"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Sales Register"
+      }
+    },
+    {
+      "id": "AA-accounts-purchase-register-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Purchase Register",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Purchase%20Register?from_date=2026-10-20&to_date=2026-11-20&company=Phase+1+Evaluation+A",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [
+          "voucher_type",
+          "voucher_no",
+          "posting_date",
+          "supplier_id",
+          "supplier_name",
+          "supplier_group",
+          "tax_id",
+          "payable_account",
+          "mode_of_payment",
+          "project",
+          "bill_no",
+          "bill_date",
+          "purchase_order",
+          "purchase_receipt",
+          "currency",
+          "stock_received_but_not_billed___p1a",
+          "net_total",
+          "total_tax",
+          "grand_total",
+          "rounded_total",
+          "outstanding_amount",
+          "remarks"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Purchase Regis"
+      }
+    },
+    {
+      "id": "AA-accounts-gross-profit-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Gross Profit",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Gross%20Profit?company=Phase+1+Evaluation+A&from_date=2026-01-01&to_date=2026-12-31&group_by=Invoice&include_returned_invoices=1",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "group_by",
+          "include_returned_invoices",
+          "to_date"
+        ],
+        "columns": [
+          "sales_invoice",
+          "item_name",
+          "customer",
+          "customer_group",
+          "posting_date",
+          "item_group",
+          "brand",
+          "description",
+          "warehouse",
+          "qty",
+          "avg._selling_rate",
+          "valuation_rate",
+          "selling_amount",
+          "buying_amount",
+          "gross_profit",
+          "gross_profit_%",
+          "project",
+          "currency"
+        ],
+        "rows_returned": 3,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Gross Profit B"
+      }
+    },
+    {
+      "id": "AA-accounts-stock-balance-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Stock Balance",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/query-report/Stock%20Balance",
+        "http": 403,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [],
+        "rows_returned": 0,
+        "exception_type": "PermissionError",
+        "exception_tail": "frappe.exceptions.PermissionError: You don't have access to Report: Inventory Balance",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Gross Profit B"
+      }
+    },
+    {
+      "id": "AA-accounts-stock-ledger-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Stock Ledger",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/query-report/Stock%20Ledger",
+        "http": 403,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [],
+        "rows_returned": 0,
+        "exception_type": "PermissionError",
+        "exception_tail": "frappe.exceptions.PermissionError: You don't have access to Report: Inventory Ledger",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Gross Profit B"
+      }
+    },
+    {
+      "id": "AA-accounts-stock-ageing-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Stock Ageing",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Stock%20Ageing?company=Phase+1+Evaluation+A&to_date=2026-11-20&range=30%2C+60%2C+90",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "range",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "report_date",
+          "to_date"
+        ],
+        "columns": [
+          "item_code",
+          "item_name",
+          "description",
+          "item_group",
+          "brand",
+          "qty",
+          "average_age",
+          "range1",
+          "range1value",
+          "range2",
+          "range2value",
+          "range3",
+          "range3value",
+          "range4",
+          "range4value",
+          "earliest",
+          "latest",
+          "uom"
+        ],
+        "rows_returned": 1,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Inventory Agei"
+      }
+    },
+    {
+      "id": "AA-accounts-batch-wise-balance-history-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Batch-Wise Balance History",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/query-report/Batch-Wise%20Balance%20History",
+        "http": 403,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [],
+        "rows_returned": 0,
+        "exception_type": "PermissionError",
+        "exception_tail": "frappe.exceptions.PermissionError: You don't have access to Report: Batch-Wise Balance History",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Inventory Agei"
+      }
+    },
+    {
+      "id": "AA-accounts-batch-item-expiry-status-execute",
+      "area": "Reports",
+      "role": "accounts",
+      "action": "Open, filter and execute Batch Item Expiry Status",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/query-report/Batch%20Item%20Expiry%20Status",
+        "http": 403,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [],
+        "rows_returned": 0,
+        "exception_type": "PermissionError",
+        "exception_tail": "frappe.exceptions.PermissionError: You don't have access to Report: Batch Item Expiry Status",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Inventory Agei"
+      }
+    },
+    {
+      "id": "AA-accounts-journal-entry-draft",
+      "area": "Draft workflow",
+      "role": "accounts",
+      "action": "Create, read, edit and clean synthetic Journal Entry draft",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "fixture_prefix": "P1A-PERSONA-AA",
+        "doctype": "Journal Entry",
+        "create_http": 200,
+        "create_error": null,
+        "create_error_tail": "",
+        "draft_name": "ACC-JV-2026-00002",
+        "native_form_opened": true,
+        "native_form_url": "http://acceptance.localhost:8090/desk/accounts/journal-entry/ACC-JV-2026-00002",
+        "read_http": 200,
+        "draft_docstatus": 0,
+        "edit_http": 200,
+        "edit_error": null,
+        "edit_error_tail": "",
+        "edited_field_seen": true,
+        "delete_http": 202,
+        "after_delete_http": 404
+      }
+    },
+    {
+      "id": "AA-accounts-payment-entry-draft",
+      "area": "Draft workflow",
+      "role": "accounts",
+      "action": "Create, read, edit and clean synthetic Payment Entry draft",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "fixture_prefix": "P1A-PERSONA-AA",
+        "doctype": "Payment Entry",
+        "create_http": 200,
+        "create_error": null,
+        "create_error_tail": "",
+        "draft_name": "ACC-PAY-2026-00003",
+        "native_form_opened": false,
+        "read_http": 200,
+        "draft_docstatus": 0,
+        "edit_http": 200,
+        "edit_error": null,
+        "edit_error_tail": "",
+        "edited_field_seen": true,
+        "delete_http": 202,
+        "after_delete_http": 404
+      }
+    },
+    {
+      "id": "AA-accounts-purchase-invoice-draft",
+      "area": "Draft workflow",
+      "role": "accounts",
+      "action": "Create, read, edit and clean synthetic Purchase Invoice draft",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "fixture_prefix": "P1A-PERSONA-AA",
+        "doctype": "Purchase Invoice",
+        "create_http": 200,
+        "create_error": null,
+        "create_error_tail": "{\"message\":\"Row 1: Expense Head changed to <strong>Stock Received But Not Billed - P1A</strong> as no Purchase Receipt is created against Item <strong>P1A-SYNTHETIC-BATCH-ITEM</strong>.<br>This is done to handle accounting for cases when Pu",
+        "draft_name": "ACC-PINV-2026-00002",
+        "native_form_opened": true,
+        "native_form_url": "http://acceptance.localhost:8090/desk/buying/purchase-invoice/ACC-PINV-2026-00002",
+        "read_http": 200,
+        "draft_docstatus": 0,
+        "edit_http": 200,
+        "edit_error": null,
+        "edit_error_tail": "",
+        "edited_field_seen": true,
+        "delete_http": 403,
+        "after_delete_http": 200
+      }
+    },
+    {
+      "id": "AA-accounts-user-write-boundary",
+      "area": "Administration boundary",
+      "role": "accounts",
+      "action": "Native write permission on User",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "synthetic peer"
+      }
+    },
+    {
+      "id": "AA-accounts-user-create-boundary",
+      "area": "Administration boundary",
+      "role": "accounts",
+      "action": "Native create permission on User",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "synthetic peer"
+      }
+    },
+    {
+      "id": "AA-accounts-user-delete-boundary",
+      "area": "Administration boundary",
+      "role": "accounts",
+      "action": "Native delete permission on User",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "synthetic peer"
+      }
+    },
+    {
+      "id": "AA-accounts-role-write-boundary",
+      "area": "Administration boundary",
+      "role": "accounts",
+      "action": "Native write permission on Role",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-accounts-role-create-boundary",
+      "area": "Administration boundary",
+      "role": "accounts",
+      "action": "Native create permission on Role",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-accounts-role-delete-boundary",
+      "area": "Administration boundary",
+      "role": "accounts",
+      "action": "Native delete permission on Role",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-accounts-company-write-boundary",
+      "area": "Administration boundary",
+      "role": "accounts",
+      "action": "Native write permission on Company",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-accounts-company-create-boundary",
+      "area": "Administration boundary",
+      "role": "accounts",
+      "action": "Native create permission on Company",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-accounts-company-delete-boundary",
+      "area": "Administration boundary",
+      "role": "accounts",
+      "action": "Native delete permission on Company",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-admin-login",
+      "area": "Authentication",
+      "role": "admin",
+      "action": "Native login and own-session identity",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-dashboard/dashboard-view/Accounts"
+      }
+    },
+    {
+      "id": "AA-admin-payment-entry-read",
+      "area": "Accounts",
+      "role": "admin",
+      "action": "Open native Payment Entry and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/accounts/payment-entry",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Receipt / Payment Back List View Add Receipt / Payment name Rece",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-journal-entry-read",
+      "area": "Accounts",
+      "role": "admin",
+      "action": "Open native Journal Entry and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/accounts/journal-entry",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Journal Voucher Back List View Add Journal Voucher name Begin ty",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-account-read",
+      "area": "Accounts",
+      "role": "admin",
+      "action": "Open native Account and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/accounts/account",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Chart of Accounts Back Tree View View Add Account tree_search Ph",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-bank-account-read",
+      "area": "Accounts",
+      "role": "admin",
+      "action": "Open native Bank Account and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/accounts/bank-account",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Bank Account Back List View Add Bank Account name account_name B",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-bank-reconciliation-tool-read",
+      "area": "Accounts",
+      "role": "admin",
+      "action": "Open native Bank Reconciliation Tool and read list",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/bank-reconciliation-tool",
+        "http": null,
+        "ui_denied": true,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Bank Account Back List View Add Bank Account name account_name B",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-payment-reconciliation-read",
+      "area": "Accounts",
+      "role": "admin",
+      "action": "Open native Payment Reconciliation and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "blocked",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/bank-reconciliation-tool",
+        "http": null,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Payment Reconciliation Not Saved Back Company Begin typing for r",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-period-closing-voucher-read",
+      "area": "Accounts",
+      "role": "admin",
+      "action": "Open native Period Closing Voucher and read list",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/period-closing-voucher",
+        "http": 403,
+        "ui_denied": true,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Payment Reconciliation Not Saved Back Company Begin typing for r",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-purchase-order-read",
+      "area": "Purchases",
+      "role": "admin",
+      "action": "Open native Purchase Order and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/period-closing-voucher",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Purchase Order Back List View Actions name Begin typing for resu",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-purchase-receipt-read",
+      "area": "Purchases",
+      "role": "admin",
+      "action": "Open native Purchase Receipt and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/buying/purchase-receipt",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Inventory Receipt (GRN) Back List View Add Inventory Receipt (GR",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-purchase-invoice-read",
+      "area": "Purchases",
+      "role": "admin",
+      "action": "Open native Purchase Invoice and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/buying/purchase-invoice",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Supplier Invoice Back List View Add Supplier Invoice name Begin ",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-supplier-read",
+      "area": "Purchases",
+      "role": "admin",
+      "action": "Open native Supplier and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/buying/supplier",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Supplier Back List View name supplier_name Begin typing for resu",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-material-request-read",
+      "area": "Purchases",
+      "role": "admin",
+      "action": "Open native Material Request and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/buying/material-request",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Material Request Back List View Add Material Request name title ",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-company-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Company and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/company",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Company Back List View name Filter Created On ID Default Currenc",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-user-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native User and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/user?enabled=1",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out User Back List View name full_name username Filters 1 Created On",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-user-permission-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native User Permission and read list",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/user-permission",
+        "http": 403,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out User Back List View name full_name username Filters 1 Created On",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-workflow-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Workflow and read list",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/workflow",
+        "http": 403,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out User Back List View name full_name username Filters 1 Created On",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-sales-taxes-and-charges-template-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Sales Taxes and Charges Template and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/sales-taxes-and-charges-template",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Sales Taxes and Charges Template Back List View name title Begin",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-purchase-taxes-and-charges-template-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Purchase Taxes and Charges Template and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/purchase-taxes-and-charges-template",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Sales Taxes and Charges Template Back List View name title Begin",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-mode-of-payment-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Mode of Payment and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/mode-of-payment",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Mode of Payment Back List View name Cash Bank General Phone type",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-price-list-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Price List and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/price-list",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Price List Back List View name Begin typing for results. currenc",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-print-format-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Print Format and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/print-format",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Price List Back List View name Begin typing for results. currenc",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-letter-head-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Letter Head and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/letter-head",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Letter Head Back List View name Filter Created On ID Status Lett",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-address-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Address and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/address",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Address Back List View Add Address name Billing Shipping Office ",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-contact-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Contact and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/contact",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Contact Back List View Add Contact name full_name Passive Open R",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-accounts-settings-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Accounts Settings and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/accounts-settings#invoice_and_billing_tab",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Accounts Settings Close comments Back Details & attachments Invo",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-stock-settings-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Stock Settings and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/stock-settings#defaults_tab",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Inventory Settings Close comments Back Defaults Inventory Valida",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-fiscal-year-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native Fiscal Year and read list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/system-administration/fiscal-year",
+        "http": 200,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Fiscal Year Back List View name Filter ID ID Status Year Name Ye",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-permission-manager-read",
+      "area": "System Administration",
+      "role": "admin",
+      "action": "Open native permission-manager and read list",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/permission-manager",
+        "http": null,
+        "ui_denied": false,
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Fiscal Year Back List View name Filter ID ID Status Year Name Ye",
+        "surface": "native page plus authenticated read; tool page opening alone is not workflow completion"
+      }
+    },
+    {
+      "id": "AA-admin-trial-balance-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Trial Balance",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Trial%20Balance?company=Phase+1+Evaluation+A&fiscal_year=2026&from_date=2026-01-01&to_date=2026-12-31&with_period_closing_entry_for_opening=1&with_period_closing_entry_for_current_period=1&include_default_book_entries=1&show_net_values=1&show_group_accounts=1",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "fiscal_year",
+          "from_date",
+          "include_default_book_entries",
+          "show_group_accounts",
+          "show_net_values",
+          "to_date",
+          "with_period_closing_entry_for_current_period",
+          "with_period_closing_entry_for_opening"
+        ],
+        "columns": [
+          "account",
+          "acc_name",
+          "acc_number",
+          "currency",
+          "opening_debit",
+          "opening_credit",
+          "debit",
+          "credit",
+          "closing_debit",
+          "closing_credit"
+        ],
+        "rows_returned": 24,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Trial Balance "
+      }
+    },
+    {
+      "id": "AA-admin-balance-sheet-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Balance Sheet",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Balance%20Sheet?company=Phase+1+Evaluation+A&filter_based_on=Fiscal+Year&period_start_date=2026-01-01&period_end_date=2026-12-31&from_fiscal_year=2026&to_fiscal_year=2026&periodicity=Yearly&show_account_details=Summary&selected_view=Report&include_default_book_entries=1&accumulated_values=1",
+        "http": 200,
+        "filter_keys": [
+          "accumulated_values",
+          "company",
+          "filter_based_on",
+          "from_fiscal_year",
+          "include_default_book_entries",
+          "period_end_date",
+          "period_start_date",
+          "periodicity",
+          "selected_view",
+          "show_account_details",
+          "to_fiscal_year"
+        ],
+        "columns": [
+          "account",
+          "acc_name",
+          "acc_number",
+          "currency",
+          "dec_2026"
+        ],
+        "rows_returned": 22,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Balance Sheet "
+      }
+    },
+    {
+      "id": "AA-admin-profit-and-loss-statement-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Profit and Loss Statement",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Profit%20and%20Loss%20Statement?company=Phase+1+Evaluation+A&filter_based_on=Fiscal+Year&period_start_date=2026-01-01&period_end_date=2026-12-31&from_fiscal_year=2026&to_fiscal_year=2026&periodicity=Yearly&show_account_details=Summary&selected_view=Report&include_default_book_entries=1&accumulated_values=1",
+        "http": 200,
+        "filter_keys": [
+          "accumulated_values",
+          "company",
+          "filter_based_on",
+          "from_fiscal_year",
+          "include_default_book_entries",
+          "period_end_date",
+          "period_start_date",
+          "periodicity",
+          "selected_view",
+          "show_account_details",
+          "to_fiscal_year"
+        ],
+        "columns": [
+          "account",
+          "acc_name",
+          "acc_number",
+          "currency",
+          "dec_2026"
+        ],
+        "rows_returned": 12,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Profit and Los"
+      }
+    },
+    {
+      "id": "AA-admin-cash-flow-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Cash Flow",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Cash%20Flow",
+        "http": 200,
+        "filter_keys": [
+          "accumulated_values",
+          "company",
+          "filter_based_on",
+          "from_fiscal_year",
+          "period_end_date",
+          "period_start_date",
+          "periodicity",
+          "to_fiscal_year"
+        ],
+        "columns": [
+          "section",
+          "currency",
+          "dec_2026"
+        ],
+        "rows_returned": 18,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Cash Flow Back"
+      }
+    },
+    {
+      "id": "AA-admin-general-ledger-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute General Ledger",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/General%20Ledger?company=Phase+1+Evaluation+A&from_date=2026-10-20&to_date=2026-11-20&categorize_by=Categorize+by+Voucher+%28Consolidated%29&include_dimensions=1&include_default_book_entries=1",
+        "http": 200,
+        "filter_keys": [
+          "categorize_by",
+          "company",
+          "from_date",
+          "include_default_book_entries",
+          "include_dimensions",
+          "to_date"
+        ],
+        "columns": [
+          "gl_entry",
+          "posting_date",
+          "account",
+          "debit",
+          "credit",
+          "balance",
+          "voucher_type",
+          "voucher_subtype",
+          "voucher_no",
+          "against",
+          "party_type",
+          "party",
+          "project",
+          "cost_center",
+          "against_voucher_type",
+          "against_voucher",
+          "bill_no"
+        ],
+        "rows_returned": 17,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out General Ledger"
+      }
+    },
+    {
+      "id": "AA-admin-general-ledger-export",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Export filtered General Ledger CSV",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "content_type": "application/octet-stream",
+        "bytes": 3177,
+        "exception_type": null
+      }
+    },
+    {
+      "id": "AA-admin-general-ledger-print",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Invoke filtered General Ledger native print rendering",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/General%20Ledger?company=Phase+1+Evaluation+A&from_date=2026-10-20&to_date=2026-11-20&categorize_by=Categorize+by+Voucher+%28Consolidated%29&include_dimensions=1&include_default_book_entries=1",
+        "preview_observed": false,
+        "available": true,
+        "preview": false
+      }
+    },
+    {
+      "id": "AA-admin-accounts-receivable-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Accounts Receivable",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Accounts%20Receivable?company=Phase+1+Evaluation+A&report_date=2026-11-20&ageing_based_on=Due+Date&age_as_on=Report+Date&range=30%2C+60%2C+90%2C+120",
+        "http": 200,
+        "filter_keys": [
+          "age_as_on",
+          "ageing_based_on",
+          "company",
+          "range",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "report_date",
+          "to_date"
+        ],
+        "columns": [
+          "posting_date",
+          "party_type",
+          "party",
+          "party_account",
+          "customer_primary_contact",
+          "cost_center",
+          "project",
+          "voucher_type",
+          "voucher_no",
+          "due_date",
+          "invoiced",
+          "paid",
+          "credit_note",
+          "outstanding",
+          "age",
+          "range0",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "range5",
+          "currency",
+          "po_no",
+          "territory",
+          "customer_group"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Accounts Recei"
+      }
+    },
+    {
+      "id": "AA-admin-accounts-payable-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Accounts Payable",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Accounts%20Payable?company=Phase+1+Evaluation+A&report_date=2026-11-20&ageing_based_on=Due+Date&age_as_on=Report+Date&range=30%2C+60%2C+90%2C+120&supplier_group=undefined",
+        "http": 200,
+        "filter_keys": [
+          "age_as_on",
+          "ageing_based_on",
+          "company",
+          "range",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "report_date",
+          "to_date"
+        ],
+        "columns": [
+          "posting_date",
+          "party_type",
+          "party",
+          "party_account",
+          "cost_center",
+          "project",
+          "voucher_type",
+          "voucher_no",
+          "due_date",
+          "bill_no",
+          "bill_date",
+          "invoiced",
+          "paid",
+          "credit_note",
+          "outstanding",
+          "age",
+          "range0",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "range5",
+          "currency",
+          "supplier_group"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Accounts Payab"
+      }
+    },
+    {
+      "id": "AA-admin-sales-register-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Sales Register",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Sales%20Register?from_date=2026-10-20&to_date=2026-11-20&company=Phase+1+Evaluation+A",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [
+          "voucher_type",
+          "voucher_no",
+          "posting_date",
+          "customer",
+          "customer_name",
+          "customer_group",
+          "territory",
+          "tax_id",
+          "receivable_account",
+          "mode_of_payment",
+          "project",
+          "owner",
+          "sales_order",
+          "delivery_note",
+          "cost_center",
+          "warehouse",
+          "currency",
+          "sales___p1a",
+          "net_total",
+          "tax_total",
+          "grand_total",
+          "rounded_total",
+          "outstanding_amount",
+          "remarks"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Sales Register"
+      }
+    },
+    {
+      "id": "AA-admin-purchase-register-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Purchase Register",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Purchase%20Register?from_date=2026-10-20&to_date=2026-11-20&company=Phase+1+Evaluation+A",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [
+          "voucher_type",
+          "voucher_no",
+          "posting_date",
+          "supplier_id",
+          "supplier_name",
+          "supplier_group",
+          "tax_id",
+          "payable_account",
+          "mode_of_payment",
+          "project",
+          "bill_no",
+          "bill_date",
+          "purchase_order",
+          "purchase_receipt",
+          "currency",
+          "stock_received_but_not_billed___p1a",
+          "net_total",
+          "total_tax",
+          "grand_total",
+          "rounded_total",
+          "outstanding_amount",
+          "remarks"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Purchase Regis"
+      }
+    },
+    {
+      "id": "AA-admin-gross-profit-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Gross Profit",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Gross%20Profit?company=Phase+1+Evaluation+A&from_date=2026-01-01&to_date=2026-12-31&group_by=Invoice&include_returned_invoices=1",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "group_by",
+          "include_returned_invoices",
+          "to_date"
+        ],
+        "columns": [
+          "sales_invoice",
+          "item_name",
+          "customer",
+          "customer_group",
+          "posting_date",
+          "item_group",
+          "brand",
+          "description",
+          "warehouse",
+          "qty",
+          "avg._selling_rate",
+          "valuation_rate",
+          "selling_amount",
+          "buying_amount",
+          "gross_profit",
+          "gross_profit_%",
+          "project",
+          "currency"
+        ],
+        "rows_returned": 3,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Gross Profit B"
+      }
+    },
+    {
+      "id": "AA-admin-stock-balance-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Stock Balance",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Stock%20Balance?company=Phase+1+Evaluation+A&from_date=2026-10-20&to_date=2026-11-20&valuation_field_type=Currency&include_zero_stock_items=1",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "include_zero_stock_items",
+          "to_date",
+          "valuation_field_type"
+        ],
+        "columns": [],
+        "rows_returned": 0,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Inventory Bala"
+      }
+    },
+    {
+      "id": "AA-admin-stock-ledger-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Stock Ledger",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Stock%20Ledger?company=Phase+1+Evaluation+A&from_date=2026-10-20&to_date=2026-11-20&valuation_field_type=Currency",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date",
+          "valuation_field_type"
+        ],
+        "columns": [
+          "date",
+          "item_code",
+          "item_name",
+          "stock_uom",
+          "in_qty",
+          "out_qty",
+          "qty_after_transaction",
+          "warehouse",
+          "item_group",
+          "brand",
+          "description",
+          "incoming_rate",
+          "valuation_rate",
+          "in_out_rate",
+          "stock_value",
+          "stock_value_difference",
+          "voucher_type",
+          "voucher_no",
+          "serial_and_batch_bundle",
+          "batch_no",
+          "serial_no",
+          "project",
+          "company"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Inventory Ledg"
+      }
+    },
+    {
+      "id": "AA-admin-stock-ageing-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Stock Ageing",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Stock%20Ageing?company=Phase+1+Evaluation+A&to_date=2026-11-20&range=30%2C+60%2C+90",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "range",
+          "range1",
+          "range2",
+          "range3",
+          "range4",
+          "report_date",
+          "to_date"
+        ],
+        "columns": [
+          "item_code",
+          "item_name",
+          "description",
+          "item_group",
+          "brand",
+          "qty",
+          "average_age",
+          "range1",
+          "range1value",
+          "range2",
+          "range2value",
+          "range3",
+          "range3value",
+          "range4",
+          "range4value",
+          "earliest",
+          "latest",
+          "uom"
+        ],
+        "rows_returned": 1,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Inventory Agei"
+      }
+    },
+    {
+      "id": "AA-admin-batch-wise-balance-history-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Batch-Wise Balance History",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Batch-Wise%20Balance%20History?company=Phase+1+Evaluation+A&from_date=2026-01-01&to_date=2026-11-20",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [
+          "product",
+          "item_name",
+          "description",
+          "warehouse",
+          "batch",
+          "opening_qty",
+          "in_qty",
+          "out_qty",
+          "balance_qty",
+          "valuation_rate",
+          "balance_value",
+          "uom"
+        ],
+        "rows_returned": 2,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Batch-Wise Bal"
+      }
+    },
+    {
+      "id": "AA-admin-batch-item-expiry-status-execute",
+      "area": "Reports",
+      "role": "admin",
+      "action": "Open, filter and execute Batch Item Expiry Status",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Batch%20Item%20Expiry%20Status?from_date=2026-01-01&to_date=2026-12-20",
+        "http": 200,
+        "filter_keys": [
+          "company",
+          "from_date",
+          "to_date"
+        ],
+        "columns": [
+          "product",
+          "item_name",
+          "batch",
+          "inventory_uom",
+          "quantity",
+          "expires_on",
+          "expiry_(in_days)"
+        ],
+        "rows_returned": 0,
+        "exception_type": null,
+        "exception_tail": "",
+        "ui_excerpt": "ERP System Collapse sidebar Search Notifications Dashboard Sales Purchases Inventory Accounts Reports System Administration PA Sign out Batch Item Exp"
+      }
+    },
+    {
+      "id": "AA-admin-purchase-order-draft",
+      "area": "Draft workflow",
+      "role": "admin",
+      "action": "Create, edit and delete synthetic Purchase Order draft",
+      "expected": "allow",
+      "observed": "deny",
+      "status": "fail",
+      "evidence": {
+        "fixture_prefix": "P1A-PERSONA-AA",
+        "doctype": "Purchase Order",
+        "create_http": 403,
+        "create_error": "PermissionError",
+        "create_error_tail": "{\"message\":\"User <strong>p1a-persona-admin-01@example.invalid</strong> does not have doctype access via role permission for document <strong>Purchase Order</strong>\",\"as_table\":false,\"title\":\"Message\"}"
+      }
+    },
+    {
+      "id": "AA-admin-user-write-boundary",
+      "area": "Administration boundary",
+      "role": "admin",
+      "action": "Native write permission on User",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "synthetic peer"
+      }
+    },
+    {
+      "id": "AA-admin-user-create-boundary",
+      "area": "Administration boundary",
+      "role": "admin",
+      "action": "Native create permission on User",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "synthetic peer"
+      }
+    },
+    {
+      "id": "AA-admin-user-delete-boundary",
+      "area": "Administration boundary",
+      "role": "admin",
+      "action": "Native delete permission on User",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "synthetic peer"
+      }
+    },
+    {
+      "id": "AA-admin-role-write-boundary",
+      "area": "Administration boundary",
+      "role": "admin",
+      "action": "Native write permission on Role",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-admin-role-create-boundary",
+      "area": "Administration boundary",
+      "role": "admin",
+      "action": "Native create permission on Role",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-admin-role-delete-boundary",
+      "area": "Administration boundary",
+      "role": "admin",
+      "action": "Native delete permission on Role",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-admin-company-write-boundary",
+      "area": "Administration boundary",
+      "role": "admin",
+      "action": "Native write permission on Company",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-admin-company-create-boundary",
+      "area": "Administration boundary",
+      "role": "admin",
+      "action": "Native create permission on Company",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    },
+    {
+      "id": "AA-admin-company-delete-boundary",
+      "area": "Administration boundary",
+      "role": "admin",
+      "action": "Native delete permission on Company",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "permission": false,
+        "target": "existing reference"
+      }
+    }
+  ],
+  "browser_errors": [
+    {
+      "role": "accounts",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/distribution-dashboard/dashboard-view/Accounts"
+    },
+    {
+      "role": "accounts",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/permission-manager"
+    },
+    {
+      "role": "accounts",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Balance%20Sheet"
+    },
+    {
+      "role": "accounts",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Cash%20Flow"
+    },
+    {
+      "role": "accounts",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Stock%20Balance"
+    },
+    {
+      "role": "accounts",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Stock%20Balance"
+    },
+    {
+      "role": "accounts",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Stock%20Ledger"
+    },
+    {
+      "role": "accounts",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Stock%20Ledger"
+    },
+    {
+      "role": "accounts",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Batch-Wise%20Balance%20History"
+    },
+    {
+      "role": "accounts",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Batch-Wise%20Balance%20History"
+    },
+    {
+      "role": "accounts",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Batch%20Item%20Expiry%20Status"
+    },
+    {
+      "role": "accounts",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Batch%20Item%20Expiry%20Status"
+    },
+    {
+      "role": "admin",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/accounts/payment-entry"
+    },
+    {
+      "role": "admin",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/permission-manager"
+    },
+    {
+      "role": "admin",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Balance%20Sheet?company=Phase+1+Evaluation+A&fiscal_year=2026&from_date=2026-01-01&to_date=2026-12-31&with_period_closing_entry_for_opening=1&with_period_closing_entry_for_current_period=1&include_default_book_entries=1&show_net_values=1&show_group_accounts=1"
+    },
+    {
+      "role": "admin",
+      "kind": "console",
+      "message": "Traceback (most recent call last):\n  File \"apps/frappe/frappe/app.py\", line 133, in application\n    response = frappe.api.handle(request)\n  File \"apps/frappe/frappe/api/__init__.py\", line 63, in handle\n    data = endpoint(**arguments)\n  File \"apps/frappe/frappe/api/v1.py\", line 41, in handle_rpc_cal",
+      "url": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Cash%20Flow"
+    }
+  ],
+  "exact_owned_cleanup": {
+    "doctype": "Purchase Invoice",
+    "name": "ACC-PINV-2026-00002",
+    "method": "Administrator server deletion after Accounts delete was denied",
+    "preconditions": [
+      "acceptance.localhost",
+      "docstatus=0",
+      "remarks starts P1A-PERSONA-AA",
+      "company Phase 1 Evaluation A"
+    ],
+    "verified_absent": true
+  }
+}

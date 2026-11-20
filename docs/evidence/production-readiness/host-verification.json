@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-20",
+  "python": {
+    "command": "py -3 -m unittest discover -s tests -p 'test_*.py'",
+    "tests": 110,
+    "exit_code": 0
+  },
+  "node": {
+    "command": "node --test tests/chart_colours.test.mjs tests/direct_entry.test.cjs tests/product_tags.test.mjs tests/realtime.test.cjs tests/realtime_socket.test.cjs tests/report_loading.test.cjs tests/theme_colour.test.mjs",
+    "tests": 40,
+    "pass": 40,
+    "fail": 0,
+    "exit_code": 0
+  },
+  "limits": "Host tests validate selected code behavior. They are separate from native business acceptance, persona permissions and production runtime proof. Unbound v2 policy tests do not mean that policy is installed."
+}

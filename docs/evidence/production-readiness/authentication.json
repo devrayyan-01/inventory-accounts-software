@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "id": "AUTH-guest-read",
+      "area": "Authentication",
+      "role": "Sales / Guest",
+      "action": "Guest cannot list inventory",
+      "status": "pass",
+      "expected": "Native authentication boundary enforced",
+      "observed": "Guest Item GET HTTP 403",
+      "evidence": "tests/acceptance/authentication_controls.py"
+    },
+    {
+      "id": "AUTH-invalid-password",
+      "area": "Authentication",
+      "role": "Sales / Guest",
+      "action": "Single incorrect password denied",
+      "status": "pass",
+      "expected": "Native authentication boundary enforced",
+      "observed": "One incorrect-password attempt HTTP 401; no threshold attack",
+      "evidence": "tests/acceptance/authentication_controls.py"
+    },
+    {
+      "id": "AUTH-csrf-negative",
+      "area": "Authentication",
+      "role": "Sales / Guest",
+      "action": "Incorrect CSRF token rejected",
+      "status": "pass",
+      "expected": "Native authentication boundary enforced",
+      "observed": "Cookie-auth POST with wrong CSRF token HTTP 400; class CSRFTokenError",
+      "evidence": "tests/acceptance/authentication_controls.py"
+    },
+    {
+      "id": "AUTH-csrf-positive",
+      "area": "Authentication",
+      "role": "Sales / Guest",
+      "action": "Valid CSRF token permits allowed request",
+      "status": "pass",
+      "expected": "Native authentication boundary enforced",
+      "observed": "Same permitted Customer read POST with valid CSRF token HTTP 200",
+      "evidence": "tests/acceptance/authentication_controls.py"
+    },
+    {
+      "id": "AUTH-logout-replay",
+      "area": "Authentication",
+      "role": "Sales / Guest",
+      "action": "Logged-out session cannot be replayed",
+      "status": "pass",
+      "expected": "Native authentication boundary enforced",
+      "observed": "Logout HTTP 200; old cookie replay Customer GET HTTP 403",
+      "evidence": "tests/acceptance/authentication_controls.py"
+    }
+  ],
+  "limits": [
+    "Five bounded functional cases, not full security audit or rate-limit threshold testing. No account settings changed."
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "site": "company-a.localhost",
+    "system_settings": {
+      "allow_consecutive_login_attempts": 10,
+      "allow_login_after_fail": 60,
+      "minimum_password_score": "2",
+      "enable_two_factor_auth": 0,
+      "session_expiry": "170:00",
+      "logout_on_password_reset": 1
+    },
+    "rate_limit_configured": false,
+    "ignore_csrf": false,
+    "limit_company_creation": false
+  },
+  {
+    "site": "company-b.localhost",
+    "system_settings": {
+      "allow_consecutive_login_attempts": 10,
+      "allow_login_after_fail": 60,
+      "minimum_password_score": "2",
+      "enable_two_factor_auth": 0,
+      "session_expiry": "170:00",
+      "logout_on_password_reset": 1
+    },
+    "rate_limit_configured": false,
+    "ignore_csrf": false,
+    "limit_company_creation": false
+  },
+  {
+    "site": "demo.localhost",
+    "system_settings": {
+      "allow_consecutive_login_attempts": 10,
+      "allow_login_after_fail": 60,
+      "minimum_password_score": "2",
+      "enable_two_factor_auth": 0,
+      "session_expiry": "170:00",
+      "logout_on_password_reset": 1
+    },
+    "rate_limit_configured": false,
+    "ignore_csrf": false,
+    "limit_company_creation": false
+  }
+]

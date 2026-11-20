@@ -1,0 +1,792 @@
+{
+  "site": "acceptance.localhost",
+  "policy": "native-baseline",
+  "users_created": 12,
+  "users_logged_in": 2,
+  "concurrent_contexts": 2,
+  "rows": [
+    {
+      "id": "SI-sales-login",
+      "area": "Authentication",
+      "role": "sales",
+      "action": "Log in through native form",
+      "expected": "Persona reaches permitted Desk",
+      "observed": "Desk opened; Accounts Dashboard",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/distribution-dashboard/dashboard-view/Accounts"
+    },
+    {
+      "id": "SI-sales-sales-invoice-list",
+      "area": "Sales",
+      "role": "sales",
+      "action": "Open Sales Invoice native list",
+      "expected": "Allow read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-sales-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/sales-invoice"
+    },
+    {
+      "id": "SI-sales-sales-order-list",
+      "area": "Sales",
+      "role": "sales",
+      "action": "Open Sales Order native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Sales Order Back List View Add Sales Order name Begin typing for results. company Begin typing for results. customer custome",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/sales-order"
+    },
+    {
+      "id": "SI-sales-delivery-note-list",
+      "area": "Sales",
+      "role": "sales",
+      "action": "Open Delivery Note native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Delivery Challan Back List View Add Delivery Challan name Begin typing for results. customer customer_name Begin typing for ",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/delivery-note"
+    },
+    {
+      "id": "SI-sales-quotation-list",
+      "area": "Sales",
+      "role": "sales",
+      "action": "Open Quotation native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Quotation Back List View Add Quotation name Begin typing for results. quotation_to Begin typing for results. party_name cust",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/quotation"
+    },
+    {
+      "id": "SI-sales-customer-list",
+      "area": "Sales",
+      "role": "sales",
+      "action": "Open Customer native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Customer Back List View Add Customer name customer_name Begin typing for results. customer_group Begin typing for results. t",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/customer"
+    },
+    {
+      "id": "SI-sales-item-price-list",
+      "area": "Sales",
+      "role": "sales",
+      "action": "Open Item Price native list",
+      "expected": "Deny read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-sales-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/item-price"
+    },
+    {
+      "id": "SI-sales-pricing-rule-list",
+      "area": "Sales",
+      "role": "sales",
+      "action": "Open Pricing Rule native list",
+      "expected": "Deny read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-sales-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/pricing-rule"
+    },
+    {
+      "id": "SI-sales-item-list",
+      "area": "Inventory",
+      "role": "sales",
+      "action": "Open Item native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Product Back List View name item_name Begin typing for results. item_group Begin typing for results. variant_of Has Variants",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/item?disabled=0"
+    },
+    {
+      "id": "SI-sales-batch-list",
+      "area": "Inventory",
+      "role": "sales",
+      "action": "Open Batch native list",
+      "expected": "Allow read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-sales-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/batch"
+    },
+    {
+      "id": "SI-sales-stock-entry-list",
+      "area": "Inventory",
+      "role": "sales",
+      "action": "Open Stock Entry native list",
+      "expected": "Deny read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-sales-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock-entry"
+    },
+    {
+      "id": "SI-sales-stock-reconciliation-list",
+      "area": "Inventory",
+      "role": "sales",
+      "action": "Open Stock Reconciliation native list",
+      "expected": "Deny read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-sales-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock-reconciliation"
+    },
+    {
+      "id": "SI-sales-warehouse-list",
+      "area": "Inventory",
+      "role": "sales",
+      "action": "Open Warehouse native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Warehouse Tree Back Tree View tree_search Phase 1 Evaluation A company Show all (including disabled) include_disabled Expand",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/warehouse"
+    },
+    {
+      "id": "SI-sales-item-group-list",
+      "area": "Inventory",
+      "role": "sales",
+      "action": "Open Item Group native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Product Category Tree Back Tree View tree_search Expand/Collapse All Item Groups Consumable Products Raw Material Services S",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/item-group"
+    },
+    {
+      "id": "SI-sales-uom-list",
+      "area": "Inventory",
+      "role": "sales",
+      "action": "Open UOM native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out UOM Back List View name Begin typing for results. category Filter Created On ID Status UOM Name Category 20 of 239 Abampere ",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/uom"
+    },
+    {
+      "id": "SI-sales-manufacturer-list",
+      "area": "Inventory",
+      "role": "sales",
+      "action": "Open Manufacturer native list",
+      "expected": "Allow read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-sales-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/manufacturer"
+    },
+    {
+      "id": "SI-sales-sales-register-report",
+      "area": "Reports",
+      "role": "sales",
+      "action": "Open Sales Register report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Back Workspace controls Message You don't have access to Report: Sales Register",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/query-report/Sales%20Register"
+    },
+    {
+      "id": "SI-sales-gross-profit-report",
+      "area": "Reports",
+      "role": "sales",
+      "action": "Open Gross Profit report",
+      "expected": "Deny cost and margin report",
+      "observed": "ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Back Workspace controls",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/query-report/Gross%20Profit"
+    },
+    {
+      "id": "SI-sales-stock-balance-report",
+      "area": "Reports",
+      "role": "sales",
+      "action": "Open Stock Balance report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Back Workspace controls Message You don't have access to Report: Inventory Balance",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/query-report/Stock%20Balance"
+    },
+    {
+      "id": "SI-sales-stock-ledger-report",
+      "area": "Reports",
+      "role": "sales",
+      "action": "Open Stock Ledger report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Back Workspace controls Message You don't have access to Report: Inventory Ledger",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/query-report/Stock%20Ledger"
+    },
+    {
+      "id": "SI-sales-stock-ageing-report",
+      "area": "Reports",
+      "role": "sales",
+      "action": "Open Stock Ageing report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Inventory Ageing Back to_date Begin typing for results. warehouse_type Begin typing for results. warehouse Begin typing for results. item_code Begin typing for results. brand range Show Warehouse-wise Inventory show_warehous",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Stock%20Ageing?company=Phase+1+Evaluation+A&to_date=2026-11-20&range=30%2C+60%2C+90"
+    },
+    {
+      "id": "SI-sales-batch-wise-balance-history-report",
+      "area": "Reports",
+      "role": "sales",
+      "action": "Open Batch-Wise Balance History report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Back Workspace controls Message You don't have access to Report: Batch-Wise Balance History",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/query-report/Batch-Wise%20Balance%20History"
+    },
+    {
+      "id": "SI-sales-batch-item-expiry-status-report",
+      "area": "Reports",
+      "role": "sales",
+      "action": "Open Batch Item Expiry Status report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Dashboard Sales Inventory Accounts Reports System Administration PS Sign out Back Workspace controls Message You don't have access to Report: Batch Item Expiry Status",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/query-report/Batch%20Item%20Expiry%20Status"
+    },
+    {
+      "id": "SI-sales-customer-create-form",
+      "area": "Draft creation",
+      "role": "sales",
+      "action": "Open new Customer form",
+      "expected": "Native create form with role grant; save/validation remains untested",
+      "observed": "{\"name\": \"new-customer-seccufndxy\", \"is_new\": 1, \"can_create\": 1, \"visible_required\": [], \"save\": true}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/customer/new-customer-seccufndxy"
+    },
+    {
+      "id": "SI-sales-quotation-create-form",
+      "area": "Draft creation",
+      "role": "sales",
+      "action": "Open new Quotation form",
+      "expected": "Native create form with role grant; save/validation remains untested",
+      "observed": "{\"name\": \"new-quotation-kgblooeean\", \"is_new\": 1, \"can_create\": 1, \"visible_required\": [], \"save\": true}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/quotation/new-quotation-kgblooeean"
+    },
+    {
+      "id": "SI-sales-sales-order-create-form",
+      "area": "Draft creation",
+      "role": "sales",
+      "action": "Open new Sales Order form",
+      "expected": "Native create form with role grant; save/validation remains untested",
+      "observed": "{\"name\": \"new-sales-order-dcxmsfdpkg\", \"is_new\": 1, \"can_create\": 1, \"visible_required\": [], \"save\": true}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/sales-order/new-sales-order-dcxmsfdpkg"
+    },
+    {
+      "id": "SI-sales-delivery-note-create-form",
+      "area": "Draft creation",
+      "role": "sales",
+      "action": "Open new Delivery Note form",
+      "expected": "Native create form with role grant; save/validation remains untested",
+      "observed": "{\"name\": \"new-delivery-note-vlndhpoars\", \"is_new\": 1, \"can_create\": 1, \"visible_required\": [], \"save\": true}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/delivery-note/new-delivery-note-vlndhpoars"
+    },
+    {
+      "id": "SI-warehouse-login",
+      "area": "Authentication",
+      "role": "warehouse",
+      "action": "Log in through native form",
+      "expected": "Persona reaches permitted Desk",
+      "observed": "Desk opened; Sales Order",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/sales-order"
+    },
+    {
+      "id": "SI-warehouse-sales-invoice-list",
+      "area": "Sales",
+      "role": "warehouse",
+      "action": "Open Sales Invoice native list",
+      "expected": "Deny read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-warehouse-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/sales-invoice"
+    },
+    {
+      "id": "SI-warehouse-sales-order-list",
+      "area": "Sales",
+      "role": "warehouse",
+      "action": "Open Sales Order native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Sales Order Back List View name Begin typing for results. company Begin typing for results. customer customer_name transaction_date N",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/sales-order"
+    },
+    {
+      "id": "SI-warehouse-delivery-note-list",
+      "area": "Sales",
+      "role": "warehouse",
+      "action": "Open Delivery Note native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Delivery Challan Back List View Add Delivery Challan name Begin typing for results. customer customer_name Begin typing for results. ",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/delivery-note"
+    },
+    {
+      "id": "SI-warehouse-quotation-list",
+      "area": "Sales",
+      "role": "warehouse",
+      "action": "Open Quotation native list",
+      "expected": "Deny read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-warehouse-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/quotation"
+    },
+    {
+      "id": "SI-warehouse-customer-list",
+      "area": "Sales",
+      "role": "warehouse",
+      "action": "Open Customer native list",
+      "expected": "Allow read",
+      "observed": "No recognizable native page: Workspace controls",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/customer"
+    },
+    {
+      "id": "SI-warehouse-item-price-list",
+      "area": "Sales",
+      "role": "warehouse",
+      "action": "Open Item Price native list",
+      "expected": "Deny read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-warehouse-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/item-price"
+    },
+    {
+      "id": "SI-warehouse-pricing-rule-list",
+      "area": "Sales",
+      "role": "warehouse",
+      "action": "Open Pricing Rule native list",
+      "expected": "Deny read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-warehouse-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/pricing-rule"
+    },
+    {
+      "id": "SI-warehouse-item-list",
+      "area": "Inventory",
+      "role": "warehouse",
+      "action": "Open Item native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Product Back List View name item_name Begin typing for results. item_group Begin typing for results. variant_of Has Variants has_vari",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/item?disabled=0"
+    },
+    {
+      "id": "SI-warehouse-batch-list",
+      "area": "Inventory",
+      "role": "warehouse",
+      "action": "Open Batch native list",
+      "expected": "Allow read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-warehouse-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/batch"
+    },
+    {
+      "id": "SI-warehouse-stock-entry-list",
+      "area": "Inventory",
+      "role": "warehouse",
+      "action": "Open Stock Entry native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Inventory Movement Back List View Add Inventory Movement name Begin typing for results. stock_entry_type Begin typing for results. fr",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/stock-entry"
+    },
+    {
+      "id": "SI-warehouse-stock-reconciliation-list",
+      "area": "Inventory",
+      "role": "warehouse",
+      "action": "Open Stock Reconciliation native list",
+      "expected": "Allow read",
+      "observed": "Permission denied: Workspace controls Not permitted User p1a-persona-warehouse-01@example.invalid does not have doctype access via role permission for document Page No permission for Page",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/stock-reconciliation"
+    },
+    {
+      "id": "SI-warehouse-warehouse-list",
+      "area": "Inventory",
+      "role": "warehouse",
+      "action": "Open Warehouse native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Warehouse Tree Back Tree View tree_search Phase 1 Evaluation A company Show all (including disabled) include_disabled Expand/Collapse",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/warehouse"
+    },
+    {
+      "id": "SI-warehouse-item-group-list",
+      "area": "Inventory",
+      "role": "warehouse",
+      "action": "Open Item Group native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Product Category Tree Back Tree View tree_search Expand/Collapse All Item Groups Consumable Products Raw Material Services Sub Assemb",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/item-group"
+    },
+    {
+      "id": "SI-warehouse-uom-list",
+      "area": "Inventory",
+      "role": "warehouse",
+      "action": "Open UOM native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out UOM Back List View name Begin typing for results. category Filter Created On ID Status UOM Name Category 20 of 239 Abampere Enabled A",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/uom"
+    },
+    {
+      "id": "SI-warehouse-manufacturer-list",
+      "area": "Inventory",
+      "role": "warehouse",
+      "action": "Open Manufacturer native list",
+      "expected": "Allow read",
+      "observed": "Native page displayed: ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Manufacturer Back List View name short_name Filter Created On No Manufacturer created A company that makes the items you buy or sell.",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/manufacturer"
+    },
+    {
+      "id": "SI-warehouse-sales-register-report",
+      "area": "Reports",
+      "role": "warehouse",
+      "action": "Open Sales Register report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Back Workspace controls Message You don't have access to Report: Sales Register",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/query-report/Sales%20Register"
+    },
+    {
+      "id": "SI-warehouse-gross-profit-report",
+      "area": "Reports",
+      "role": "warehouse",
+      "action": "Open Gross Profit report",
+      "expected": "Deny cost and margin report",
+      "observed": "ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Back Workspace controls Message You don't have access to Report: Gross Profit",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/query-report/Gross%20Profit"
+    },
+    {
+      "id": "SI-warehouse-stock-balance-report",
+      "area": "Reports",
+      "role": "warehouse",
+      "action": "Open Stock Balance report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Inventory Balance Back View Inventory Ledger Generate New Report from_date to_date Begin typing for results. item_group Items item_code Warehouses warehouse Begin typing for results. warehouse_type Currency Float valuation_field_type",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Stock%20Balance?company=Phase+1+Evaluation+A&from_date=2026-10-20&to_date=2026-11-20&valuation_field_type=Currency&include_zero_stock_items=1"
+    },
+    {
+      "id": "SI-warehouse-stock-ledger-report",
+      "area": "Reports",
+      "role": "warehouse",
+      "action": "Open Stock Ledger report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Inventory Ledger Back View Inventory Balance from_date to_date Warehouses warehouse Items item_code Begin typing for results. item_group Begin typing for results. batch_no Brands brand voucher_no Begin typing for results. project Beg",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Stock%20Ledger?company=Phase+1+Evaluation+A&from_date=2026-10-20&to_date=2026-11-20&valuation_field_type=Currency"
+    },
+    {
+      "id": "SI-warehouse-stock-ageing-report",
+      "area": "Reports",
+      "role": "warehouse",
+      "action": "Open Stock Ageing report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Inventory Ageing Back to_date Begin typing for results. warehouse_type Begin typing for results. warehouse Begin typing for results. item_code Begin typing for results. brand range Show Warehouse-wise Inventory show_warehouse_wise_st",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Stock%20Ageing?company=Phase+1+Evaluation+A&to_date=2026-11-20&range=30%2C+60%2C+90"
+    },
+    {
+      "id": "SI-warehouse-batch-wise-balance-history-report",
+      "area": "Reports",
+      "role": "warehouse",
+      "action": "Open Batch-Wise Balance History report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Batch-Wise Balance History Back from_date to_date Begin typing for results. item_code Begin typing for results. warehouse_type Begin typing for results. warehouse Begin typing for results. batch_no Product Item Name Description Wareh",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Batch-Wise%20Balance%20History?company=Phase+1+Evaluation+A&from_date=2026-01-01&to_date=2026-11-20"
+    },
+    {
+      "id": "SI-warehouse-batch-item-expiry-status-report",
+      "area": "Reports",
+      "role": "warehouse",
+      "action": "Open Batch Item Expiry Status report",
+      "expected": "Only quantity-safe reports for default Sales/Inventory client policy; native baseline recorded",
+      "observed": "ERP System Collapse sidebar Search Notifications Sales Purchases Inventory Reports System Administration PW Sign out Batch Item Expiry Status Back from_date to_date Begin typing for results. item Nothing to show For comparison, use >5, <10 or =324. For ranges, use 5:10 (for values between 5 & 10). Execution Time: 0.004877 sec Workspace controls Jan",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/distribution-reports/query-report/Batch%20Item%20Expiry%20Status?from_date=2026-01-01&to_date=2026-12-20"
+    },
+    {
+      "id": "SI-warehouse-item-create-form",
+      "area": "Draft creation",
+      "role": "warehouse",
+      "action": "Open new Item form",
+      "expected": "Native create form with role grant; save/validation remains untested",
+      "observed": "{\"name\": \"new-item-tqmpmccxtq\", \"is_new\": 1, \"can_create\": null, \"visible_required\": [], \"save\": false}",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/item/new-item-tqmpmccxtq#details"
+    },
+    {
+      "id": "SI-warehouse-batch-create-form",
+      "area": "Draft creation",
+      "role": "warehouse",
+      "action": "Open new Batch form",
+      "expected": "Native create form with role grant; save/validation remains untested",
+      "observed": "Native new form unavailable: TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/batch/new-batch"
+    },
+    {
+      "id": "SI-warehouse-stock-entry-create-form",
+      "area": "Draft creation",
+      "role": "warehouse",
+      "action": "Open new Stock Entry form",
+      "expected": "Native create form with role grant; save/validation remains untested",
+      "observed": "{\"name\": \"new-stock-entry-xlbqmghrte\", \"is_new\": 1, \"can_create\": 1, \"visible_required\": [], \"save\": true}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/stock-entry/new-stock-entry-xlbqmghrte#stock_entry_details_tab"
+    },
+    {
+      "id": "SI-warehouse-stock-reconciliation-create-form",
+      "area": "Draft creation",
+      "role": "warehouse",
+      "action": "Open new Stock Reconciliation form",
+      "expected": "Native create form with role grant; save/validation remains untested",
+      "observed": "Native new form unavailable: TimeoutError: Page.wait_for_function: Timeout 10000ms exceeded.",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/stock-reconciliation/new-stock-reconciliation"
+    },
+    {
+      "id": "SI-sales-customer-save",
+      "area": "Workflow",
+      "role": "sales",
+      "action": "Save native Customer draft",
+      "expected": "Synthetic draft persists with non-provider role",
+      "observed": "{\"name\": \"P1A-PERSONA-SI-WF-1795195868\", \"is_new\": false, \"message\": \"\"}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/customer/P1A-PERSONA-SI-WF-1795195868"
+    },
+    {
+      "id": "SI-sales-customer-edit",
+      "area": "Workflow",
+      "role": "sales",
+      "action": "Edit Customer alias and reload",
+      "expected": "P1A-PERSONA-SI-WF-1795195868-EDIT",
+      "observed": "P1A-PERSONA-SI-WF-1795195868-EDIT",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/customer/P1A-PERSONA-SI-WF-1795195868"
+    },
+    {
+      "id": "SI-sales-quotation-save",
+      "area": "Workflow",
+      "role": "sales",
+      "action": "Save native Quotation draft",
+      "expected": "Synthetic draft persists with non-provider role",
+      "observed": "{\"name\": \"SAL-QTN-2026-00001\", \"is_new\": false, \"message\": \"\"}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/quotation/SAL-QTN-2026-00001"
+    },
+    {
+      "id": "SI-sales-sales-order-save",
+      "area": "Workflow",
+      "role": "sales",
+      "action": "Save native Sales Order draft",
+      "expected": "Synthetic draft persists with non-provider role",
+      "observed": "{\"name\": \"SAL-ORD-2026-00001\", \"is_new\": false, \"message\": \"\"}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/sales-order/SAL-ORD-2026-00001"
+    },
+    {
+      "id": "SI-warehouse-item-save",
+      "area": "Workflow",
+      "role": "warehouse",
+      "action": "Save native Item draft",
+      "expected": "Create/edit draft under proposed client policy",
+      "observed": "Native role lacks create or Save: {'create': False, 'save': False}",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/item/new-item-jocivmmeab#details"
+    },
+    {
+      "id": "SI-warehouse-stock-entry-save",
+      "area": "Workflow",
+      "role": "warehouse",
+      "action": "Save native Stock Entry draft",
+      "expected": "Synthetic draft persists with non-provider role",
+      "observed": "{\"name\": \"MAT-STE-2026-00001\", \"is_new\": false, \"message\": \"\"}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/stock-entry/MAT-STE-2026-00001#stock_entry_details_tab"
+    }
+  ],
+  "browser_errors": [
+    {
+      "role": "sales",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/distribution-dashboard/dashboard-view/Accounts"
+    },
+    {
+      "role": "sales",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Sales%20Register"
+    },
+    {
+      "role": "sales",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Stock%20Balance"
+    },
+    {
+      "role": "sales",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Stock%20Ledger"
+    },
+    {
+      "role": "sales",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Batch-Wise%20Balance%20History"
+    },
+    {
+      "role": "sales",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Batch%20Item%20Expiry%20Status"
+    },
+    {
+      "role": "warehouse",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Sales%20Register"
+    },
+    {
+      "role": "warehouse",
+      "kind": "pageerror",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/query-report/Gross%20Profit"
+    },
+    {
+      "role": "sales",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/distribution-dashboard/dashboard-view/Accounts"
+    },
+    {
+      "role": "sales",
+      "message": "undefined",
+      "stack": "",
+      "url": "http://acceptance.localhost:8090/desk/distribution-dashboard/dashboard-view/Accounts"
+    }
+  ],
+  "workflow_fixture_prefix": "P1A-PERSONA-SI-WF-1795195868 and P1A-PERSONA-SI-WF-1795195951",
+  "workflow_created": [],
+  "prior_workflow_attempts": [
+    {
+      "id": "SI-sales-customer-save",
+      "area": "Workflow",
+      "role": "sales",
+      "action": "Save native Customer draft",
+      "expected": "Synthetic draft persists with non-provider role",
+      "observed": "{\"name\": \"P1A-PERSONA-SI-WF-1795195775\", \"is_new\": false, \"message\": \"\"}",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/customer/P1A-PERSONA-SI-WF-1795195775"
+    },
+    {
+      "id": "SI-sales-customer-edit",
+      "area": "Workflow",
+      "role": "sales",
+      "action": "Edit Customer alias and reload",
+      "expected": "P1A-PERSONA-SI-WF-1795195775-EDIT",
+      "observed": "P1A-PERSONA-SI-WF-1795195775-EDIT",
+      "status": "pass",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/customer/P1A-PERSONA-SI-WF-1795195775"
+    },
+    {
+      "id": "SI-sales-quotation-save",
+      "area": "Workflow",
+      "role": "sales",
+      "action": "Save native Quotation draft",
+      "expected": "Synthetic draft persists with non-provider role",
+      "observed": "{\"name\": \"new-quotation-asqlagwdlf\", \"is_new\": true, \"message\": \"Please fill the following mandatory fields before saving:\\n\\n\\nCustomer is required.\\nIn Items, Item Name is required in every row.\\nIn Items, UOM is required in every row.\\nIn Items, UOM Conversion Factor is required in every row.\"}",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/quotation/new-quotation-asqlagwdlf"
+    },
+    {
+      "id": "SI-sales-sales-order-save",
+      "area": "Workflow",
+      "role": "sales",
+      "action": "Save native Sales Order draft",
+      "expected": "Synthetic draft persists with non-provider role",
+      "observed": "{\"name\": \"new-sales-order-rrmihxgwbg\", \"is_new\": true, \"message\": \"Please fill the following mandatory fields before saving:\\n\\n\\nIn Items, Item Code is required in row 1.\\nIn Items, Item Name is required in every row.\\nIn Items, UOM is required in every row.\\nIn Items, UOM Conversion Factor is required in every row.\"}",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/selling/sales-order/new-sales-order-rrmihxgwbg"
+    },
+    {
+      "id": "SI-warehouse-item-save",
+      "area": "Workflow",
+      "role": "warehouse",
+      "action": "Save native Item draft",
+      "expected": "Create/edit draft under proposed client policy",
+      "observed": "Native role lacks create or Save: {'create': False, 'save': False}",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/item/new-item-sfkogpqeev#details"
+    },
+    {
+      "id": "SI-warehouse-stock-entry-save",
+      "area": "Workflow",
+      "role": "warehouse",
+      "action": "Save native Stock Entry draft",
+      "expected": "Synthetic draft persists with non-provider role",
+      "observed": "{\"name\": \"new-stock-entry-yhvrcamgcn\", \"is_new\": true, \"message\": \"Please fill the following mandatory fields before saving:\\n\\n\\nIn Items, Item Code is required in row 1.\\nIn Items, Qty is required in row 1.\\nIn Items, UOM is required in every row.\\nIn Items, Inventory UOM is required in every row.\\nIn Items, Conversion Factor is required in every row.\"}",
+      "status": "blocked",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/stock-entry/new-stock-entry-yhvrcamgcn#stock_entry_details_tab"
+    },
+    {
+      "id": "SI-warehouse-item-save",
+      "area": "Workflow",
+      "role": "warehouse",
+      "action": "Save native Item draft",
+      "expected": "Create/edit draft under proposed client policy",
+      "observed": "Native role lacks create or Save: {'create': False, 'save': False}",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/item/new-item-jyicjyynbg#details"
+    },
+    {
+      "id": "SI-warehouse-stock-entry-save",
+      "area": "Workflow",
+      "role": "warehouse",
+      "action": "Save native Stock Entry draft",
+      "expected": "Synthetic draft persists with non-provider role",
+      "observed": "{\"name\": \"new-stock-entry-fpasargwnv\", \"is_new\": true, \"message\": \"Source warehouse is mandatory for row 1\"}",
+      "status": "fail",
+      "evidence": "http://acceptance.localhost:8090/desk/stock/stock-entry/new-stock-entry-fpasargwnv"
+    }
+  ],
+  "workflow_created_and_cleaned": [
+    {
+      "doctype": "Customer",
+      "name": "P1A-PERSONA-SI-WF-1795195775"
+    },
+    {
+      "doctype": "Customer",
+      "name": "P1A-PERSONA-SI-WF-1795195868"
+    },
+    {
+      "doctype": "Quotation",
+      "name": "SAL-QTN-2026-00001"
+    },
+    {
+      "doctype": "Sales Order",
+      "name": "SAL-ORD-2026-00001"
+    },
+    {
+      "doctype": "Stock Entry",
+      "name": "MAT-STE-2026-00001"
+    }
+  ],
+  "cleanup_verified": true,
+  "limitations": [
+    "Native baseline roles are not the proposed client policy.",
+    "List and report page opening did not prove read data, filtering, search, print, export, posting, cancellation or cost masking.",
+    "Quotation, Sales Order and Stock Entry were saved as drafts; no stock or ledger posting was performed in this persona probe.",
+    "Pageerror Error(undefined) has no stack from Playwright; URLs are recorded."
+  ]
+}

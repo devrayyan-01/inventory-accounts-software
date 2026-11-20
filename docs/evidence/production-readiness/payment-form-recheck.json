@@ -1,0 +1,51 @@
+{
+  "site": "acceptance.localhost",
+  "rows": [
+    {
+      "id": "AA-accounts-payment-entry-draft",
+      "area": "Draft workflow",
+      "role": "accounts",
+      "action": "Create, read, edit and clean synthetic Payment Entry draft",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "fixture_prefix": "P1A-PERSONA-AA",
+        "doctype": "Payment Entry",
+        "create_http": 200,
+        "create_error": null,
+        "create_error_tail": "",
+        "draft_name": "ACC-PAY-2026-00003",
+        "native_form_opened": true,
+        "native_form_url": "http://acceptance.localhost:8090/desk/accounts/payment-entry/ACC-PAY-2026-00003",
+        "read_http": 200,
+        "draft_docstatus": 0,
+        "edit_http": 200,
+        "edit_error": null,
+        "edit_error_tail": "",
+        "edited_field_seen": true,
+        "delete_http": 202,
+        "after_delete_http": 404
+      }
+    }
+  ],
+  "form": {
+    "route": [
+      "Form",
+      "Payment Entry",
+      "ACC-PAY-2026-00003"
+    ],
+    "form": {
+      "doctype": "Payment Entry",
+      "name": "ACC-PAY-2026-00003",
+      "visible": null
+    }
+  },
+  "page_errors": [],
+  "failed_requests": [
+    {
+      "status": 403,
+      "path": "/api/method/frappe.desk.reportview.get_list"
+    }
+  ]
+}

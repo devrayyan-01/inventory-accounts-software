@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "status": "pass",
+    "rows": 381,
+    "fail_filter_rows": 40,
+    "pageerrors": 0,
+    "horizontal_page_overflow": false
+  },
+  {
+    "width": 768,
+    "status": "pass",
+    "rows": 381,
+    "fail_filter_rows": 40,
+    "pageerrors": 0,
+    "horizontal_page_overflow": false
+  },
+  {
+    "width": 390,
+    "status": "pass",
+    "rows": 381,
+    "fail_filter_rows": 40,
+    "pageerrors": 0,
+    "horizontal_page_overflow": false
+  }
+]

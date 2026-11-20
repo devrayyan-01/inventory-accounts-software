@@ -1,0 +1,1160 @@
+{
+  "site": "acceptance.localhost",
+  "mode": "operator read-only navigation and native-filter report execution",
+  "rows": [
+    {
+      "id": "CAT-Dashboard-Accounts",
+      "area": "Dashboard",
+      "role": "Operator / Administrator",
+      "action": "Open Overview (Accounts)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "dashboard-view",
+          "Accounts"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/distribution-dashboard/dashboard-view/Accounts"
+      }
+    },
+    {
+      "id": "CAT-DocType-Sales Invoice",
+      "area": "Sales",
+      "role": "Operator / Administrator",
+      "action": "Open Sales invoices & returns (Sales Invoice)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Sales Invoice",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/selling/sales-invoice"
+      }
+    },
+    {
+      "id": "CAT-DocType-Sales Order",
+      "area": "Sales",
+      "role": "Operator / Administrator",
+      "action": "Open Sales orders (Sales Order)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Sales Order",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/selling/sales-order"
+      }
+    },
+    {
+      "id": "CAT-DocType-Delivery Note",
+      "area": "Sales",
+      "role": "Operator / Administrator",
+      "action": "Open Delivery challans (Delivery Note)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Delivery Note",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/selling/delivery-note"
+      }
+    },
+    {
+      "id": "CAT-DocType-Quotation",
+      "area": "Sales",
+      "role": "Operator / Administrator",
+      "action": "Open Quotations (Quotation)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Quotation",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/selling/quotation"
+      }
+    },
+    {
+      "id": "CAT-DocType-Customer",
+      "area": "Sales",
+      "role": "Operator / Administrator",
+      "action": "Open Customers & credit limits (Customer)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Customer",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/selling/customer"
+      }
+    },
+    {
+      "id": "CAT-DocType-Item Price",
+      "area": "Sales",
+      "role": "Operator / Administrator",
+      "action": "Open Prices (Item Price)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Item Price",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/selling/item-price"
+      }
+    },
+    {
+      "id": "CAT-DocType-Pricing Rule",
+      "area": "Sales",
+      "role": "Operator / Administrator",
+      "action": "Open Discount rules (Pricing Rule)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Pricing Rule",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/selling/pricing-rule"
+      }
+    },
+    {
+      "id": "CAT-DocType-Purchase Order",
+      "area": "Purchases",
+      "role": "Operator / Administrator",
+      "action": "Open Purchase orders (Purchase Order)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Purchase Order",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/buying/purchase-order"
+      }
+    },
+    {
+      "id": "CAT-DocType-Purchase Receipt",
+      "area": "Purchases",
+      "role": "Operator / Administrator",
+      "action": "Open Receive inventory / GRN (Purchase Receipt)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Purchase Receipt",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/buying/purchase-receipt"
+      }
+    },
+    {
+      "id": "CAT-DocType-Purchase Invoice",
+      "area": "Purchases",
+      "role": "Operator / Administrator",
+      "action": "Open Supplier invoices & returns (Purchase Invoice)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Purchase Invoice",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/buying/purchase-invoice"
+      }
+    },
+    {
+      "id": "CAT-DocType-Supplier",
+      "area": "Purchases",
+      "role": "Operator / Administrator",
+      "action": "Open Suppliers (Supplier)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Supplier",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/buying/supplier"
+      }
+    },
+    {
+      "id": "CAT-DocType-Material Request",
+      "area": "Purchases",
+      "role": "Operator / Administrator",
+      "action": "Open Reorder requests (Material Request)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Material Request",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/buying/material-request"
+      }
+    },
+    {
+      "id": "CAT-DocType-Item",
+      "area": "Inventory",
+      "role": "Operator / Administrator",
+      "action": "Open Products (Item)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Item",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/stock/item?disabled=0"
+      }
+    },
+    {
+      "id": "CAT-DocType-Batch",
+      "area": "Inventory",
+      "role": "Operator / Administrator",
+      "action": "Open Batches & expiry (Batch)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Batch",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/stock/batch"
+      }
+    },
+    {
+      "id": "CAT-DocType-Stock Entry",
+      "area": "Inventory",
+      "role": "Operator / Administrator",
+      "action": "Open Transfers & adjustments (Stock Entry)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Stock Entry",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/stock/stock-entry"
+      }
+    },
+    {
+      "id": "CAT-DocType-Stock Reconciliation",
+      "area": "Inventory",
+      "role": "Operator / Administrator",
+      "action": "Open Opening inventory & counts (Stock Reconciliation)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Stock Reconciliation",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/stock/stock-reconciliation"
+      }
+    },
+    {
+      "id": "CAT-DocType-Warehouse",
+      "area": "Inventory",
+      "role": "Operator / Administrator",
+      "action": "Open Warehouses (Warehouse)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "Tree",
+          "Warehouse"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/stock/warehouse/view/tree"
+      }
+    },
+    {
+      "id": "CAT-DocType-Item Group",
+      "area": "Inventory",
+      "role": "Operator / Administrator",
+      "action": "Open Product categories (Item Group)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "Tree",
+          "Item Group"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/stock/item-group/view/tree"
+      }
+    },
+    {
+      "id": "CAT-DocType-UOM",
+      "area": "Inventory",
+      "role": "Operator / Administrator",
+      "action": "Open Pack sizes & units (UOM)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "UOM",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/stock/uom"
+      }
+    },
+    {
+      "id": "CAT-DocType-Manufacturer",
+      "area": "Inventory",
+      "role": "Operator / Administrator",
+      "action": "Open Manufacturers (Manufacturer)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Manufacturer",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/stock/manufacturer"
+      }
+    },
+    {
+      "id": "CAT-DocType-Payment Entry",
+      "area": "Accounts",
+      "role": "Operator / Administrator",
+      "action": "Open Receipts & payments (Payment Entry)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Payment Entry",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/accounts/payment-entry"
+      }
+    },
+    {
+      "id": "CAT-DocType-Journal Entry",
+      "area": "Accounts",
+      "role": "Operator / Administrator",
+      "action": "Open Journals, expenses & opening balances (Journal Entry)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Journal Entry",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/accounts/journal-entry"
+      }
+    },
+    {
+      "id": "CAT-DocType-Account",
+      "area": "Accounts",
+      "role": "Operator / Administrator",
+      "action": "Open Chart of accounts & capital (Account)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "Tree",
+          "Account"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/accounts/account/view/tree"
+      }
+    },
+    {
+      "id": "CAT-DocType-Bank Account",
+      "area": "Accounts",
+      "role": "Operator / Administrator",
+      "action": "Open Bank accounts (Bank Account)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Bank Account",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/accounts/bank-account"
+      }
+    },
+    {
+      "id": "CAT-DocType-Bank Reconciliation Tool",
+      "area": "Accounts",
+      "role": "Operator / Administrator",
+      "action": "Open Bank reconciliation (Bank Reconciliation Tool)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "Form",
+          "Bank Reconciliation Tool",
+          "Bank Reconciliation Tool"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/accounts/bank-reconciliation-tool/Bank%20Reconciliation%20Tool"
+      }
+    },
+    {
+      "id": "CAT-DocType-Payment Reconciliation",
+      "area": "Accounts",
+      "role": "Operator / Administrator",
+      "action": "Open Allocate payments (Payment Reconciliation)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "Form",
+          "Payment Reconciliation",
+          "Payment Reconciliation"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/accounts/payment-reconciliation/Payment%20Reconciliation"
+      }
+    },
+    {
+      "id": "CAT-DocType-Period Closing Voucher",
+      "area": "Accounts",
+      "role": "Operator / Administrator",
+      "action": "Open Close accounting period (Period Closing Voucher)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Period Closing Voucher",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/accounts/period-closing-voucher"
+      }
+    },
+    {
+      "id": "CAT-Report-Trial Balance",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Trial balance (Trial Balance)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 24",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "fiscal_year": "2026",
+          "from_date": "2026-01-01",
+          "to_date": "2026-12-31",
+          "cost_center": [],
+          "project": [],
+          "with_period_closing_entry_for_opening": 1,
+          "with_period_closing_entry_for_current_period": 1,
+          "include_default_book_entries": 1,
+          "show_net_values": 1,
+          "show_group_accounts": 1
+        },
+        "rows": 24,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Balance Sheet",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Balance sheet (Balance Sheet)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 22",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "filter_based_on": "Fiscal Year",
+          "from_fiscal_year": "2026",
+          "to_fiscal_year": "2026",
+          "periodicity": "Yearly",
+          "cost_center": [],
+          "project": [],
+          "show_account_details": "Summary",
+          "selected_view": "Report",
+          "include_default_book_entries": 1,
+          "accumulated_values": 1
+        },
+        "rows": 22,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Profit and Loss Statement",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Profit and loss (Profit and Loss Statement)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 12",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "filter_based_on": "Fiscal Year",
+          "period_start_date": "2026-01-01",
+          "period_end_date": "2026-12-31",
+          "from_fiscal_year": "2026",
+          "to_fiscal_year": "2026",
+          "periodicity": "Yearly",
+          "cost_center": [],
+          "project": [],
+          "show_account_details": "Summary",
+          "selected_view": "Report",
+          "include_default_book_entries": 1,
+          "accumulated_values": 1
+        },
+        "rows": 12,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Cash Flow",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Cash flow (Cash Flow)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 18",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "filter_based_on": "Fiscal Year",
+          "period_start_date": "2026-01-01",
+          "period_end_date": "2026-12-31",
+          "from_fiscal_year": "2026",
+          "to_fiscal_year": "2026",
+          "periodicity": "Yearly",
+          "cost_center": [],
+          "project": [],
+          "show_account_details": "Summary",
+          "include_default_book_entries": 1
+        },
+        "rows": 18,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-General Ledger",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open General / customer / supplier ledger (General Ledger)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 17",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "from_date": "2026-10-20",
+          "to_date": "2026-11-20",
+          "account": [],
+          "party": [],
+          "categorize_by": "Categorize by Voucher (Consolidated)",
+          "cost_center": [],
+          "project": [],
+          "include_dimensions": 1,
+          "include_default_book_entries": 1
+        },
+        "rows": 17,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Accounts Receivable",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Receivables & ageing (Accounts Receivable)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 2",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "report_date": "2026-11-20",
+          "cost_center": [],
+          "project": [],
+          "party": [],
+          "ageing_based_on": "Due Date",
+          "age_as_on": "Report Date",
+          "range": "30, 60, 90, 120",
+          "customer_group": [],
+          "territory": []
+        },
+        "rows": 2,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Accounts Payable",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Payables & ageing (Accounts Payable)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 2",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "report_date": "2026-11-20",
+          "cost_center": [],
+          "project": [],
+          "ageing_based_on": "Due Date",
+          "age_as_on": "Report Date",
+          "range": "30, 60, 90, 120",
+          "party": [],
+          "supplier_group": null
+        },
+        "rows": 2,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Sales Register",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Sales report (Sales Register)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 2",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "from_date": "2026-10-20",
+          "to_date": "2026-11-20",
+          "company": "Phase 1 Evaluation A"
+        },
+        "rows": 2,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Purchase Register",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Purchase report (Purchase Register)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 2",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "from_date": "2026-10-20",
+          "to_date": "2026-11-20",
+          "company": "Phase 1 Evaluation A"
+        },
+        "rows": 2,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Gross Profit",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Margins (Gross Profit)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 3",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "from_date": "2026-01-01",
+          "to_date": "2026-12-31",
+          "group_by": "Invoice",
+          "cost_center": [],
+          "project": [],
+          "include_returned_invoices": 1
+        },
+        "rows": 3,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Stock Balance",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Inventory quantity & value (Stock Balance)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows None",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "from_date": "2026-10-20",
+          "to_date": "2026-11-20",
+          "item_code": [],
+          "warehouse": [],
+          "valuation_field_type": "Currency",
+          "include_zero_stock_items": 1
+        },
+        "rows": null,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Stock Ledger",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Inventory movements (Stock Ledger)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 2",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "from_date": "2026-10-20",
+          "to_date": "2026-11-20",
+          "warehouse": [],
+          "item_code": [],
+          "brand": [],
+          "valuation_field_type": "Currency"
+        },
+        "rows": 2,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Stock Ageing",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Inventory ageing (Stock Ageing)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 1",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "to_date": "2026-11-20",
+          "range": "30, 60, 90"
+        },
+        "rows": 1,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Batch-Wise Balance History",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Batch inventory (Batch-Wise Balance History)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 2",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "company": "Phase 1 Evaluation A",
+          "from_date": "2026-01-01",
+          "to_date": "2026-11-20"
+        },
+        "rows": 2,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-Report-Batch Item Expiry Status",
+      "area": "Reports",
+      "role": "Operator / Administrator",
+      "action": "Open Batch expiry (Batch Item Expiry Status)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native filter values executed report: HTTP 200; rows 0",
+      "evidence": {
+        "http": 200,
+        "filters": {
+          "from_date": "2026-01-01",
+          "to_date": "2026-12-20"
+        },
+        "rows": 0,
+        "error": null,
+        "server_messages": null
+      }
+    },
+    {
+      "id": "CAT-DocType-Company",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Company settings (Company)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "Tree",
+          "Company"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/company/view/tree"
+      }
+    },
+    {
+      "id": "CAT-DocType-User",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Users (User)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "User",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/user?enabled=1"
+      }
+    },
+    {
+      "id": "CAT-DocType-User Permission",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open User permissions (User Permission)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "User Permission",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/user-permission"
+      }
+    },
+    {
+      "id": "CAT-DocType-Workflow",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Approval rules (Workflow)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Workflow",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/workflow"
+      }
+    },
+    {
+      "id": "CAT-DocType-Sales Taxes and Charges Template",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Sales taxes (Sales Taxes and Charges Template)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Sales Taxes and Charges Template",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/sales-taxes-and-charges-template"
+      }
+    },
+    {
+      "id": "CAT-DocType-Purchase Taxes and Charges Template",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Purchase taxes (Purchase Taxes and Charges Template)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Purchase Taxes and Charges Template",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/purchase-taxes-and-charges-template"
+      }
+    },
+    {
+      "id": "CAT-DocType-Mode of Payment",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Payment methods & bank instruments (Mode of Payment)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Mode of Payment",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/mode-of-payment"
+      }
+    },
+    {
+      "id": "CAT-DocType-Price List",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Price lists (Price List)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Price List",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/price-list"
+      }
+    },
+    {
+      "id": "CAT-DocType-Print Format",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Invoice & challan templates (Print Format)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Print Format",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/print-format"
+      }
+    },
+    {
+      "id": "CAT-DocType-Letter Head",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Letterheads (Letter Head)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Letter Head",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/letter-head"
+      }
+    },
+    {
+      "id": "CAT-DocType-Address",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Addresses (Address)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Address",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/address"
+      }
+    },
+    {
+      "id": "CAT-DocType-Contact",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Contacts (Contact)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Contact",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/contact"
+      }
+    },
+    {
+      "id": "CAT-DocType-Accounts Settings",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Accounting settings (Accounts Settings)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "Form",
+          "Accounts Settings",
+          "Accounts Settings"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/accounts-settings/Accounts%20Settings#invoice_and_billing_tab"
+      }
+    },
+    {
+      "id": "CAT-DocType-Stock Settings",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Inventory settings (Stock Settings)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "Form",
+          "Stock Settings",
+          "Stock Settings"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/stock-settings/Stock%20Settings#defaults_tab"
+      }
+    },
+    {
+      "id": "CAT-DocType-Fiscal Year",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Financial years (Fiscal Year)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "List",
+          "Fiscal Year",
+          "List"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/fiscal-year"
+      }
+    },
+    {
+      "id": "CAT-Page-permission-manager",
+      "area": "System Administration",
+      "role": "Operator / Administrator",
+      "action": "Open Role permissions (permission-manager)",
+      "expected": "Native view loads; this does not verify completion of its business workflow",
+      "status": "pass",
+      "observed": "Native route displayed",
+      "evidence": {
+        "route": [
+          "permission-manager"
+        ],
+        "title": null,
+        "url": "http://acceptance.localhost:8090/desk/system-administration/permission-manager"
+      }
+    }
+  ],
+  "pageerrors": [],
+  "limits": [
+    "Does not assert staff authorization, accounting correctness, or successful business writes."
+  ]
+}
