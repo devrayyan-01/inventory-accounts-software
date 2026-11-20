@@ -1,0 +1,30 @@
+{
+  "site": "acceptance.localhost",
+  "state": {
+    "route": [
+      "query-report",
+      "Stock Ledger"
+    ],
+    "title": "Inventory Ledger",
+    "dialogs": [
+      "Message\nYou don't have access to Report: Inventory Ledger"
+    ]
+  },
+  "page_errors": [
+    "undefined"
+  ],
+  "exceptions": [
+    {
+      "text": "Uncaught (in promise)",
+      "frames": []
+    }
+  ],
+  "failed_requests": [
+    {
+      "status": 403,
+      "path": "/api/method/frappe.desk.query_report.get_script"
+    }
+  ],
+  "image": "inventory-accounts@sha256:0dec2fc1d675438e5d0adfad5a9f32e565970b20fcbc08688658f948b4525ce1",
+  "source_note": "Native QueryReport.load_report starts a serial promise chain without a rejection handler. The script request rejected after the expected denial. Authorization remained enforced."
+}

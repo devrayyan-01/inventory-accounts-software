@@ -845,9 +845,10 @@
       "area": "Usability",
       "action": "Final client profile navigation",
       "status": "fail",
-      "observed": "Staff runs recorded browser errors on denied report routes. The initial Payment Entry form timeout did not recur on the same image: a focused Accounts run opened, edited and removed a fresh draft. The broader staff usability requirement remains failed.",
+      "observed": "The Accounts Stock Ledger recheck correctly returned HTTP 403 and showed a permission message. The native report loader also raised an unhandled promise rejection. A separate Accounts recheck opened, edited and removed a saved Payment Entry draft. Staff usability remains failed.",
       "evidence": [
         "accounts-admin.json",
+        "denied-report-recheck.json",
         "payment-form-recheck.json"
       ],
       "role": "Operator / Administrator",
