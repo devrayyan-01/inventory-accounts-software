@@ -155,14 +155,24 @@ test('failed tree read releases refresh lock so a later event retries', async ()
   assert.equal(calls, 2);
 });
 
-test('active native tree search defers live reads without changing search state', async () => {
-  const d = desk(['Tree', 'Account']); let calls = 0;
-  d.frappe.views = {trees: {Account: {search_text:'Cash', search_deep_loaded:true}}};
-  d.window.cur_tree = {root_node:{}, nodes:{}, load_children:async () => calls++};
+test('active native tree search coalesces live reads and resumes when cleared', async () => {
+  const d = desk(['Tree', 'Account']);
+  const view = {search_text: 'Cash', search_deep_loaded: true, apply_search(text) { this.search_text = text; }};
+  const root = {label: 'root', is_root: true, data: {value: 'root'}};
+  let reads = 0;
+  d.frappe.views = {trees: {Account: view}};
+  d.frappe.call = async () => {reads++; return {message: []};};
+  d.window.cur_tree = {root_node: root, nodes: {root}, render_node_children() {}, set_selected_node() {}};
   d.change('Account'); await d.flush();
-  assert.equal(calls, 0);
-  assert.equal(d.frappe.views.trees.Account.search_text, 'Cash');
-  assert.equal(d.frappe.views.trees.Account.search_deep_loaded, true);
+  d.change('Account'); await d.flush();
+  assert.equal(reads, 0);
+  assert.equal(view.search_text, 'Cash');
+  assert.equal(view.search_deep_loaded, true);
+  assert.equal(d.timers.size, 0, 'a visible search does not poll');
+  view.apply_search('Cash at bank'); await d.flush();
+  assert.equal(reads, 0);
+  view.apply_search(''); await d.flush();
+  assert.equal(reads, 1, 'clearing search applies the pending refresh without another socket event');
 });
 
 test('waits for existing native requests and ignores unrelated invalidations', async () => {
@@ -173,4 +183,35 @@ test('waits for existing native requests and ignores unrelated invalidations', a
   d.frappe.request.ajax_count = 0; await d.flush(); assert.equal(calls, 1);
   d.frappe.query_report.report_doc.prepared_report = true;
   d.change('Stock Ledger Entry'); await d.flush(); assert.equal(calls, 1);
+});
+
+
+test('native tree reload clears deferred search and permits later updates', async () => {
+  const d = desk(['Tree', 'Account']);
+  const view = {search_text: 'Cash', apply_search(text) {this.search_text = text;}, reset_search() {this.input = '';}};
+  const root = {label: 'root', is_root: true, data: {value: 'root'}};
+  let reads = 0;
+  d.frappe.views = {trees: {Account: view}};
+  d.frappe.call = async () => {reads++; return {message: []};};
+  d.window.cur_tree = {root_node: root, nodes: {root}, render_node_children() {}, set_selected_node() {}};
+  d.change('Account'); await d.flush();
+  view.reset_search(); await d.flush();
+  assert.equal(view.search_text, '');
+  assert.equal(reads, 1);
+  d.change('Account'); await d.flush();
+  assert.equal(reads, 2);
+});
+
+
+test('tree reload before deferred refresh trusts the cleared native input', async () => {
+  const d = desk(['Tree', 'Account']);
+  const view = {search_text: 'Cash', $search_input: {val: () => ''}, apply_search() {}};
+  const root = {label: 'root', is_root: true, data: {value: 'root'}};
+  let reads = 0;
+  d.frappe.views = {trees: {Account: view}};
+  d.frappe.call = async () => {reads++; return {message: []};};
+  d.window.cur_tree = {root_node: root, nodes: {root}, render_node_children() {}, set_selected_node() {}};
+  d.change('Account'); await d.flush();
+  assert.equal(reads, 1);
+  assert.equal(view.search_text, '');
 });

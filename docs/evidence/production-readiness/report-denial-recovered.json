@@ -1,0 +1,31 @@
+{
+  "image": "inventory-accounts@sha256:49ba605f79516ac9aa65e17b45ed88301d7ba33c1e7c5cc15f77de4cd31a6c7c",
+  "date": "2026-11-21",
+  "site": "acceptance.localhost",
+  "state": {
+    "route": [
+      "query-report",
+      "Stock Ledger"
+    ],
+    "title": "Inventory Ledger",
+    "reportVisible": false,
+    "dialogs": []
+  },
+  "page_errors": [],
+  "exceptions": [],
+  "failed_requests": [
+    {
+      "status": 403,
+      "path": "/api/method/frappe.desk.query_report.get_script"
+    },
+    {
+      "status": 403,
+      "path": "/api/method/frappe.desk.query_report.get_script"
+    }
+  ],
+  "stock_ledger_in_boot": false,
+  "allowed_report_statuses": [
+    200,
+    200
+  ]
+}

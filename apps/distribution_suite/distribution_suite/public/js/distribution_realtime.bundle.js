@@ -12,6 +12,7 @@
 	]);
 	let timer, running = false, pending = false, started = false;
 	let joining = false, retry, retry_delay = 1000, generation = 0;
+	const deferred_tree_searches = new WeakSet();
 	const live = frappe.distribution_live = {ready: false};
 	const route_key = () => JSON.stringify(frappe.get_route());
 	const visible = widget => widget.widget?.is(":visible") && !widget.in_customize_mode;
@@ -71,6 +72,28 @@
 			tree.select_link(node);
 		}
 	}
+	function defer_tree_refresh(view, key) {
+		if (deferred_tree_searches.has(view) || typeof view.apply_search !== "function") return;
+		deferred_tree_searches.add(view);
+		const apply_search = view.apply_search, reset_search = view.reset_search;
+		function resume() {
+			view.apply_search = apply_search;
+			if (reset_search) view.reset_search = reset_search;
+			deferred_tree_searches.delete(view);
+			if (route_key() === key) schedule();
+		}
+		view.apply_search = function (...args) {
+			const result = apply_search.apply(this, args);
+			if (!this.search_text) resume();
+			return result;
+		};
+		if (reset_search) view.reset_search = function (...args) {
+			const result = reset_search.apply(this, args);
+			this.search_text = "";
+			resume();
+			return result;
+		};
+	}
 	async function refresh() {
 		timer = undefined;
 		if (!pending || running || document.hidden) return;
@@ -112,11 +135,11 @@
 					report.refresh()?.catch(() => {});
 				}
 			} else if (route[0] === "Tree") {
-				const tree = window.cur_tree;
-				// Search applies styles to the current nodes and may deep-load extra branches.
-				// Keep that native result intact until search clears and the next invalidation.
-				if (!frappe.views?.trees?.[route[1]]?.search_text &&
-					(!tree?.args?.doctype || tree.args.doctype === route[1])) jobs.push(refresh_tree(tree, key));
+				const tree = window.cur_tree, view = frappe.views?.trees?.[route[1]];
+				// Refresh only after native search finishes using the existing nodes.
+				if (view?.search_text && view.$search_input?.val() === "") view.search_text = "";
+				if (view?.search_text) defer_tree_refresh(view, key);
+				else if (!tree?.args?.doctype || tree.args.doctype === route[1]) jobs.push(refresh_tree(tree, key));
 			}
 			await Promise.all(jobs);
 			// Chart refresh does not return its AJAX promise in the pinned native API.

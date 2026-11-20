@@ -1,0 +1,792 @@
+{
+  "image": "inventory-accounts@sha256:db6542d22bc80b0d9a303d89956352328bd611da69ec0e8b1c3d221fc59fbb31",
+  "site": "acceptance.localhost",
+  "policy_under_test": "native-baseline",
+  "target_policy": "intended-v2",
+  "accounts_created": 12,
+  "login_tested": 12,
+  "login_passed": 12,
+  "concurrent_users_tested": 4,
+  "rows": [
+    {
+      "id": "login-admin-01",
+      "area": "identity",
+      "role": "admin",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-admin-02",
+      "area": "identity",
+      "role": "admin",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-admin-03",
+      "area": "identity",
+      "role": "admin",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-sales-01",
+      "area": "identity",
+      "role": "sales",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-sales-02",
+      "area": "identity",
+      "role": "sales",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-sales-03",
+      "area": "identity",
+      "role": "sales",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-warehouse-01",
+      "area": "identity",
+      "role": "warehouse",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-warehouse-02",
+      "area": "identity",
+      "role": "warehouse",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-warehouse-03",
+      "area": "identity",
+      "role": "warehouse",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-accounts-01",
+      "area": "identity",
+      "role": "accounts",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-accounts-02",
+      "area": "identity",
+      "role": "accounts",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "login-accounts-03",
+      "area": "identity",
+      "role": "accounts",
+      "action": "login",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "login_http": 200,
+        "identity_http": 200
+      }
+    },
+    {
+      "id": "admin-customer-list",
+      "area": "selling",
+      "role": "admin",
+      "action": "list:Customer",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "admin-item-list",
+      "area": "stock",
+      "role": "admin",
+      "action": "list:Item",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "admin-payment-list",
+      "area": "accounts",
+      "role": "admin",
+      "action": "list:Payment Entry",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "admin-user-list",
+      "area": "access",
+      "role": "admin",
+      "action": "list:User",
+      "expected": "review",
+      "observed": "allow",
+      "status": "blocked",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "admin-role-list",
+      "area": "access",
+      "role": "admin",
+      "action": "list:Role",
+      "expected": "review",
+      "observed": "allow",
+      "status": "blocked",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "admin-user-write",
+      "area": "access",
+      "role": "admin",
+      "action": "permission:User:write",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "native_permission": false
+      }
+    },
+    {
+      "id": "admin-role-write",
+      "area": "access",
+      "role": "admin",
+      "action": "permission:Role:write",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "native_permission": false
+      }
+    },
+    {
+      "id": "sales-customer-list",
+      "area": "selling",
+      "role": "sales",
+      "action": "list:Customer",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "sales-item-list",
+      "area": "stock",
+      "role": "sales",
+      "action": "list:Item",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "sales-order-list",
+      "area": "selling",
+      "role": "sales",
+      "action": "list:Sales Order",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 0
+      }
+    },
+    {
+      "id": "sales-purchase-list",
+      "area": "buying",
+      "role": "sales",
+      "action": "list:Purchase Receipt",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 403,
+        "returned_rows": null
+      }
+    },
+    {
+      "id": "sales-payment-list",
+      "area": "accounts",
+      "role": "sales",
+      "action": "list:Payment Entry",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 403,
+        "returned_rows": null
+      }
+    },
+    {
+      "id": "sales-user-list",
+      "area": "access",
+      "role": "sales",
+      "action": "list:User",
+      "expected": "review",
+      "observed": "allow",
+      "status": "blocked",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "sales-user-write",
+      "area": "access",
+      "role": "sales",
+      "action": "permission:User:write",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "native_permission": false
+      }
+    },
+    {
+      "id": "sales-user-peer",
+      "area": "access",
+      "role": "sales",
+      "action": "user-peer-fields",
+      "expected": "review",
+      "observed": "deny",
+      "status": "blocked",
+      "evidence": {
+        "http": 403,
+        "field_names": []
+      }
+    },
+    {
+      "id": "warehouse-customer-list",
+      "area": "selling",
+      "role": "warehouse",
+      "action": "list:Customer",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "warehouse-item-list",
+      "area": "stock",
+      "role": "warehouse",
+      "action": "list:Item",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "warehouse-receipt-list",
+      "area": "buying",
+      "role": "warehouse",
+      "action": "list:Purchase Receipt",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "warehouse-stock-entry-list",
+      "area": "stock",
+      "role": "warehouse",
+      "action": "list:Stock Entry",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 0
+      }
+    },
+    {
+      "id": "warehouse-payment-list",
+      "area": "accounts",
+      "role": "warehouse",
+      "action": "list:Payment Entry",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 403,
+        "returned_rows": null
+      }
+    },
+    {
+      "id": "warehouse-user-list",
+      "area": "access",
+      "role": "warehouse",
+      "action": "list:User",
+      "expected": "review",
+      "observed": "allow",
+      "status": "blocked",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "warehouse-user-write",
+      "area": "access",
+      "role": "warehouse",
+      "action": "permission:User:write",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "native_permission": false
+      }
+    },
+    {
+      "id": "warehouse-receipt-submit",
+      "area": "buying",
+      "role": "warehouse",
+      "action": "permission:Purchase Receipt:submit",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "fail",
+      "evidence": {
+        "http": 200,
+        "native_permission": true
+      }
+    },
+    {
+      "id": "warehouse-receipt-cancel",
+      "area": "buying",
+      "role": "warehouse",
+      "action": "permission:Purchase Receipt:cancel",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "fail",
+      "evidence": {
+        "http": 200,
+        "native_permission": true
+      }
+    },
+    {
+      "id": "accounts-customer-list",
+      "area": "selling",
+      "role": "accounts",
+      "action": "list:Customer",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "accounts-item-list",
+      "area": "stock",
+      "role": "accounts",
+      "action": "list:Item",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "accounts-payment-list",
+      "area": "accounts",
+      "role": "accounts",
+      "action": "list:Payment Entry",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "accounts-journal-list",
+      "area": "accounts",
+      "role": "accounts",
+      "action": "list:Journal Entry",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "accounts-user-list",
+      "area": "access",
+      "role": "accounts",
+      "action": "list:User",
+      "expected": "review",
+      "observed": "allow",
+      "status": "blocked",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "accounts-role-list",
+      "area": "access",
+      "role": "accounts",
+      "action": "list:Role",
+      "expected": "review",
+      "observed": "allow",
+      "status": "blocked",
+      "evidence": {
+        "http": 200,
+        "returned_rows": 1
+      }
+    },
+    {
+      "id": "accounts-user-write",
+      "area": "access",
+      "role": "accounts",
+      "action": "permission:User:write",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "native_permission": false
+      }
+    },
+    {
+      "id": "accounts-payment-submit",
+      "area": "accounts",
+      "role": "accounts",
+      "action": "permission:Payment Entry:submit",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "fail",
+      "evidence": {
+        "http": 200,
+        "native_permission": true
+      }
+    },
+    {
+      "id": "sales-item-cost",
+      "area": "cost",
+      "role": "sales",
+      "action": "item-cost-fields",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "fail",
+      "evidence": {
+        "http": 200,
+        "fields_present": [
+          "last_purchase_rate",
+          "valuation_rate"
+        ],
+        "nonzero_fields": [
+          "last_purchase_rate"
+        ]
+      }
+    },
+    {
+      "id": "warehouse-item-cost",
+      "area": "cost",
+      "role": "warehouse",
+      "action": "item-cost-fields",
+      "expected": "deny",
+      "observed": "allow",
+      "status": "fail",
+      "evidence": {
+        "http": 200,
+        "fields_present": [
+          "last_purchase_rate",
+          "valuation_rate"
+        ],
+        "nonzero_fields": [
+          "last_purchase_rate"
+        ]
+      }
+    },
+    {
+      "id": "admin-item-cost",
+      "area": "cost",
+      "role": "admin",
+      "action": "item-cost-fields",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "fields_present": [
+          "last_purchase_rate",
+          "valuation_rate"
+        ],
+        "nonzero_fields": [
+          "last_purchase_rate"
+        ]
+      }
+    },
+    {
+      "id": "accounts-item-cost",
+      "area": "cost",
+      "role": "accounts",
+      "action": "item-cost-fields",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "fields_present": [
+          "last_purchase_rate",
+          "valuation_rate"
+        ],
+        "nonzero_fields": [
+          "last_purchase_rate"
+        ]
+      }
+    },
+    {
+      "id": "sales-gross-profit",
+      "area": "cost",
+      "role": "sales",
+      "action": "report:Gross Profit",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 403,
+        "message_keys": [],
+        "exception_type": "PermissionError",
+        "exception_tail": "frappe.exceptions.PermissionError: You don't have access to Report: Gross Profit"
+      }
+    },
+    {
+      "id": "warehouse-gross-profit",
+      "area": "cost",
+      "role": "warehouse",
+      "action": "report:Gross Profit",
+      "expected": "deny",
+      "observed": "deny",
+      "status": "pass",
+      "evidence": {
+        "http": 403,
+        "message_keys": [],
+        "exception_type": "PermissionError",
+        "exception_tail": "frappe.exceptions.PermissionError: You don't have access to Report: Gross Profit"
+      }
+    },
+    {
+      "id": "admin-gross-profit",
+      "area": "reports",
+      "role": "admin",
+      "action": "report:Gross Profit",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "message_keys": [
+          "add_total_row",
+          "chart",
+          "columns",
+          "execution_time",
+          "message",
+          "report_summary",
+          "result",
+          "skip_total_row",
+          "status"
+        ],
+        "exception_type": "",
+        "exception_tail": ""
+      }
+    },
+    {
+      "id": "accounts-gross-profit",
+      "area": "reports",
+      "role": "accounts",
+      "action": "report:Gross Profit",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "message_keys": [
+          "add_total_row",
+          "chart",
+          "columns",
+          "execution_time",
+          "message",
+          "report_summary",
+          "result",
+          "skip_total_row",
+          "status"
+        ],
+        "exception_type": "",
+        "exception_tail": ""
+      }
+    },
+    {
+      "id": "concurrent-customer-admin",
+      "area": "concurrency",
+      "role": "admin",
+      "action": "four-session-customer-list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "barrier_parties": 4
+      }
+    },
+    {
+      "id": "concurrent-customer-sales",
+      "area": "concurrency",
+      "role": "sales",
+      "action": "four-session-customer-list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "barrier_parties": 4
+      }
+    },
+    {
+      "id": "concurrent-customer-warehouse",
+      "area": "concurrency",
+      "role": "warehouse",
+      "action": "four-session-customer-list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "barrier_parties": 4
+      }
+    },
+    {
+      "id": "concurrent-customer-accounts",
+      "area": "concurrency",
+      "role": "accounts",
+      "action": "four-session-customer-list",
+      "expected": "allow",
+      "observed": "allow",
+      "status": "pass",
+      "evidence": {
+        "http": 200,
+        "barrier_parties": 4
+      }
+    }
+  ]
+}

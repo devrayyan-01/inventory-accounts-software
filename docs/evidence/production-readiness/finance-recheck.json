@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-20",
+  "image": "inventory-accounts@sha256:125f88a7c6fcf408704694c551e8d767cc6e5ec60a274cc6ee5aa97b2812d49a",
+  "bank_transactions_reconciled": 2,
+  "capital_journal_pkr": 1000,
+  "cheque_unreconcile_reconcile_passed": true,
+  "duplicate_bank_transaction_denied": true,
+  "expense_journal_pkr": 50,
+  "failed_import_draft_absent": true,
+  "gl_balanced": true,
+  "import_distinct_row_success": 1,
+  "import_duplicate_row_errors": 1,
+  "import_submit_failure_errors": 1,
+  "instruments": [
+    {
+      "cleared": true,
+      "mode": "P1A Probe Cheque",
+      "reference": "P1A-FINANCE-PROBE-2026-CHEQUE"
+    },
+    {
+      "cleared": true,
+      "mode": "P1A Probe Pay Order",
+      "reference": "P1A-FINANCE-PROBE-2026-PAY-ORDER"
+    }
+  ],
+  "opening_flag": "Yes",
+  "opening_journal_pkr": 200,
+  "site": "acceptance.localhost",
+  "trial_balance_after": {
+    "Administrative Expenses": [
+      50,
+      0
+    ],
+    "Capital Stock": [
+      0,
+      21200
+    ],
+    "Creditors": [
+      0,
+      5800
+    ],
+    "P1A Synthetic Bank": [
+      18950,
+      0
+    ]
+  },
+  "trial_balance_before": {
+    "Administrative Expenses": [
+      0,
+      0
+    ],
+    "Capital Stock": [
+      0,
+      20000
+    ],
+    "Creditors": [
+      0,
+      6000
+    ],
+    "P1A Synthetic Bank": [
+      18000,
+      0
+    ]
+  },
+  "unkeyed_duplicate_rows_allowed": true,
+  "transaction_cleanup": "rollback in finally"
+}

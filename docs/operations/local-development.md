@@ -37,6 +37,10 @@ py -3 -B -m unittest discover -s tests -v
 
 These host tests check local credential/setup logic and do not establish accounting correctness. The native scenario must execute in ERPNext.
 
+The report recovery regression applies `deploy/upstream/query-report-load-failure.patch` to a temporary copy of the pinned `.vendor/frappe` source. `node --test tests/*.test.cjs tests/*.test.mjs` checks it alongside the app regressions. To verify the deployed native source, copy its `query_report.js` into ignored `.local/deployed_query_report.js`, set `FRAPPE_QUERY_REPORT_SOURCE` to that path, and rerun the same command. `deploy/readiness.Dockerfile` checks/applies this patch and rebuilds both native and app assets; do not replace the report bundle with unbuilt source.
+
+The four local sites have the native `rate_limit` setting `{ "limit": 240, "window": 60 }`. This is an aggregate request processing-time budget of 240 seconds per site per 60-second window, not 240 requests per minute. It lives in each private site configuration and must be configured explicitly for a new site. Normal login responses expose the native budget/reset headers. The fake-clock limiter and login-tracker test uses process-local counters, without saturating a running site. Tune production budgets to expected traffic when hosting is available.
+
 For source indexing, invoke the workspace `Graphify.ps1 update apps/distribution_suite --no-cluster`. It uses AST extraction with the semantic backend disabled. Output belongs to `apps/distribution_suite/graphify-out`; do not index `.local`, `.vendor` or the workspace as a whole. Graph edges describe source relationships, not runtime acceptance.
 
 ## Access and naming

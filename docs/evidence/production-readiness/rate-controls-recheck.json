@@ -1,0 +1,43 @@
+{
+  "image": "inventory-accounts@sha256:db6542d22bc80b0d9a303d89956352328bd611da69ec0e8b1c3d221fc59fbb31",
+  "site_http": [
+    {
+      "site": "acceptance.localhost",
+      "http": 200,
+      "budget_microseconds": 240000000,
+      "reset_seconds": 4
+    },
+    {
+      "site": "company-a.localhost",
+      "http": 200,
+      "budget_microseconds": 240000000,
+      "reset_seconds": 4
+    },
+    {
+      "site": "company-b.localhost",
+      "http": 200,
+      "budget_microseconds": 240000000,
+      "reset_seconds": 4
+    },
+    {
+      "site": "demo.localhost",
+      "http": 200,
+      "budget_microseconds": 240000000,
+      "reset_seconds": 4
+    }
+  ],
+  "native_policy": {
+    "request_budget": {
+      "limit_seconds": 240,
+      "window_seconds": 60,
+      "over_limit_status": 429,
+      "new_window_allowed": true
+    },
+    "login_tracker": {
+      "configured_attempts": 10,
+      "cooldown_seconds": 60,
+      "lock_and_recovery_verified": true
+    },
+    "method": "Native classes with fake clock and process-local cache"
+  }
+}

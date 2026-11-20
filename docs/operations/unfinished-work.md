@@ -37,7 +37,8 @@ Evidence and exact image: [local readiness](../evidence/local-readiness-2026-11-
 - Extend the verified live-update baseline to remaining business workflows and final non-Administrator profiles; inventory and accounting calculations remain native and transaction-driven.
 - Define refresh behaviour for prepared report snapshots and custom widgets; these are not automatically covered by standard report refresh.
 - Finish the security audit: boot/navigation, attachments/files, reports/exports, role boundaries, jobs and restore coverage. Validate the socket availability lead before calling it a vulnerability.
-- Finish report visibility-condition, selected-marker and tree-refresh-during-search regressions. A broad 'all bugs fixed' claim is not justified.
+- Report visibility/selected-marker regressions and tree refresh during search are now verified; report denial/revisit recovery also passed. See [21 November recovery checkpoint](../evidence/production-readiness/recovery-checkpoint.md). Full staff-workflow coverage remains open.
+- Upgrade the pinned Frappe vendor version to include the maintained email authorization correction; see [vendor update requirement](../evidence/production-readiness/vendor-update-required.md).
 
 ## Business workflows and acceptance still required
 

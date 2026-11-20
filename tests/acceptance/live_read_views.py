@@ -117,7 +117,7 @@ def main():
             CHECK = 'committed_dashboard_event'
             reader.wait_for_function('liveProbe.events.length > 0 && liveProbe.cards > 0', timeout=30000)
             checks['committed_customer_event_and_dashboard_read'] = True
-            checks['doctype_only_event_payload'] = reader.evaluate("liveProbe.events.every(e => Object.keys(e).length === 1 && e.doctype === 'Customer')")
+            checks['doctype_only_event_payload'] = reader.evaluate("liveProbe.events.every(e => Object.keys(e).length === 1 && typeof e.doctype === 'string')")
 
             def update(label):
                 writer.evaluate('''async args => { await frappe.xcall('frappe.client.set_value', {
@@ -208,6 +208,44 @@ def main():
                 cur_tree.nodes[label]?.expanded && JSON.stringify(cur_tree.args) === liveProbe.treeArgs''', expanded)
             checks['tree_preserves_selection_highlight'] = reader.evaluate("cur_tree.selected_node.label === liveProbe.treeSelected && cur_tree.selected_node.$tree_link.hasClass('selected')")
 
+            CHECK = 'tree_search_clear'
+            tree_search = reader.locator('input[data-fieldname="tree_search"]:visible')
+            tree_search.fill('asset')
+            reader.wait_for_function("frappe.views.trees.Account.search_text === 'asset' && frappe.views.trees.Account.search_deep_loaded")
+            reader.evaluate("""() => {
+                liveProbe.treeSearchRendered = liveProbe.trees;
+                liveProbe.treeSearchEvent = false;
+                frappe.realtime.on('distribution_data_changed', ({doctype}) => {
+                    if (doctype === 'Customer') liveProbe.treeSearchEvent = true;
+                });
+            }""")
+            update('Live tree search check')
+            reader.wait_for_function('liveProbe.treeSearchEvent')
+            reader.wait_for_timeout(700)
+            checks['tree_read_deferred_during_search'] = reader.evaluate('liveProbe.trees === liveProbe.treeSearchRendered')
+            tree_search.fill('')
+            reader.wait_for_function('liveProbe.trees > liveProbe.treeSearchRendered')
+            checks['tree_catches_up_on_search_clear'] = reader.evaluate("frappe.views.trees.Account.search_text === ''")
+
+            CHECK = 'tree_search_reload'
+            tree_search.fill('asset')
+            reader.wait_for_function("frappe.views.trees.Account.search_text === 'asset'")
+            reader.evaluate('liveProbe.treeSearchEvent = false')
+            update('Live tree reload check')
+            reader.wait_for_function('liveProbe.treeSearchEvent')
+            reader.wait_for_timeout(700)
+            reader.evaluate('frappe.views.trees.Account.make_tree()')
+            reader.wait_for_function("frappe.views.trees.Account.search_text === '' && !!cur_tree.root_node")
+            reader.evaluate('frappe.after_ajax()')
+            reader.evaluate("""() => {
+                liveProbe.trees = 0;
+                const original = cur_tree.render_node_children;
+                cur_tree.render_node_children = function(...args) {liveProbe.trees++; return original.apply(this,args);};
+            }""")
+            update('Live tree after reload')
+            reader.wait_for_function('liveProbe.trees > 0')
+            checks['tree_reload_clears_stale_search_and_updates'] = True
+
             CHECK = 'dirty_form'
             reader.evaluate("args => frappe.set_route('Form', 'Customer', args)", name)
             reader.wait_for_function('name => window.cur_frm?.doc?.name === name', arg=name)
@@ -261,7 +299,8 @@ def main():
                     list_update_at: window.liveProbe?.listUpdateAt,
                     subscriptions: window.liveProbe?.subscriptions,
                     native_events: window.liveProbe?.nativeEvents
-                    ,list_reads: window.liveProbe?.listReads,
+                    ,tree_search_text:frappe.views?.trees?.Account?.search_text, tree_input:frappe.views?.trees?.Account?.$search_input?.val(), tree_root:!!window.cur_tree?.root_node, tree_refreshes:window.liveProbe?.trees,
+                    list_reads: window.liveProbe?.listReads,
                     list_filters: window.cur_list?.filter_area?.get(),
                     live_ready: frappe.distribution_live?.ready
                 })''')

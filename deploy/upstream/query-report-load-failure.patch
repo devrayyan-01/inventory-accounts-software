@@ -1,0 +1,31 @@
+--- a/frappe/public/js/frappe/views/reports/query_report.js
++++ b/frappe/public/js/frappe/views/reports/query_report.js
+@@ -172,7 +172,9 @@
+ 		this.datatable = null;
+ 		this.export_dialog = null;
+ 
+-		frappe.run_serially([
++		const active_route = this.route;
++		this.toggle_report(false);
++		return frappe.run_serially([
+ 			() => this.get_report_doc(),
+ 			() => this.get_report_settings(),
+ 			() => this.add_translate_data_checkbox(),
+@@ -181,7 +183,16 @@
+ 			() => this.refresh_report(route_options),
+ 			() => this.add_chart_buttons_to_toolbar(true),
+ 			() => this.add_card_button_to_toolbar(true),
+-		]);
++		]).catch(() => {
++			if (this.route !== active_route || frappe.get_route_str() !== this.page_name) return;
++			clearInterval(this.interval);
++			this.hide_loading_screen();
++			this.page.clear_fields();
++			this.page.clear_actions();
++			this.page.set_title(this.page_title);
++			this.report_name = null;
++			this.toggle_message(true, __("This report could not be opened."));
++		});
+ 	}
+ 
+ 	set_related_reports_dropdown() {

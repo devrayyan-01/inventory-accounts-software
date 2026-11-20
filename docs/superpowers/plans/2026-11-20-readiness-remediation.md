@@ -1,0 +1,13 @@
+# Readiness remediation and retest
+
+The baseline is [53.9/100](../../evidence/production-readiness/report.html). Keep the same scoring rules and record the source/image for each retest. The owner requested 100% across applicable requirements and a new simulation after fixes. Use the existing synthetic site and five Docker services for local acceptance.
+
+- [x] **U08 subcase: Report load failure.** Exercise the pinned `QueryReport.load_report` chain with denied metadata and a previously visible report. Handle the rejection in that chain, keep the server's denial, and verify in a synthetic Accounts browser session. Confirm an allowed report still loads before and after a denial.
+- [x] **S12: Local request limiting.** Configure and verify a native site-level request budget on the synthetic site with normal business requests. Record user/IP limits and login feedback where supported. Calibrate production limits separately once expected traffic and hosting are available.
+- [ ] **F23/F24/S04-S06/S09/S10: Client profiles and approvals.** Continue the [access foundation](2026-11-16-phase-02-access-foundation.md) with the owner's hidden-cost default and explicit cost-access option. Prove denied access and allowed native workflows side by side before binding any real company user. Include report/export decisions and existing access revocation.
+- [ ] **S13/S15/S16: Defense and dependency evidence.** Address reviewed permission and file lifecycle gaps, document closed and open security checks, and verify pinned dependency provenance and current advisories. Keep ordinary role and authorization tests separate from unsupported security claims.
+- [ ] **F25-F34/D10-D12/U07/O04-O07: Local workflows and operations.** Cover the named cases in the baseline with synthetic workflow and reconciliation tests. Verify keyboard/mobile operation and restore/recovery with approved local resources. Keep external data and integrations pending until provided.
+- [ ] **P01-P07: Production evidence.** Repeat applicable checks once separate hosts, domains, business inputs, backup storage and accountant/pilot participants are available. Production deployment and financial sign-off require those real inputs.
+- [ ] Repeat the multi-user simulation on the final local image. Keep test records isolated, clean them up, and render a before/after report showing pass, fail, blocked and untested results.
+
+21 November checkpoint: report/tree recovery passed on the final local image, 18 browser checks, 110 Python and 47 JavaScript tests. Evidence is in [recovery checkpoint](../../evidence/production-readiness/recovery-checkpoint.md). S16 now records a required maintained Frappe update rather than remaining untested. Full review and final-profile simulation remain open.

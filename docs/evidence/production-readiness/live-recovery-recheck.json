@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "native_socket_permission_check_denies_guest": true,
+    "app_subscription_denies_guest": true,
+    "cross_site_session_replay_rejected": true,
+    "committed_customer_event_and_dashboard_read": true,
+    "doctype_only_event_payload": true,
+    "hidden_tab_defers_dashboard": true,
+    "visibility_restoration_refreshes": true,
+    "reconnect_reads_missed_change": true,
+    "native_list_live_update_preserves_filter": true,
+    "report_keeps_native_filters": true,
+    "tree_preserves_expanded_group_and_filters": true,
+    "tree_preserves_selection_highlight": true,
+    "tree_read_deferred_during_search": true,
+    "tree_catches_up_on_search_clear": true,
+    "tree_reload_clears_stale_search_and_updates": true,
+    "unsaved_form_is_preserved": true,
+    "committed_delete_emits_hint": true,
+    "no_browser_errors": true
+  },
+  "passed": true,
+  "image": "inventory-accounts@sha256:49ba605f79516ac9aa65e17b45ed88301d7ba33c1e7c5cc15f77de4cd31a6c7c",
+  "site": "acceptance.localhost",
+  "date": "2026-11-21",
+  "source": "working source based on 7baad46; no candidate injection"
+}

@@ -1,10 +1,10 @@
 {
-  "date": "20 November 2026",
+  "date": "21 November 2026",
   "title": "Multi-user application readiness",
   "subtitle": "Inventory + accounting · native Desk · local acceptance environment",
-  "summary": "Twelve synthetic users were created and authenticated. Browser agents and native transaction probes exercise the retained application. Workflow, permission and deployment gaps prevent production release; this report distinguishes observations from complete requirements.",
-  "image": "inventory-accounts@sha256:0dec2fc1d675438e5d0adfad5a9f32e565970b20fcbc08688658f948b4525ce1",
-  "source": "a2ce3fb748eadd4b37aaa6ebabb456b9df9d3758 plus test/report working changes",
+  "summary": "Twelve-user baseline and targeted local retests are retained. Report recovery and 18 live-view checks pass on the current image; native request limits are configured and checked. Client profiles, a required vendor update, remaining workflows and production evidence still prevent release.",
+  "image": "inventory-accounts@sha256:0dec2fc1d675438e5d0adfad5a9f32e565970b20fcbc08688658f948b4525ce1; rate/report and 12-user HTTP retests on inventory-accounts@sha256:db6542d22bc80b0d9a303d89956352328bd611da69ec0e8b1c3d221fc59fbb31; final report/live-view recovery retests on inventory-accounts@sha256:49ba605f79516ac9aa65e17b45ed88301d7ba33c1e7c5cc15f77de4cd31a6c7c",
+  "source": "7baad46 plus report/tree recovery and acceptance changes; build patch and exact image retained in the recovery evidence",
   "users": {
     "created": 12,
     "login_tested": 12,
@@ -556,9 +556,9 @@
       "category": "Security & permissions",
       "area": "Security & permissions",
       "action": "Login throttling and application rate limiting",
-      "status": "fail",
-      "observed": "A/B/Demo have no site rate_limit configuration. Login attempts are separately configured at 10 with 60-second retry interval; actual threshold/load behavior remains untested.",
-      "evidence": "docs/evidence/production-readiness/security-configuration.json",
+      "status": "pass",
+      "observed": "Configured native per-site request budgets on Company A, Company B, Demo and Acceptance. All four returned HTTP 200 with limit and reset headers. The native limiter rejected an exceeded budget with 429 and permitted a new window in a fake-clock check. Native login cooldown also passed with synthetic counters.",
+      "evidence": "rate-controls-recheck.json",
       "role": "Guest / staff",
       "expected": "The described requirement works correctly within the stated scope.",
       "weight": 1
@@ -604,9 +604,12 @@
       "category": "Security & permissions",
       "area": "Security & permissions",
       "action": "Dependency advisories and supply-chain provenance",
-      "status": "untested",
-      "observed": "Pinned source/build configuration reviewed; complete advisory scan and signed-artifact provenance are not verified.",
-      "evidence": "Security audit run-2",
+      "status": "fail",
+      "observed": "Pinned Frappe 16.56.0 is in the affected range of GHSA-vwqr-4mjv-ffrm (official advisory checked 21 November). Vendor requires upgrade to 16.60.1 or later; this checkpoint does not include that upgrade or a complete dependency scan.",
+      "evidence": [
+        "vendor-update-required.md",
+        "https://github.com/frappe/frappe/security/advisories/GHSA-vwqr-4mjv-ffrm"
+      ],
       "role": "Operator",
       "expected": "The described requirement works correctly within the stated scope.",
       "weight": 1
@@ -618,7 +621,10 @@
       "action": "Double-entry balance",
       "status": "pass",
       "observed": "Baseline Trial Balance debits and credits both 30,500; native postings balanced.",
-      "evidence": "docs/evidence/phase-01-native-flow.md",
+      "evidence": [
+        "docs/evidence/phase-01-native-flow.md",
+        "live-recovery-recheck.json"
+      ],
       "role": "Operator / Administrator",
       "expected": "The described requirement works correctly within the stated scope.",
       "weight": 1
@@ -630,7 +636,10 @@
       "action": "Inventory/financial reconciliation",
       "status": "pass",
       "observed": "70 units valued 7,000; AR 2,500; AP 6,000; bank 18,000; profit 1,500 in the synthetic baseline.",
-      "evidence": "docs/evidence/phase-01-native-flow.md",
+      "evidence": [
+        "docs/evidence/phase-01-native-flow.md",
+        "live-recovery-recheck.json"
+      ],
       "role": "Operator / Administrator",
       "expected": "The described requirement works correctly within the stated scope.",
       "weight": 1
@@ -642,7 +651,10 @@
       "action": "Actual transaction live refresh",
       "status": "pass",
       "observed": "Payment draft leaves 2,500; submit updates another browser to 2,493; cancel restores 2,500.",
-      "evidence": "docs/evidence/local-readiness-2026-11-20.md",
+      "evidence": [
+        "docs/evidence/local-readiness-2026-11-20.md",
+        "live-recovery-recheck.json"
+      ],
       "role": "Operator / Administrator",
       "expected": "The described requirement works correctly within the stated scope.",
       "weight": 1
@@ -654,7 +666,10 @@
       "action": "List/report/tree/dashboard refresh",
       "status": "pass",
       "observed": "Committed Customer change and retained list/report filters and account-tree state verified.",
-      "evidence": "docs/evidence/local-readiness-2026-11-20.md",
+      "evidence": [
+        "docs/evidence/local-readiness-2026-11-20.md",
+        "live-recovery-recheck.json"
+      ],
       "role": "Operator / Administrator",
       "expected": "The described requirement works correctly within the stated scope.",
       "weight": 1
@@ -666,7 +681,10 @@
       "action": "Reconnect and hidden-tab recovery",
       "status": "pass",
       "observed": "Catch-up after disconnect/visibility change passed.",
-      "evidence": "docs/evidence/local-readiness-2026-11-20.md",
+      "evidence": [
+        "docs/evidence/local-readiness-2026-11-20.md",
+        "live-recovery-recheck.json"
+      ],
       "role": "Operator / Administrator",
       "expected": "The described requirement works correctly within the stated scope.",
       "weight": 1
@@ -678,7 +696,10 @@
       "action": "Unsaved edits survive refresh",
       "status": "pass",
       "observed": "Dirty form preserved while read views updated.",
-      "evidence": "docs/evidence/local-readiness-2026-11-20.md",
+      "evidence": [
+        "docs/evidence/local-readiness-2026-11-20.md",
+        "live-recovery-recheck.json"
+      ],
       "role": "Operator / Administrator",
       "expected": "The described requirement works correctly within the stated scope.",
       "weight": 1
@@ -845,10 +866,11 @@
       "area": "Usability",
       "action": "Final client profile navigation",
       "status": "fail",
-      "observed": "The Accounts Stock Ledger recheck correctly returned HTTP 403 and showed a permission message. The native report loader also raised an unhandled promise rejection. A separate Accounts recheck opened, edited and removed a saved Payment Entry draft. Staff usability remains failed.",
+      "observed": "Denied report and revisit retain the server denial, hide old report content and raise no browser exception. Accounts opened General Ledger HTTP 200 before and after both expected 403 responses. Final client-profile permissions and navigation remain incomplete.",
       "evidence": [
         "accounts-admin.json",
         "denied-report-recheck.json",
+        "report-denial-recovered.json",
         "payment-form-recheck.json"
       ],
       "role": "Operator / Administrator",
