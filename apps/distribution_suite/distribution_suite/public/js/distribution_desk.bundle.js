@@ -6,6 +6,11 @@ import { accentTokens, brandFilter, chartPalette } from './theme_colour.mjs';
 	const colours = { savtech: 'Savtech', orange: 'Orange', pink: "Rose", violet: "Violet", blue: "Ocean", teal: "Teal", amber: "Amber", slate: "Slate" };
 	const company_colour = frappe.boot?.distribution_default_colour;
 	const colour_key = "distribution-colour:" + (frappe.session?.user || "guest") + (company_colour ? ':' + company_colour : '');
+	const chart_colour_key = "distribution-chart-colours:" + (frappe.session?.user || "guest") + (company_colour ? ':' + company_colour : '');
+	let chart_colour_mode = 'theme';
+	try { chart_colour_mode = localStorage.getItem(chart_colour_key) === 'random' ? 'random' : 'theme'; } catch (_) { /* Default chart colours. */ }
+	document.body.dataset.distributionChartMode = chart_colour_mode;
+	function refresh_chart_colours() { window.dispatchEvent(new Event('distribution-chart-appearance')); }
 	let selected_colour = 'pink';
 	let colour_loaded = false;
 	let $colour_content;
@@ -17,7 +22,10 @@ import { accentTokens, brandFilter, chartPalette } from './theme_colour.mjs';
 			if (tokens) document.body.style.setProperty('--distribution-' + name, tokens[key]);
 			else document.body.style.removeProperty('--distribution-' + name);
 		}
-		document.body.style.setProperty('--distribution-brand-filter', selected_colour === 'savtech' ? 'none' : brandFilter(getComputedStyle(document.body).getPropertyValue('--distribution-accent').trim(), selected_colour === 'slate'));
+		const styles = getComputedStyle(document.body);
+		document.documentElement.style.setProperty('--scroll-grip-colour', styles.getPropertyValue('--distribution-accent-ink').trim());
+		document.body.style.setProperty('--distribution-brand-filter', selected_colour === 'savtech' ? 'none' : brandFilter(styles.getPropertyValue('--distribution-accent').trim(), selected_colour === 'slate'));
+		refresh_chart_colours();
 	}
 	new MutationObserver(() => { if (colour_loaded) apply_colour(selected_colour); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 	function colour_content() {
@@ -42,6 +50,19 @@ import { accentTokens, brandFilter, chartPalette } from './theme_colour.mjs';
 				}).appendTo($choices);
 		}
 		$content.append($choices);
+		$('<h5></h5>').text(__('Chart colours')).appendTo($content);
+		const $chartChoices = $('<div class="distribution-chart-colour-choices" role="group"></div>').attr('aria-label', __('Chart colours')).appendTo($content);
+		for (const [value, label] of [['random','Random colours'],['theme','Match theme']]) {
+			$('<button type="button" class="btn btn-default distribution-chart-colour-choice"></button>')
+				.text(__(label)).attr({'data-chart-mode':value,'aria-pressed':String(chart_colour_mode === value)})
+				.on('click', () => {
+					chart_colour_mode = value;
+					document.body.dataset.distributionChartMode = value;
+					try { localStorage.setItem(chart_colour_key, value); } catch (_) { /* Session choice still works. */ }
+					$chartChoices.find('button').each((_, el) => el.setAttribute('aria-pressed', String(el.dataset.chartMode === value)));
+					refresh_chart_colours();
+				}).appendTo($chartChoices);
+		}
 		$('<label for="distribution-custom-colour"></label>').text(__('Custom colour')).appendTo($content);
 		const $hex = $('<input id="distribution-custom-colour" class="form-control" type="text" spellcheck="false" maxlength="7" placeholder="#2563eb">')
 			.val(getComputedStyle(document.body).getPropertyValue('--distribution-accent').trim()).appendTo($content);

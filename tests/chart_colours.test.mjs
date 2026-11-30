@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chartColours, palette } from '../apps/distribution_suite/distribution_suite/public/js/chart_colours.mjs';
+import { chartColours, palette, themePalette } from '../apps/distribution_suite/distribution_suite/public/js/chart_colours.mjs';
+import * as colourModule from '../apps/distribution_suite/distribution_suite/public/js/chart_colours.mjs';
+import { contrast } from '../apps/distribution_suite/distribution_suite/public/js/theme_colour.mjs';
 import { decorateChartAppearance } from '../apps/distribution_suite/distribution_suite/public/js/chart_appearance.mjs';
+import * as appearanceModule from '../apps/distribution_suite/distribution_suite/public/js/chart_appearance.mjs';
 
 test('financial series have distinct stable meanings without changing data', () => {
   const options = { type:'bar', data:{datasets:[{name:'Income',values:[100]},{name:'Expense',values:[40]},{name:'Net Profit/Loss',values:[60]}]} };
@@ -100,4 +103,78 @@ test('explicit colours and heatmaps survive, default categories get the new pale
   assert.deepEqual(chartColours({type:'donut',colors:['#123456'],data:{labels:['0-30']}}), ['#123456']);
   assert.equal(chartColours({type:'heatmap'}), undefined);
   assert.deepEqual(chartColours({type:'pie',data:{labels:['A','B','C']}}),palette.slice(0,3));
+});
+
+test('theme palette follows the chosen accent while keeping multiple series distinct and profit semantic', () => {
+  const options = {type:'bar',data:{datasets:[{name:'Sales'},{name:'Expenses'},{name:'Purchases'},{name:'Profit'}]}};
+  const violet = chartColours(options, value => value, {mode:'theme', accent:'#6022d4', dark:false});
+  const orange = chartColours(options, value => value, {mode:'theme', accent:'#9a3412', dark:false});
+  assert.equal(new Set(violet.slice(0,3)).size,3);
+  assert.notDeepEqual(violet.slice(0,3),orange.slice(0,3));
+  assert.equal(violet[3],'#22c55e');
+  assert.deepEqual(chartColours({...options,colors:['#123456']},value => value,{mode:'theme',accent:'#6022d4'}),['#123456']);
+});
+
+test('random colours shuffle once per chart while semantic profit and ageing remain fixed', () => {
+  const shuffled = colourModule.shuffledPalette?.(() => 0);
+  assert.deepEqual(shuffled, [...palette.slice(1),palette[0]]);
+  const data = {datasets:[{name:'Sales',values:[4]},{name:'Expense',values:[2]},{name:'Profit',values:[1]}]};
+  const options = {type:'bar',data};
+  const appearance = {mode:'random',randomPalette:shuffled};
+  assert.deepEqual(chartColours(options,value => value,appearance),[shuffled[0],shuffled[2],'#22c55e']);
+  assert.deepEqual(chartColours(options,value => value,appearance),[shuffled[0],shuffled[2],'#22c55e']);
+  assert.deepEqual(chartColours({type:'donut',data:{labels:['0-30','121-Above']}},value => value,appearance),['#2563eb','#ef4444']);
+});
+
+test('theme palette keeps chart marks readable against both chart surfaces', () => {
+  for (const [accent,dark,surface] of [['#f5ce8c',false,'#ffffff'],['#cebfff',true,'#19161f']]) {
+    assert.ok(themePalette(accent,dark).every(colour => contrast(colour,surface) >= 4.5));
+  }
+});
+
+test('chart gradients refresh on native redraw and appearance change without replacing native data', () => {
+  const node = tagName => ({tagName,attributes:{},children:[],style:{},setAttribute(name,value){this.attributes[name]=value;},appendChild(child){this.children.push(child);child.parentNode=this;}});
+  const defs = node('defs');
+  defs.ownerDocument = {createElementNS(_namespace, tagName){return node(tagName);}};
+  const marks = [node('rect'),node('rect')];
+  const data = {datasets:[{name:'Sales',values:[2,4]},{name:'Purchases',values:[3,5]}]};
+  let renders = 0;
+  const chart = {data,svgDefs:defs,colors:['#2563eb','#8b5cf6'],config:{showLegend:1},tip:{colors:[]},
+    dataByIndex:{0:{values:[{color:'#2563eb'},{color:'#8b5cf6'}]}},legendRenders:0,renderLegend(){this.legendRenders++;},
+    components:new Map([['barGraph-0',{store:[marks[0]]}],['barGraph-1',{store:[marks[1]]}]]),updateNav(){renders++;}};
+  let appearance = {mode:'theme',accent:'#6022d4',dark:false};
+  decorateChartAppearance(chart,{type:'bar',data},value => value,() => appearance);
+  assert.equal(defs.children.length,2);
+  assert.match(marks[0].style.fill,/^url\(#distribution-chart-/);
+  assert.notEqual(marks[0].style.fill,marks[1].style.fill);
+  const previous = defs.children[0].children[0].attributes['stop-color'];
+  appearance = {mode:'theme',accent:'#9a3412',dark:false};
+  appearanceModule.refreshChartAppearances?.();
+  assert.notEqual(defs.children[0].children[0].attributes['stop-color'],previous);
+  assert.deepEqual(chart.colors,chartColours({type:'bar',data},value => value,appearance));
+  assert.deepEqual(chart.tip.colors,chart.colors);
+  assert.deepEqual(chart.dataByIndex[0].values.map(value => value.color),chart.colors);
+  assert.ok(chart.legendRenders >= 2);
+  chart.updateNav();
+  assert.equal(renders,1);
+  assert.equal(defs.children.length,2);
+  assert.equal(chart.data,data);
+  appearance = {mode:'random',accent:'#9a3412',dark:false};
+  appearanceModule.refreshChartAppearances?.();
+  assert.equal(defs.children.length,2);
+  assert.match(marks[0].style.fill,/^url\(#distribution-chart-/);
+});
+
+test('donut segments keep their gradient stroke after native hover reset', () => {
+  const node = tagName => ({tagName,attributes:{},children:[],style:{},setAttribute(name,value){this.attributes[name]=value;},appendChild(child){this.children.push(child);child.parentNode=this;}});
+  const defs = node('defs');
+  defs.ownerDocument = {createElementNS(_namespace, tagName){return node(tagName);}};
+  const slices = [node('path'),node('path')];
+  const data = {labels:['A','B'],datasets:[{values:[1,2]}]};
+  const chart = {data,svgDefs:defs,components:new Map([['donutSlices',{store:slices}]]),updateNav(){},resetHover(path,color){path.style.stroke=color;}};
+  decorateChartAppearance(chart,{type:'donut',data},value => value,() => ({mode:'theme',accent:'#6022d4',dark:false}));
+  assert.match(slices[0].style.stroke,/^url\(#distribution-chart-/);
+  assert.equal(slices[0].style.fill,undefined);
+  chart.resetHover(slices[0],'#6022d4');
+  assert.match(slices[0].style.stroke,/^url\(#distribution-chart-/);
 });

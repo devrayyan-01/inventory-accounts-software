@@ -1,0 +1,50 @@
+:root {
+  --scroll-grip-colour: var(--accent-ink, #b80068);
+}
+
+html, body, body * {
+  scrollbar-width: thin !important;
+  scrollbar-color: transparent transparent !important;
+}
+html:hover, body:hover, body *:hover {
+  scrollbar-color: var(--scroll-grip-colour) transparent !important;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  /* Standard scrollbar colours take precedence over Chromium's thumb painting. */
+  html, body, body * {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+  html:hover, body:hover, body *:hover {
+    scrollbar-color: auto !important;
+  }
+  *::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-button { display: none; }
+  *::-webkit-scrollbar-track, *::-webkit-scrollbar-corner { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    border: 0 !important;
+    background: transparent !important;
+  }
+  /* Keep the native drag target and paint a compact grip inside it. */
+  *:hover::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--scroll-grip-colour), var(--scroll-grip-colour)) center / 4px 32px no-repeat !important;
+  }
+  *:hover::-webkit-scrollbar-thumb:horizontal {
+    background-size: 32px 4px !important;
+  }
+}
+
+@media (hover: none), (forced-colors: active) {
+  html, body, body * {
+    scrollbar-width: thin !important;
+    scrollbar-color: auto !important;
+  }
+  *::-webkit-scrollbar-thumb, *:hover::-webkit-scrollbar-thumb {
+    background: ButtonText !important;
+  }
+}

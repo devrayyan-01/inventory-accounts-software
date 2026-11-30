@@ -1,0 +1,10 @@
+{% set brand = get_company_splash_brand() %}
+<div class="centered splash" role="status"
+	style="display:flex;flex-direction:column;align-items:center;gap:10px;width:min(86vw,28rem);text-align:center;">
+	{% if brand.logo %}
+	<img src="{{ brand.logo | e }}" alt="" width="144" height="72"
+		style="object-fit:contain;margin-bottom:4px;">
+	{% endif %}
+	<strong style="font-size:1.125rem;">{{ brand.name | safe }}</strong>
+	<span style="color:var(--text-muted,inherit);">{{ _("Loading workspace…") }}</span>
+</div>

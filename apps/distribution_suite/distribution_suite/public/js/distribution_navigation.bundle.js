@@ -79,6 +79,13 @@
 		const owner = frappe.boot.entity_module[this.entity_from_route(route)];
 		return owner || original_shell.call(this, route);
 	};
+	function set_section_links_expanded(sidebar, expanded) {
+		const $header = sidebar.$sidebar.find(".sidebar-header");
+		$header.removeAttr("aria-haspopup").attr({"role": "button", "tabindex": "0", "aria-expanded": String(expanded)})
+			.find(".drop-icon").attr("aria-label", __(expanded ? "Collapse links" : "Expand links"))
+			.find("svg").css("transform", expanded ? "rotate(180deg)" : "");
+		sidebar.$sidebar.find(".body-sidebar-top").toggle(expanded).attr("aria-hidden", String(!expanded));
+	}
 	frappe.ui.Sidebar.prototype.open_dock_entry = function (entry) {
 		if (!entry?.module || !frappe.boot.module_sidebars[entry.module]) return original_open.call(this, entry);
 		if (entry.module === "Distribution Dashboard") {
@@ -97,6 +104,7 @@
 			this.select_shell(entry.module);
 			this.open();
 			this.refresh_dock();
+			set_section_links_expanded(this, true);
 			this.$sidebar.find(".sidebar-items a:visible").first().trigger("focus");
 		}
 		update_expanded();
@@ -157,6 +165,21 @@
 		if (!sidebar.dock?.$dock || document.body.classList.contains("distribution-simple")) return;
 		$(document).off(".sidebar-click-away");
 		document.body.classList.add("distribution-simple");
+		document.addEventListener("click", event => {
+			const header = event.target.closest?.(".body-sidebar .sidebar-header");
+			if (!header || !sidebar.sidebar_expanded || !sidebar.distribution_menu_shell) return;
+			event.preventDefault();
+			event.stopImmediatePropagation();
+			set_section_links_expanded(sidebar, !sidebar.$sidebar.find(".body-sidebar-top").is(":visible"));
+		}, true);
+		document.addEventListener("keydown", event => {
+			if (sidebar.sidebar_expanded && sidebar.distribution_menu_shell &&
+				event.target.matches?.(".body-sidebar .sidebar-header") && ["Enter", " "].includes(event.key)) {
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				set_section_links_expanded(sidebar, !sidebar.$sidebar.find(".body-sidebar-top").is(":visible"));
+			}
+		}, true);
 		sidebar.dock?.set_pinned(true);
 		sidebar.close();
 		const $toggle = $('<button type="button" class="dock-item distribution-rail-toggle"></button>')

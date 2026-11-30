@@ -1,20 +1,47 @@
 """Check the local launcher and theme controls in the host's Edge browser."""
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 URL = "http://localhost:8090/"
+LOGO_ROUTE = "/api/method/distribution_suite.company_branding.company_logo"
 
 
 def check_directory(page):
-    expect(page.get_by_role("heading", name="Choose your company")).to_be_visible()
+    expect(page.locator('link[href="/scroll-grips.css"]')).to_have_count(1)
+    heading = page.get_by_role("heading", name="Choose your company")
+    expect(heading).to_be_visible()
+    brand = page.locator(".product-brand").bounding_box()
+    title = heading.bounding_box()
+    assert brand and title and abs(brand["x"] - title["x"]) <= 1
     for name, host in (("Savtech", "company-a.localhost"), ("Company B", "company-b.localhost")):
         card = page.get_by_role("link", name=name)
         expect(card).to_be_visible()
         expect(card).to_have_attribute("href", f"http://{host}:8090/login")
+        logo = page.request.get(f"http://{host}:8090{LOGO_ROUTE}", max_redirects=0)
+        if logo.status == 302:
+            expect(card.locator(".company-mark img")).to_be_visible()
+        else:
+            assert logo.status == 204
+            expect(card.locator(".company-mark img")).to_have_count(0)
     expect(page.get_by_role("link", name="New Company")).to_have_attribute("href", "http://127.0.0.1:8092/")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+
+
+def check_loading_markup(page, host):
+    response = page.request.get(f"http://{host}:8090/login")
+    assert "/assets/distribution_suite/css/scroll_grips.css" in response.text()
+    _, start, markup = response.text().partition('class="centered splash"')
+    assert start, f"Missing loading screen in {host} login"
+    splash = markup.split("</div>", 1)[0]
+    assert "Loading workspace" in splash and "erpnext-logo" not in splash
+    logo = page.request.get(f"http://{host}:8090{LOGO_ROUTE}", max_redirects=0)
+    if logo.status == 302:
+        assert urlsplit(logo.headers["location"]).path in splash
+    else:
+        assert logo.status == 204 and "<img" not in splash
 
 
 def check_desktop(context):
@@ -91,6 +118,8 @@ def check_desktop(context):
     page.get_by_role("link", name="Company B").click()
     page.wait_for_url("http://company-b.localhost:8090/login")
     expect(page.locator("#login_email")).to_be_visible()
+    for host in ("company-a.localhost", "company-b.localhost"):
+        check_loading_markup(page, host)
     assert not errors, errors
 
 

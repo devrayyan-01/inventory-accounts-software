@@ -4,6 +4,8 @@ Open [the launcher](http://localhost:8090/), choose a company, then sign in with
 
 Hover over or select the handle at the top of the launcher. **Theme** switches between Light, Dark and Automatic. **Colours** opens the presets and the inline custom picker. The launcher saves these preferences in the current browser.
 
+The company card and startup screen read the site's saved Company Logo. A logo used before sign-in must be a public site file. When a company has no public logo, its name provides the identity.
+
 ## Create a company
 
 1. Choose **New Company** from the launcher on the host computer. The linked form uses a separate operator sign-in. The username is `operator`. The local service creates its password in `.local/launcher-admin/operator_password` on first start.

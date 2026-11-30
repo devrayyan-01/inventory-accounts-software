@@ -670,6 +670,9 @@ body.distribution-desk[data-distribution-colour="slate"] { --distribution-accent
 [data-theme="dark"] body.distribution-desk[data-distribution-colour="amber"] { --distribution-accent: #f5bd62; --distribution-accent-ink: #f5ce8c; --distribution-accent-soft: #3b2c19; --distribution-on-accent: #0e0c12; }
 [data-theme="dark"] body.distribution-desk[data-distribution-colour="slate"] { --distribution-accent: #b7c5d9; --distribution-accent-ink: #d2dcec; --distribution-accent-soft: #28303d; --distribution-on-accent: #0e0c12; }
 body.distribution-desk .distribution-colour-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px 0; }
+body.distribution-desk .distribution-chart-colour-choices { display: flex; gap: 6px; padding: 4px 0 12px; }
+body.distribution-desk .distribution-chart-colour-choice { flex: 1; border-radius: 10px; }
+body.distribution-desk .distribution-chart-colour-choice[aria-pressed="true"] { background: var(--distribution-accent-soft); color: var(--distribution-accent-ink); outline: 2px solid var(--distribution-accent-ink); }
 body.distribution-desk .distribution-colour-choice { display: flex; align-items: center; gap: 10px; border-radius: 14px; min-height: 56px; padding: 12px; }
 body.distribution-desk .distribution-colour-choice[aria-pressed="true"] { outline: 2px solid var(--distribution-accent-ink); background: var(--distribution-accent-soft); color: var(--distribution-accent-ink); }
 body.distribution-desk .distribution-colour-dot { width: 20px; height: 20px; border-radius: 50%; background: #e6007e; flex-shrink: 0; }
@@ -739,24 +742,6 @@ body.distribution-desk .distribution-colour-popover input[aria-invalid="true"] {
 @media (max-width: 600px) { body.distribution-desk .distribution-colour-choices { grid-template-columns: repeat(2, 1fr); } }
 
 /* Shared finishing across native lists, menus, dialogs, reports and account trees. */
-/* Reveal handles on hover without changing native scrolling or the available width. */
-html:has(body.distribution-desk), body.distribution-desk, body.distribution-desk * {
-	scrollbar-width: thin !important; scrollbar-color: transparent transparent !important;
-}
-html:has(body.distribution-desk):hover, body.distribution-desk:hover, body.distribution-desk *:hover {
-	scrollbar-color: var(--distribution-accent-ink, #c9006e) transparent !important;
-}
-html:has(body.distribution-desk)::-webkit-scrollbar,
-body.distribution-desk::-webkit-scrollbar,
-body.distribution-desk ::-webkit-scrollbar { display: block !important; width: 6px; height: 6px; }
-html:has(body.distribution-desk)::-webkit-scrollbar-thumb,
-body.distribution-desk::-webkit-scrollbar-thumb,
-body.distribution-desk ::-webkit-scrollbar-thumb { background: transparent !important; border-radius: 8px; }
-html:has(body.distribution-desk):hover::-webkit-scrollbar-thumb,
-body.distribution-desk:hover::-webkit-scrollbar-thumb,
-body.distribution-desk *:hover::-webkit-scrollbar-thumb { background: var(--distribution-accent-ink, #c9006e) !important; }
-body.distribution-desk ::-webkit-scrollbar-track { background: transparent; }
-body.distribution-desk ::-webkit-scrollbar-button { display: none; }
 body.distribution-desk .modal-content, body.distribution-desk .es-dropdown,
 body.distribution-desk .awesomplete > ul { border-radius: 18px; border-color: var(--distribution-border); }
 body.distribution-desk .modal-header { padding: 20px 24px; }

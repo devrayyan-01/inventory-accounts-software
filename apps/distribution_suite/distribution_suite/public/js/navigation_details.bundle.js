@@ -1,4 +1,4 @@
-import { chartColours, palette } from './chart_colours.mjs';
+import { chartColours, palette, shuffledPalette } from './chart_colours.mjs';
 import { productTagHues, tagHue } from './product_tags.mjs';
 import { decorateChartAppearance } from './chart_appearance.mjs';
 import './comment_controls.js';
@@ -57,11 +57,19 @@ import './comment_controls.js';
     return makeItem.call(this, entry)?.attr('data-distribution-module', entry.module || '');
   };
   frappe.utils.get_chart_palette = () => [...palette];
+  const chartAppearance = randomPalette => ({
+    mode: document.body.dataset.distributionChartMode || 'theme',
+    accent: getComputedStyle(document.body).getPropertyValue('--distribution-accent-ink').trim(),
+    dark: document.documentElement.dataset.theme === 'dark',
+    randomPalette,
+  });
   const Chart = frappe.Chart;
   if (Chart) frappe.Chart = class extends Chart {
     constructor(parent, options) {
-      const chart = super(parent, {...options, colors:chartColours(options, __)});
-      decorateChartAppearance(chart, options, __);
+      const randomPalette = shuffledPalette();
+      const appearance = () => chartAppearance(randomPalette);
+      const chart = super(parent, {...options, colors:chartColours(options, __, appearance())});
+      decorateChartAppearance(chart, options, __, appearance);
       return chart;
     }
   };

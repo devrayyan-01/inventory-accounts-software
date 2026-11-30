@@ -6,32 +6,6 @@ body.distribution-desk .frappe-chart :is(.dataset-bars .bar, .dataset-line .line
 html[data-theme="dark"] body.distribution-desk .frappe-chart :is(.dataset-bars .bar, .dataset-line .line-graph-path, .dataset-line circle, .donut-path, .pie-path, .percentage-bar) {
   filter: drop-shadow(0 1px 3px rgb(148 163 255 / 25%));
 }
-/* Inset the painted grip without shrinking the native drag target. */
-@supports selector(::-webkit-scrollbar) {
-  html:has(body.distribution-desk), body.distribution-desk, body.distribution-desk * {
-    scrollbar-width: auto !important;
-    scrollbar-color: auto !important;
-  }
-  html:has(body.distribution-desk)::-webkit-scrollbar-thumb,
-  body.distribution-desk::-webkit-scrollbar-thumb,
-  body.distribution-desk ::-webkit-scrollbar-thumb,
-  html:has(body.distribution-desk):hover::-webkit-scrollbar-thumb,
-  body.distribution-desk:hover::-webkit-scrollbar-thumb,
-  body.distribution-desk *:hover::-webkit-scrollbar-thumb {
-    border-block: 12px solid transparent;
-    border-inline: 0;
-    border-radius: 16px;
-    background-clip: content-box !important;
-    min-height: 40px;
-  }
-  html:has(body.distribution-desk)::-webkit-scrollbar-thumb:horizontal,
-  body.distribution-desk::-webkit-scrollbar-thumb:horizontal,
-  body.distribution-desk ::-webkit-scrollbar-thumb:horizontal {
-    border-block: 0;
-    border-inline: 12px solid transparent;
-    min-width: 40px;
-  }
-}
 body.distribution-simple .dock .dock-utilities:not(:empty) {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--distribution-border);

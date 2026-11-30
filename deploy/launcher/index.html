@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Choose your company | ERP System</title>
   <link rel="stylesheet" href="/launcher.css">
+  <link rel="stylesheet" href="/scroll-grips.css">
   <script src="/launcher.js" defer></script>
   <script src="/launcher-theme.js" type="module"></script>
 </head>
@@ -47,10 +48,12 @@
       </div>
     </div>
   </div>
-  <header><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6l8-4 8 4v15M4 9h16M9 13h2m4 0h2m-8 4h2m4 0h2M9 21v-4h6v4"/></svg></span><span>ERP System</span></header>
   <main>
-    <h1>Choose your company</h1>
-    <p>Open your workspace and sign in with your company account.</p>
+    <header class="launcher-heading">
+      <div class="product-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6l8-4 8 4v15M4 9h16M9 13h2m4 0h2m-8 4h2m4 0h2M9 21v-4h6v4"/></svg></span><span>ERP System</span></div>
+      <h1>Choose your company</h1>
+      <p>Sign in with your company account.</p>
+    </header>
     <nav id="companies" aria-label="Companies" aria-live="polite">
       <p>Loading companies…</p>
     </nav>

@@ -8,6 +8,7 @@ app_license = "gpl-3.0"
 extend_bootinfo = "distribution_suite.branding.extend_bootinfo"
 after_install = "distribution_suite.branding.apply_terminology_metadata"
 after_migrate = "distribution_suite.branding.apply_terminology_metadata"
+jinja = {"methods": ["distribution_suite.company_branding.get_company_splash_brand"]}
 
 # Apps
 # ------------------
@@ -38,8 +39,9 @@ after_migrate = "distribution_suite.branding.apply_terminology_metadata"
 # ------------------
 
 # include js, css files in header of desk.html
-app_include_css = ["distribution_desk.bundle.css", "navigation_details.bundle.css"]
-web_include_css = "/assets/distribution_suite/css/login.css"
+_scroll_grips_css = "/assets/distribution_suite/css/scroll_grips.css"
+app_include_css = ["distribution_desk.bundle.css", "navigation_details.bundle.css", _scroll_grips_css]
+web_include_css = ["/assets/distribution_suite/css/login.css", _scroll_grips_css]
 app_include_js = ["direct_entry.bundle.js", "distribution_desk.bundle.js", "distribution_navigation.bundle.js", "simple_reports.bundle.js", "distribution_realtime.bundle.js", "navigation_details.bundle.js"]
 doc_events = {"*": {event: "distribution_suite.realtime.notify_data_changed" for event in (
     "on_update", "on_cancel", "on_update_after_submit", "on_change", "after_delete",
