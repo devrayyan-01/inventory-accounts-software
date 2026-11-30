@@ -32,10 +32,10 @@ html:hover, body:hover, body *:hover {
   }
   /* Keep the native drag target and paint a compact grip inside it. */
   *:hover::-webkit-scrollbar-thumb {
-    background: linear-gradient(var(--scroll-grip-colour), var(--scroll-grip-colour)) center / 4px 32px no-repeat !important;
+    background: linear-gradient(var(--scroll-grip-colour), var(--scroll-grip-colour)) center / 4px 44px no-repeat !important;
   }
   *:hover::-webkit-scrollbar-thumb:horizontal {
-    background-size: 32px 4px !important;
+    background-size: 44px 4px !important;
   }
 }
 

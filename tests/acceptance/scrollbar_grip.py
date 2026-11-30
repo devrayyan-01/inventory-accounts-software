@@ -30,7 +30,7 @@ with sync_playwright() as playwright:
     })""")
     assert hovered["native"] == "auto", hovered
     assert "linear-gradient" in hovered["background"], hovered
-    assert hovered["vertical"] == "4px 32px", hovered
+    assert hovered["vertical"] == "4px 44px", hovered
     box = scroller.bounding_box()
     page.mouse.move(box["x"] + 20, box["y"] + box["height"] - 3)
     page.mouse.down()

@@ -58,7 +58,7 @@ with sync_playwright() as playwright:
         }""")
         vertical = page.locator('[data-scroll-grip-check="true"]')
         vertical.hover()
-        assert vertical.evaluate("el => getComputedStyle(el, '::-webkit-scrollbar-thumb').backgroundSize") == "4px 32px"
+        assert vertical.evaluate("el => getComputedStyle(el, '::-webkit-scrollbar-thumb').backgroundSize") == "4px 44px"
         assert vertical.evaluate("el => getComputedStyle(el).scrollbarColor") == "auto"
         assert vertical.evaluate("(el) => { el.scrollTo({top:200, behavior:'instant'}); return el.scrollTop; }") > 0
         print("Dashboard vertical scrollbar uses the same short grip and current theme accent.", flush=True)
