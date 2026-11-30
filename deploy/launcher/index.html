@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Choose your company | ERP System</title>
+  <link rel="stylesheet" href="/launcher.css">
+  <script src="/launcher.js" defer></script>
+</head>
+<body>
+  <header>ERP System</header>
+  <main>
+    <h1>Choose your company</h1>
+    <p>Open your workspace and sign in with your company account.</p>
+    <nav id="companies" aria-label="Companies" aria-live="polite">
+      <p>Loading companies…</p>
+    </nav>
+    <a class="new-company" href="http://127.0.0.1:8092/">
+      <span class="company-mark secondary" aria-hidden="true">+</span>
+      <span><strong>New Company</strong><small>Operator access required</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+    <p class="note">Each company has its own sign-in, records and permissions.</p>
+  </main>
+</body>
+</html>

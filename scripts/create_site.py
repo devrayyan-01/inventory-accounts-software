@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import subprocess
 import sys
@@ -33,9 +34,13 @@ payload = json.load(sys.stdin)
 os.chdir('/home/frappe/frappe-bench/sites')
 from frappe.commands.site import new_site
 
+apps = ['--install-app', 'erpnext']
+if payload.get('distribution_suite'):
+    apps += ['--install-app', 'distribution_suite']
+
 new_site.main(
     args=[payload['site'], '--db-host', 'db', '--db-port', '3306',
-          '--mariadb-user-host-login-scope', '%', '--install-app', 'erpnext'],
+          '--mariadb-user-host-login-scope', '%', *apps],
     default_map={'db_root_password': payload['db_root_password'],
                  'admin_password': payload['admin_password']},
     standalone_mode=False,
@@ -46,6 +51,20 @@ new_site.main(
 def create_site(root: Path, environment: str, site: str) -> int:
     if site not in ALLOWED_SITES.get(environment, ()):
         raise ValueError("Site is not allowlisted for this local environment")
+    return _create_site(root, environment, site, secrets.token_hex(32))
+
+
+def create_company_site(root: Path, site: str, admin_password: str) -> int:
+    if not re.fullmatch(r"company-[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?\.localhost", site):
+        raise ValueError("Invalid local company address")
+    if site in ALLOWED_SITES["dev"]:
+        raise ValueError("This address is already reserved")
+    return _create_site(root, "dev", site, admin_password, distribution_suite=True)
+
+
+def _create_site(
+    root: Path, environment: str, site: str, admin_password: str, *, distribution_suite: bool = False,
+) -> int:
     root = root.resolve()
     local = root / ".local" / environment
     root_password = (local / "db_root_password").read_text(encoding="utf-8").rstrip("\r\n")
@@ -56,8 +75,7 @@ def create_site(root: Path, environment: str, site: str) -> int:
         raise FileNotFoundError("Missing local compose.env; initialize the environment first")
 
     admin_file = local / f"{site}.admin_password"
-    admin_password = secrets.token_hex(32)
-    with os.fdopen(os.open(admin_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as stream:
+    with os.fdopen(os.open(admin_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as stream:
         stream.write(admin_password)
 
     overlay = "local" if environment == "dev" else "test"
@@ -68,12 +86,16 @@ def create_site(root: Path, environment: str, site: str) -> int:
         "exec", "-T",
         "backend", "env/bin/python", "-c", CONTAINER_CODE,
     ]
+    payload = {"site": site, "db_root_password": root_password, "admin_password": admin_password}
+    if distribution_suite:
+        payload["distribution_suite"] = True
     result = subprocess.run(
         command,
-        input=json.dumps({"site": site, "db_root_password": root_password, "admin_password": admin_password}),
+        input=json.dumps(payload),
         text=True,
         capture_output=True,
         check=False,
+        timeout=600,
         cwd=root,
     )
     for output, stream in ((result.stdout, sys.stdout), (result.stderr, sys.stderr)):
@@ -99,6 +121,9 @@ def main(argv=None) -> int:
         return 1
     except OSError:
         print("Cannot read local configuration, save the exclusive admin password, or run Docker; inspect .local and Docker availability.", file=sys.stderr)
+        return 1
+    except subprocess.TimeoutExpired:
+        print("Site setup timed out. Inspect the site before retrying.", file=sys.stderr)
         return 1
     if result:
         print("Site creation failed; the admin password file was retained. Inspect the partial site before any manual retry.", file=sys.stderr)
