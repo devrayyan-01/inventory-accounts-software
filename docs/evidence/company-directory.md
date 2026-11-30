@@ -8,3 +8,9 @@ Verified on 30 November 2026 at `http://localhost:8090/`. The local frontend lay
 - Graphify indexed only the matching source and test files. The AST graph contains 73 nodes and 133 edges.
 
 See the [local operator runbook](../operations/company-directory.md). This is a local development rollout. The launcher and its provisioning service live on the same workstation as the application.
+
+## Matching the Desk appearance
+
+The updated launcher is running on frontend image `inventory-accounts@sha256:c08106191b179a6700ceee90330006449d2720643d540fba5647bae89971859d`. It serves the same Inter font and custom accent calculation as Desk. The appearance bar opens on hover, focus or touch. Theme mode and colour apply in the launcher and persist across reload.
+
+`python -B tests/acceptance/company_launcher.py` passed against the running image. It exercised the hover path, Escape and focus return, Light/Dark/Automatic, live custom colour and hue, preferences after reload, touch controls in a short viewport, and both company login links. Seven shared theme tests passed. A browser regression caught stale hex text after selecting a colour with the picker while the text field had focus. The fixed build passed the same check.
