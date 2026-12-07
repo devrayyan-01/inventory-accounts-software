@@ -20,6 +20,21 @@ Recommended architecture: a modular monolith for company operations, plus a sepa
 
 Recommended execution: one phase at a time, small testable tasks, independent review for accounting/access changes, and verified Git checkpoints. Phase plans are refined against the pinned source before their code is written.
 
+## Repository map
+
+This is a native Frappe app, with frontend and backend code together:
+
+| Location | Purpose |
+|---|---|
+| `apps/distribution_suite/distribution_suite/public/js/` | Desk navigation, theme controls and live-view JavaScript |
+| `apps/distribution_suite/distribution_suite/public/css/` | Shared interface styles and theme colours |
+| `apps/distribution_suite/distribution_suite/public/images/` | Brand and product image assets |
+| `apps/distribution_suite/distribution_suite/` | Python hooks, permissions, navigation and distribution modules |
+| `deploy/` | Docker image, Compose services and pinned versions |
+| `tests/` | Python, JavaScript and browser verification |
+
+The active development checkout is `.local/worktrees/phase-01` beneath the project vault. ERPNext and Frappe core code is installed into the Docker image from the pinned upstream versions; the custom app extends it. There is no separate Next.js frontend in this project.
+
 ## Current evidence
 
 - Git repository and standard Obsidian project memory initialised.

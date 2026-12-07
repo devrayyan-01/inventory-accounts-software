@@ -1,7 +1,9 @@
-# Build on the verified local launcher and its matching Desk assets.
-FROM inventory-accounts:launcher-appearance-20261130 AS company-branding
+# Apply the current launcher and Desk assets to a verified local base.
+ARG APP_BASE=inventory-accounts:launcher-appearance-20261130
+FROM ${APP_BASE} AS company-branding
 USER frappe
 COPY --chown=frappe:0 deploy/launcher/ /opt/company-launcher/
+COPY --chown=frappe:0 apps/distribution_suite/distribution_suite/public/js/theme_colour.mjs /opt/company-launcher/theme_colour.mjs
 COPY --chown=frappe:0 deploy/launcher/company-launcher.conf /etc/nginx/conf.d/zz-local-entry.conf
 COPY --chown=frappe:0 apps/distribution_suite/distribution_suite/hooks.py apps/distribution_suite/distribution_suite/company_branding.py apps/distribution_suite/distribution_suite/
 COPY --chown=frappe:0 apps/distribution_suite/distribution_suite/templates/includes/splash_screen.html apps/distribution_suite/distribution_suite/templates/includes/splash_screen.html
