@@ -71,7 +71,7 @@ def main():
             assert page.locator('.number-widget-box').count() == cards_before
             titles = page.locator('#desk-dock .dock-items .dock-item').all_text_contents()
             titles = [' '.join(t.split()) for t in titles]
-            assert titles == ['Dashboard', 'Sales', 'Purchases', 'Inventory', 'Accounts', 'Reports', 'System Administration'], titles
+            assert titles == ['Dashboard', 'Sales', 'Purchases', 'Inventory', 'System Administration', 'Accounts', 'Reports'], titles
             CHECK = 'accounts_click_only_menu'
             before = page.url
             page.locator('#desk-dock .dock-items').get_by_role('button', name='Accounts', exact=True).click()

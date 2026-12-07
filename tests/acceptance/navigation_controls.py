@@ -85,44 +85,16 @@ def main():
                 avatar = page.locator('#desk-dock .dock-user-button .avatar').bounding_box()
                 checks['avatar_square_' + str(collapsed)] = abs(avatar['width']-avatar['height'])<1 and avatar['width']>=28
             page.get_by_role('button', name='Expand sidebar', exact=True).click()
-            # Small viewport forces real rail overflow; invisible thumbs must retain wheel scrolling.
+            # Main tabs now fit without independent scrolling at laptop heights.
             page.set_viewport_size({'width':1440, 'height':600})
-            page.mouse.move(1300, 300)
             scroller = page.locator('#desk-dock .dock-items')
-            thumb = "el=>getComputedStyle(el,'::-webkit-scrollbar-thumb').backgroundColor"
-            checks['scrollbar_idle_hidden'] = scroller.evaluate(thumb) == 'rgba(0, 0, 0, 0)'
-            scroller.hover()
-            checks['scrollbar_hover_visible'] = scroller.evaluate(thumb) != 'rgba(0, 0, 0, 0)'
-            page.mouse.wheel(0, 400)
-            page.wait_for_function("document.querySelector('#desk-dock .dock-items').scrollTop>0")
-            checks['wheel_scroll'] = True
+            checks['static_tabs_fit'] = scroller.evaluate('el=>el.scrollHeight<=el.clientHeight+1')
             page.get_by_role('button', name='Collapse sidebar', exact=True).click()
-            checks['collapsed_overflow_icons_aligned'] = page.evaluate("""() => {
+            checks['collapsed_icons_aligned'] = page.evaluate("""() => {
                 const center = el => {const r=el.getBoundingClientRect(); return r.x+r.width/2;};
                 const x=center(document.querySelector('#desk-dock .dock-user-button .avatar'));
                 return [...document.querySelectorAll('#desk-dock .dock-item-icon')].every(el=>Math.abs(center(el)-x)<1);
             }""")
-            scroller.evaluate('el=>el.scrollTop=0')
-            scroller.hover()
-            track = scroller.bounding_box()
-            metrics = scroller.evaluate('el=>({height:el.clientHeight,extent:el.scrollHeight})')
-            thumb_height = metrics['height'] ** 2 / metrics['extent']
-            x = track['x'] + track['width'] - 3
-            page.mouse.move(x, track['y'] + thumb_height / 2)
-            page.screenshot(path=str(root / '.local/browser' / (args.target + '-rail-drag-start.png')))
-            page.mouse.down()
-            page.mouse.move(x, track['y'] + track['height'] - 2, steps=12)
-            page.mouse.up()
-            page.wait_for_function("document.querySelector('#desk-dock .dock-items').scrollTop>0")
-            checks['scrollbar_drag_down'] = True
-            page.screenshot(path=str(root / '.local/browser' / (args.target + '-rail-bottom.png')))
-            page.mouse.move(x, track['y'] + track['height'] - thumb_height / 2)
-            page.mouse.down()
-            page.mouse.move(x, track['y'] + 2, steps=12)
-            page.mouse.up()
-            page.wait_for_function("document.querySelector('#desk-dock .dock-items').scrollTop<2")
-            checks['scrollbar_drag_up'] = True
-            page.screenshot(path=str(root / '.local/browser' / (args.target + '-rail-top.png')))
             page.get_by_role('button', name='Expand sidebar', exact=True).click()
             page.set_viewport_size({'width':1440, 'height':900})
             rail.get_by_role('button', name='Reports', exact=True).click()

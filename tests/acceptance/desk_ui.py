@@ -93,7 +93,7 @@ def main():
         assert page.evaluate("__('Stock')") == 'Inventory'
         assert page.evaluate("__('ERPNext')") == 'ERP System'
         assert page.evaluate("frappe.boot.app_data.find(app => app.app_name === 'erpnext').app_title") == 'ERP System'
-        page.wait_for_function("[...document.images].some(img => img.src.endsWith('/erp-system.svg') && img.complete && img.naturalWidth > 0)")
+        page.wait_for_function("[...document.images].some(img => img.src.endsWith('/savtech.svg') && img.complete && img.naturalWidth > 0)")
         baseline = page.evaluate(SIDEBAR_SNAPSHOT)
         original_theme = page.evaluate("document.documentElement.getAttribute('data-theme-mode')")
         menu = page.locator(".body-sidebar .sidebar-items").inner_text()

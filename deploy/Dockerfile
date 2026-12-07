@@ -24,7 +24,7 @@ COPY --chown=frappe:0 apps/distribution_suite /home/frappe/frappe-bench/apps/dis
 RUN uv pip install --python env/bin/python -e apps/distribution_suite \
 	&& printf '\ndistribution_suite\n' >> sites/apps.txt \
     && bench build --app distribution_suite \
-    && test -f sites/assets/distribution_suite/images/erp-system.svg \
+    && test -f sites/assets/distribution_suite/images/savtech.svg \
     && chmod -R g=u apps/distribution_suite
 RUN cp -r sites/assets assets && rm -rf sites/assets
 USER root
